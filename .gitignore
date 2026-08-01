@@ -1,3 +1,5 @@
 \!mainfiles/*.exe
 \!mainfiles/*.DONOTRUN
 \!mainfiles/stengs
+
+**/__pycache__/
