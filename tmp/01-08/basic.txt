@@ -1,0 +1,36 @@
+C:\Users\Arti\source\repos\BLL\!mainfiles>certutil -hashfile stengs SHA256
+SHA256 hash of stengs:
+77fcc3bc3e0fcdcd8df8c1804e76144994f0de03b6190363e6282967cfc040b1
+CertUtil: -hashfile command completed successfully.
+
+File size 791.00 KiB and PE timestamp69690E34 (Thu Jan 15 15:56:36 2026 UTC)
+
+Discovery location and acquisition date: Reddit (💀) (https://www.reddit.com/r/robloxhackers/comments/1qhj4t8/new_scam_alert_be_careful/?rdt=46874) , post created at 1768862169 so prob 5 mo ago
+
+import ida_kernwin
+
+print(ida_kernwin.get_kernel_version())
+9.4
+
+detect it easy says Language C wtf + high entropy scam
+
+
+Info: 
+    File name: C:/Users/Arti/source/repos/BLL/!mainfiles/stengs
+    Size: 809984(791.00 KiB)
+    File type: PE64
+    String: PE64
+    Extension: exe
+    MIME: application/x-msdos-program
+    Operation system: Windows(Vista) [wtf!]
+    Architecture: AMD64
+    Mode: 64-bit
+    Type: GUI
+    Endianness: LE
+
+
+looks like many strings are present, some even with cross references to funcs!
+
+
+question:
+To what extent can an IDAPy based static analysis framework automatically recover and attribute communication stuff in a Rust malware, compared with GT reference?
