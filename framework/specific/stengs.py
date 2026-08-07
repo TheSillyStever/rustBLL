@@ -1,0 +1,3 @@
+
+class stengs:
+    pass
