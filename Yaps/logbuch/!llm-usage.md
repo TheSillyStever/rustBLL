@@ -1,21 +1,30 @@
 ## This file documents direct LLM usage related to the project. Insignificant code completion suggestions are omitted for brevity
 
-Please note that LLMs were used thoughtfully throughout ts. Recent SOTA models were prioritized in order to reduce the likelihood of hallucinations and improve overall output quality.
+Please note that LLMs were used thoughtfully throughout this. Recent SOTA models were prioritized in order to reduce the likelihood of hallucinations and improve overall output quality.
 
-The models used where mainly:
+The models used were mainly:
 
 - GPT-5.6 Sol
+- GPT-6 Astra
+- GPT-6 Sol
 
-On higher reasoning efforts where applicable.
+On higher reasoning efforts were applicable.
 
-For reference, Artificial Analysis evaluation compares these models with two popular lower latency models currently available on the market: GPT5.5 Instant + Gemini 3.5 Flash-Lite. 
+Rationale:
+
+For reference, Artificial Analysis evaluation compares these models with two popular lower latency models currently available on the market: GPT5.5 Instant, GPT5.6 Luna + Gemini 3.5 Flash-Lite. 
 AA positions the models used in this work perform significantly better across the included intelligence benchmarks:
 
-https://artificialanalysis.ai/models?models=gpt-5-6-sol-medium%2Cgpt-5-6-sol-high%2Cgpt-5-5-instant-06-26%2Cgpt-5-6-sol-xhigh%2Ckimi-k3%2Cgemini-3-5-flash-lite&omniscience=omniscience-index#intelligence-tabs
+https://artificialanalysis.ai/models?models=gemini-3-5-flash-lite%2Cgpt-5-6-sol-medium%2Cgpt-5-6-sol-high%2Cgpt-5-5-instant-06-26%2Cgpt-5-6-sol-xhigh%2Cgpt-6-astra-xhigh%2Cgpt-6-astra-high%2Cgpt-5-6-luna-non-reasoning&omniscience=omniscience-index#artificial-analysis-intelligence-index
 
 It is also recommended to review the AA Omniscience Accuracy results, which focus more specifically on factual accuracy and the tendency of models to produce incorrect information:
 
-https://artificialanalysis.ai/evaluations/omniscience?models=gpt-5-6-sol-xhigh%2Cgpt-5-6-sol-high%2Cgpt-5-6-sol-medium%2Ckimi-k3%2Cgemini-3-5-flash-lite%2Cgpt-5-5-instant-06-26&omniscience-accuracy=omniscience-accuracy#omniscience-accuracy-tabs
+https://artificialanalysis.ai/evaluations/omniscience?models=gpt-5-6-sol-xhigh%2Cgpt-5-6-sol-high%2Cgpt-5-6-sol-medium%2Cgpt-5-5-instant-06-26%2Cgemini-3-5-flash-lite%2Cgpt-6-astra-xhigh%2Cgpt-6-astra-high%2Cgpt-5-6-luna-non-reasoning&omniscience-accuracy=omniscience-accuracy#omniscience-accuracy-tabs
+
+Yet this does not guarantee absolutely no hallucinations, its still a significant step up from the "standard" models.
+
+Moreover custom instructions were set up to prevent typical unwanted behavior, this includes the "Professional" tone in the OpenAI chat interface, alongside custom instructions which reads as follows:
+"Do not agree with the user by default. Evaluate claims independently, identify weak assumptions or counterarguments, and correct errors directly but respectfully, if situation requires with an explanation. Prioritize accuracy and reasoning over validation, while avoiding disagreement for its own sake."
 
 #### Schema:
 Date: <br>
@@ -46,3 +55,19 @@ Output used: documentation_helper.py
 How it was verified: Manually running and testing
 
 Link: Codex chats cannot be shared. May export JSON log on request.
+
+---
+
+### 16.09.2026
+
+Date: 16.09.2026 / ~19:30
+
+Tool/model: OpenAI GPT 6 Astra on High Thinking Effort.
+
+Purpose: Understand the specifics and nature of "wissenschafts-propädeutischen Charakter" aswell as generally get acquainted with how papers in CS work.
+
+Prompt summary: Understand and explain the scientific research and writing process for a (small) computer science research paper, from research question and empirical evidence to methodology, evaluation, and paper structure.
+
+How it was verified: Testing random claims by visiting and rereading the cited source (and estimating trustworthyness of the source)
+
+Link: https://chatgpt.com/share/6aaad24a-0f8c-83ed-92dd-f6dc645af1dc

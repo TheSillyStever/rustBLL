@@ -33,4 +33,4 @@ looks like many strings are present, some even with cross references to funcs!
 
 
 question:
-To what extent can an IDAPy based static analysis framework automatically recover and attribute communication stuff in a Rust malware, compared with GT reference?
+To what extent can a string centred static analysis framework, derived from general malware string-analysis methods, recover, semantically classify and reconstruct communication-channel artifacts in optimized Rust malware?

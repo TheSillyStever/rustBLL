@@ -8,12 +8,12 @@ import ida_kernwin
 
 
 def main():
-    ida_kernwin.info(str(idc.get_inf_attr(idc.INF_MIN_EA)))
-    ida_kernwin.info(str(idc.get_inf_attr(idc.INF_MAX_EA)))
+    # ida_kernwin.info(str(idc.get_inf_attr(idc.INF_MIN_EA)))
+    # ida_kernwin.info(str(idc.get_inf_attr(idc.INF_MAX_EA)))
 
-    x = idc.get_inf_attr(idc.INF_MIN_EA)
-
-    for i in range(x, idc.get_inf_attr(idc.INF_MAX_EA)):
+    s = idc.get_inf_attr(idc.INF_MIN_EA)
+    e = idc.get_inf_attr(idc.INF_MAX_EA)
+    for i in range(s, e, 1000):
         print(hex(i))
 
 
