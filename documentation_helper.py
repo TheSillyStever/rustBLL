@@ -6,17 +6,27 @@
 from __future__ import annotations
 
 import ctypes
+import io
+import json
 import math
 import os
+import queue
 import re
 import sys
 import tempfile
+import threading
+import time
 import tkinter as tk
 from dataclasses import dataclass
 from datetime import datetime
+from html.parser import HTMLParser
+from http.cookiejar import CookieJar
 from pathlib import Path
 from tkinter import messagebox, ttk
 from tkinter.scrolledtext import ScrolledText
+from urllib.error import HTTPError
+from urllib.parse import quote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
 
 # =============================================================================
@@ -32,6 +42,22 @@ README_FILE = REPOSITORY_ROOT / "README.md"
 
 DATE_FORMAT = "%d.%m.%Y"
 TIME_FORMAT = "%H:%M"
+
+# PDF title extraction: install once with python -m pip install pypdf
+REFERENCE_PDF_MAX_BYTES = 40 * 1024 * 1024
+REFERENCE_HTTP_TIMEOUT = 30
+WAYBACK_WAIT_SECONDS = 180
+WAYBACK_POLL_SECONDS = 5
+REFERENCE_USER_AGENT = "BLL-Documentation-Helper/1.0"
+# Optional authentication: paste your keys between the quotes below.
+# Leave blank to try anonymous requests. Get keys (after signing in) from:
+# https://archive.org/account/s3.php
+# Alternatively set the environment variables below instead of editing keys.
+# Keys are only sent to Wayback, never to the webpage being referenced.
+WAYBACK_ACCESS_KEY = ""  # YOUR ACCESS KEY HERE
+WAYBACK_SECRET_KEY = ""  # YOUR SECRET KEY HERE
+WAYBACK_ACCESS_KEY_ENV = "SAVEPAGENOW_ACCESS_KEY"
+WAYBACK_SECRET_KEY_ENV = "SAVEPAGENOW_SECRET_KEY"
 
 # Add, remove, or reorder permanent Logbuch sections here. "Tools/Sources" is
 # special: it is rendered as reusable checkboxes plus dynamic one-line inputs.
@@ -219,6 +245,304 @@ def now_date_text() -> str:
 
 def now_time_text() -> str:
     return datetime.now().strftime(TIME_FORMAT)
+
+
+def reference_number(value: str) -> str:
+    value = value.strip()
+    if not re.fullmatch(r"[0-9]+", value) or int(value) < 1:
+        raise ValueError("Reference number must be a positive integer, for example 1.")
+    return str(int(value))
+
+
+def reference_url(value: str) -> str:
+    value = value.strip()
+    if not value or any(character.isspace() or ord(character) < 32 for character in value):
+        raise ValueError("Enter a complete http:// or https:// URL without spaces.")
+    parts = urlsplit(value)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        raise ValueError("Enter a complete http:// or https:// URL.")
+    if parts.username is not None or parts.password is not None:
+        raise ValueError("Use a public URL without embedded login credentials.")
+    # Validate the port and support international hostnames and Unicode paths.
+    port = parts.port
+    host = parts.hostname.encode("idna").decode("ascii")
+    if ":" in host:
+        host = f"[{host}]"
+    if port is not None:
+        host += f":{port}"
+    return urlunsplit((
+        parts.scheme, host, quote(parts.path, safe="/%:@!$&'()*+,;=-._~"),
+        quote(parts.query, safe="%/?@:!$&'()*+,;=-._~"),
+        quote(parts.fragment, safe="%/?@:!$&'()*+,;=-._~"),
+    ))
+
+
+def build_reference(number: str, title: str, url: str, date: str, archive: str,
+                    accessed_time: str | None = None) -> str:
+    number = reference_number(number)
+    title = title.strip()
+    if not title or "\n" in title or "\r" in title:
+        raise ValueError("Enter a webpage title on one line.")
+    url = reference_url(url)
+    date = parse_date(date).strftime(DATE_FORMAT)
+    if not archive.strip():
+        raise ValueError("Fetch an archive link or paste one before saving.")
+    archive = reference_url(archive)
+    accessed_time = parse_time(accessed_time if accessed_time is not None else rounded_half_hour_text()).strftime(TIME_FORMAT)
+    return f'[{number}] "{title}" - {url} Accessed on {date} / ~{accessed_time}; Archived at: {archive}'
+
+
+def reference_section(text: str) -> tuple[list[str], int, int]:
+    """Find a plain or Markdown References: heading outside fenced code."""
+    lines = normalize_newlines(text).split("\n")
+    headings: list[int] = []
+    starts: list[int] = []
+    fence = ""
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if fence:
+            if re.fullmatch(re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*", stripped):
+                fence = ""
+            continue
+        if marker:
+            fence = marker.group(1)
+            continue
+        if HEADING_RE.match(stripped):
+            headings.append(index)
+        if re.fullmatch(r"(?:#{1,6}\s+)?References:\s*(?:#+)?", stripped, re.IGNORECASE):
+            starts.append(index)
+    if len(starts) != 1:
+        raise ValueError(
+            f"Expected one References: heading in {BLL_DOCUMENT_FILE.name}; "
+            f"found {len(starts)}. Add it or remove the ambiguity before saving."
+        )
+    start = starts[0] + 1
+    end = next((index for index in headings if index >= start), len(lines))
+    return lines, start, end
+
+
+class DuplicateReferenceError(ValueError):
+    pass
+
+
+def check_reference_number(text: str, number: str) -> tuple[list[str], int, int]:
+    number = reference_number(number)
+    lines, start, end = reference_section(text)
+    for line in lines[start:end]:
+        match = re.match(r"^\s*\[([0-9]+)\]", line)
+        if match and int(match.group(1)) == int(number):
+            raise DuplicateReferenceError(f"Reference [{number}] already exists. Choose another number.")
+    return lines, start, end
+
+
+def insert_reference(text: str, number: str, entry: str) -> str:
+    lines, start, end = check_reference_number(text, number)
+    # Use the first available blank line, as in the paper's existing layout.
+    empty = next((index for index in range(start, end) if not lines[index].strip()), None)
+    if empty is not None:
+        lines[empty] = entry
+    else:
+        lines.insert(end, entry)
+    result = "\n".join(lines)
+    return result if result.endswith("\n") else result + "\n"
+
+
+class PageTitleParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.in_title = False
+        self.parts: list[str] = []
+        self.fallback = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta":
+            attributes = dict(attrs)
+            kind = (attributes.get("property") or attributes.get("name") or "").lower()
+            if kind in ("og:title", "twitter:title") and not self.fallback:
+                self.fallback = attributes.get("content") or ""
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.parts.append(data)
+
+
+def extract_pdf_title(raw: bytes) -> str:
+    """Prefer metadata; otherwise suggest the first page's largest text heading."""
+    try:
+        from pypdf import PdfReader
+    except ImportError as error:
+        raise ValueError("PDF titles need pypdf. Run: python -m pip install pypdf") from error
+
+    def usable(value: object) -> str:
+        title = " ".join(value.split()) if isinstance(value, str) else ""
+        if title.casefold() in ("", "untitled", "document", "microsoft word", "untitled document"):
+            return ""
+        return title
+
+    try:
+        reader = PdfReader(io.BytesIO(raw))
+        if reader.is_encrypted and not reader.decrypt(""):
+            raise ValueError("This PDF requires a password; enter its title manually.")
+        metadata = reader.metadata
+        title = usable(metadata.title if metadata else None)
+        if title:
+            return title
+        # Broken XMP must not prevent the first-page fallback.
+        try:
+            xmp = reader.xmp_metadata
+            titles = (xmp.dc_title or {}) if xmp else {}
+            for value in [titles.get("x-default"), *titles.values()]:
+                title = usable(value)
+                if title:
+                    return title
+        except Exception:
+            pass
+        if reader.pages:
+            fragments: list[tuple[float, str]] = []
+
+            def collect(text, _cm, _tm, _font, size):
+                cleaned = " ".join(text.split())
+                if cleaned and any(character.isalpha() for character in cleaned):
+                    fragments.append((float(size), cleaned))
+
+            reader.pages[0].extract_text(visitor_text=collect)
+            if fragments:
+                # A heuristic, not a guaranteed paper title: the editable preview
+                # explicitly asks the user to review PDF titles before saving.
+                largest = max(size for size, _ in fragments)
+                parts = []
+                for size, text in fragments:
+                    if size >= largest * 0.95:
+                        parts.append(text)
+                    elif parts:
+                        break
+                    if len(parts) >= 4:
+                        break
+                title = usable(" ".join(parts))
+                if title:
+                    return title
+        raise ValueError("No PDF title or selectable first-page text found; enter the title manually (scans need OCR).")
+    except ValueError:
+        raise
+    except Exception as error:
+        raise ValueError("Could not read this PDF's title; enter it manually. " + str(error)) from error
+
+
+def fetch_page_title(url: str) -> str:
+    request = Request(reference_url(url), headers={
+        "User-Agent": REFERENCE_USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/pdf",
+    })
+    with urlopen(request, timeout=REFERENCE_HTTP_TIMEOUT) as response:
+        content_type = response.headers.get_content_type()
+        prefix = response.read(1024)
+        # Detect PDF bytes even for download endpoints without a .pdf suffix
+        # or with application/octet-stream headers. HTML landing pages stay HTML.
+        is_pdf = content_type == "application/pdf" or b"%PDF-" in prefix
+        if is_pdf:
+            raw = prefix + response.read(REFERENCE_PDF_MAX_BYTES + 1 - len(prefix))
+            if len(raw) > REFERENCE_PDF_MAX_BYTES:
+                raise ValueError("PDF exceeds the configured download limit; enter its title manually.")
+            return extract_pdf_title(raw)
+        if content_type not in ("text/html", "application/xhtml+xml"):
+            raise ValueError("This source is neither HTML nor PDF; enter its title manually.")
+        raw = prefix + response.read(2 * 1024 * 1024 - len(prefix))
+        encoding = response.headers.get_content_charset()
+        if not encoding:
+            meta = re.search(br'<meta\b[^>]*charset\s*=\s*[\"\x27]?\s*([\w-]+)', raw[:8192], re.I)
+            encoding = meta.group(1).decode("ascii") if meta else "utf-8"
+    try:
+        html = raw.decode(encoding, errors="replace")
+    except LookupError:
+        html = raw.decode("utf-8", errors="replace")
+    parser = PageTitleParser()
+    parser.feed(html)
+    title = " ".join(("".join(parser.parts).strip() or parser.fallback).split())
+    if not title:
+        raise ValueError("No title found in the page HTML; enter it manually.")
+    return title
+
+
+def wayback_snapshot_url(value: str) -> str:
+    candidate = urljoin("https://web.archive.org", value)
+    parts = urlsplit(candidate)
+    if (parts.scheme in ("http", "https") and parts.hostname == "web.archive.org"
+            and re.match(r"^/web/[0-9]{14}(?:[a-z_]+)?/https?://", parts.path)):
+        return candidate
+    return ""
+
+
+def archive_page(url: str) -> str:
+    """Submit a Save Page Now capture; only return a confirmed snapshot URL.
+
+    SPN2 API: https://docs.google.com/document/d/1Nsv52MvSjbLb2PCpHlat0gkzw0EvtSgpKHu4mk0MnrA/
+    """
+    url = reference_url(url)
+    headers = {"User-Agent": REFERENCE_USER_AGENT, "Accept": "application/json"}
+    key = (WAYBACK_ACCESS_KEY or os.environ.get(WAYBACK_ACCESS_KEY_ENV, "")).strip()
+    secret = (WAYBACK_SECRET_KEY or os.environ.get(WAYBACK_SECRET_KEY_ENV, "")).strip()
+    if bool(key) != bool(secret):
+        raise ValueError("Fill in both WAYBACK_ACCESS_KEY and WAYBACK_SECRET_KEY at the top of the script, or neither.")
+    if key and secret:
+        headers["Authorization"] = f"LOW {key}:{secret}"
+    opener = build_opener(HTTPCookieProcessor(CookieJar()))
+
+    def request_result(endpoint: str, data: bytes | None = None) -> dict:
+        try:
+            with opener.open(Request(endpoint, data=data, headers=headers),
+                             timeout=REFERENCE_HTTP_TIMEOUT) as response:
+                for location in (response.headers.get("Content-Location", ""), response.geturl()):
+                    snapshot = wayback_snapshot_url(location)
+                    if snapshot:
+                        return {"snapshot": snapshot}
+                raw = response.read(2 * 1024 * 1024)
+        except HTTPError as error:
+            if error.code in (401, 403):
+                raise ValueError(
+                    "Wayback denied the request. Fill in WAYBACK_ACCESS_KEY and "
+                    "WAYBACK_SECRET_KEY at the top (archive.org/account/s3.php), or archive "
+                    "in your browser and paste the snapshot link."
+                ) from error
+            if error.code == 429:
+                raise ValueError("Wayback rate limit reached. Wait a few minutes, then retry.") from error
+            raise
+        try:
+            result = json.loads(raw)
+        except (ValueError, UnicodeError) as error:
+            raise ValueError("Wayback did not return an API result. Try later or paste a snapshot link.") from error
+        if not isinstance(result, dict):
+            raise ValueError("Wayback returned an unexpected API result.")
+        return result
+
+    result = request_result("https://web.archive.org/save", urlencode({"url": url}).encode("utf-8"))
+    job_id = result.get("job_id")
+    deadline = time.monotonic() + WAYBACK_WAIT_SECONDS
+    while True:
+        if result.get("snapshot"):
+            return result["snapshot"]
+        if result.get("status") == "success":
+            timestamp = str(result.get("timestamp", ""))
+            original = reference_url(result.get("original_url") or url)
+            snapshot = wayback_snapshot_url(f"/web/{timestamp}/{original}")
+            if snapshot:
+                return snapshot
+            raise ValueError("Wayback reported success without a valid snapshot location.")
+        if result.get("status") == "error" or result.get("error"):
+            raise ValueError(str(result.get("message") or result.get("status_ext")
+                                 or result.get("error") or "Wayback capture failed."))
+        if not job_id:
+            raise ValueError("Wayback did not confirm a capture or return a capture job. Try later.")
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Wayback is still processing. Check in your browser and paste the finished snapshot link.")
+        time.sleep(WAYBACK_POLL_SECONDS)
+        result = request_result("https://web.archive.org/save/status/" + quote(str(job_id), safe=""))
 
 
 def rounded_half_hour_text(moment: datetime | None = None) -> str:
@@ -488,13 +812,16 @@ class DocumentationHelper(tk.Tk):
 
         self.logbook_tab = ttk.Frame(self.notebook)
         self.llm_tab = ttk.Frame(self.notebook)
+        self.references_tab = ttk.Frame(self.notebook)
         self.stats_tab = ttk.Frame(self.notebook)
         self.notebook.add(self.logbook_tab, text="Logbuch")
         self.notebook.add(self.llm_tab, text="LLM Usage")
+        self.notebook.add(self.references_tab, text="References")
         self.notebook.add(self.stats_tab, text="Update Stats")
 
         self._build_logbook_tab()
         self._build_llm_tab()
+        self._build_references_tab()
         self._build_stats_tab()
         self.notebook.bind("<<NotebookTabChanged>>", self._on_tab_changed)
 
@@ -908,6 +1235,181 @@ class DocumentationHelper(tk.Tk):
             self._set_text(widget, "")
         self.llm_date_var.set(now_date_text())
         self._set_llm_time_to_current()
+
+    def _build_references_tab(self) -> None:
+        self.references_tab.columnconfigure(0, weight=1)
+        fields = ttk.LabelFrame(self.references_tab, text="Reference details (all fields are editable)")
+        fields.grid(row=0, column=0, sticky="ew", padx=12, pady=12)
+        fields.columnconfigure(1, weight=1)
+        self.reference_vars = {
+            "number": tk.StringVar(), "url": tk.StringVar(),
+            "title": tk.StringVar(), "date": tk.StringVar(value=now_date_text()),
+            "archive": tk.StringVar(),
+            "accessed_time": tk.StringVar(value=rounded_half_hour_text()),
+        }
+        self.reference_revisions = {key: 0 for key in self.reference_vars}
+        self.reference_busy = False
+        self.reference_time_is_automatic = True
+        labels = (("number", "Reference number:"), ("url", "Source URL:"),
+                  ("title", "Source title:"), ("date", "Accessed on (DD.MM.YYYY):"),
+                  ("accessed_time", "Access time (~HH:MM):"), ("archive", "Archived at:"))
+        for row, (key, label) in enumerate(labels):
+            ttk.Label(fields, text=label).grid(row=row, column=0, sticky="w", padx=8, pady=7)
+            ttk.Entry(fields, textvariable=self.reference_vars[key]).grid(
+                row=row, column=1, sticky="ew", padx=8, pady=7
+            )
+        ttk.Button(fields, text="Today", command=lambda: self.reference_vars["date"].set(now_date_text())).grid(
+            row=3, column=2, padx=(0, 8)
+        )
+        ttk.Button(fields, text="Round current", command=self._set_reference_time_to_current).grid(
+            row=4, column=2, padx=(0, 8)
+        )
+        ttk.Label(
+            self.references_tab,
+            text="Enter a URL and number, fetch the details, then review and save. "
+                 "Fetching sends the URL to Wayback for public archiving. "
+                 "PDF titles use metadata or a first-page guess: review before saving. "
+                 "Access time rounds down to the half hour and is editable.",
+            wraplength=700, justify="left",
+        ).grid(row=1, column=0, sticky="w", padx=16, pady=(0, 10))
+        actions = ttk.Frame(self.references_tab)
+        actions.grid(row=2, column=0, sticky="ew", padx=12)
+        self.reference_fetch_buttons = []
+        for label, action in (("Fetch title + archive", "both"),
+                              ("Fetch title only", "title"), ("Archive only", "archive")):
+            button = ttk.Button(actions, text=label, command=lambda mode=action: self._fetch_reference(mode))
+            button.pack(side="left", padx=(0, 6))
+            self.reference_fetch_buttons.append(button)
+        preview = ttk.LabelFrame(self.references_tab, text="Reference preview")
+        preview.grid(row=3, column=0, sticky="ew", padx=12, pady=12)
+        self.reference_preview = ScrolledText(preview, height=5, wrap="word", state="disabled")
+        self.reference_preview.pack(fill="x", padx=8, pady=8)
+        self.reference_status_var = tk.StringVar(value=f"References are saved to {BLL_DOCUMENT_FILE}")
+        ttk.Label(self.references_tab, textvariable=self.reference_status_var,
+                  wraplength=700, justify="left").grid(row=4, column=0, sticky="w", padx=16, pady=6)
+        self.reference_save_button = ttk.Button(
+            self.references_tab, text="Save Reference", command=self._save_reference
+        )
+        self.reference_save_button.grid(row=5, column=0, sticky="e", padx=12, pady=8)
+        for key, variable in self.reference_vars.items():
+            variable.trace_add("write", lambda *_args, field=key: self._reference_field_changed(field))
+        self._update_reference_preview()
+
+    def _set_reference_time_to_current(self) -> None:
+        self.reference_vars["accessed_time"].set(rounded_half_hour_text())
+        self.reference_time_is_automatic = True
+
+    def _reference_field_changed(self, key: str) -> None:
+        if key == "accessed_time":
+            self.reference_time_is_automatic = False
+        self.reference_revisions[key] += 1
+        if key == "url":
+            # Do not keep another webpage's title or snapshot when the URL changes.
+            self.reference_vars["title"].set("")
+            self.reference_vars["archive"].set("")
+        self._update_reference_preview()
+
+    def _update_reference_preview(self) -> None:
+        values = {key: variable.get().strip() for key, variable in self.reference_vars.items()}
+        text = (f'[{values["number"] or "x"}] "{values["title"] or "Webpage title"}" - '
+                f'{values["url"] or "URL"} Accessed on {values["date"]} / ~{values["accessed_time"]}; '
+                f'Archived at: {values["archive"] or "Archive URL"}')
+        self.reference_preview.configure(state="normal")
+        self._set_text(self.reference_preview, text)
+        self.reference_preview.configure(state="disabled")
+
+    def _set_reference_busy(self, busy: bool) -> None:
+        self.reference_busy = busy
+        state = "disabled" if busy else "normal"
+        for button in self.reference_fetch_buttons:
+            button.configure(state=state)
+        self.reference_save_button.configure(state=state)
+
+    def _fetch_reference(self, mode: str) -> None:
+        if self.reference_busy:
+            return
+        try:
+            url = reference_url(self.reference_vars["url"].get())
+            number = reference_number(self.reference_vars["number"].get())
+            # Catch a missing heading or duplicate before asking Wayback to capture.
+            text, _ = read_utf8(BLL_DOCUMENT_FILE)
+            check_reference_number(text, number)
+        except DuplicateReferenceError as error:
+            messagebox.showwarning("Duplicate reference", str(error), parent=self)
+            return
+        except (OSError, UnicodeError, ValueError) as error:
+            messagebox.showerror("Could not fetch reference", str(error), parent=self)
+            return
+        if self.reference_time_is_automatic:
+            self._set_reference_time_to_current()
+        revisions = self.reference_revisions.copy()
+        events: queue.Queue[tuple[str, str]] = queue.Queue()
+        self._set_reference_busy(True)
+        self.reference_status_var.set("Fetching title..." if mode != "archive" else "Requesting Wayback capture...")
+
+        def worker() -> None:
+            # Workers never touch Tk: the main thread polls the queue with after().
+            try:
+                if mode in ("both", "title"):
+                    try:
+                        events.put(("title", fetch_page_title(url)))
+                    except Exception as error:
+                        events.put(("error", f"Title: {error}"))
+                if mode in ("both", "archive"):
+                    events.put(("status", "Waiting for Wayback capture (up to about 3 minutes)..."))
+                    try:
+                        events.put(("archive", archive_page(url)))
+                    except Exception as error:
+                        events.put(("error", f"Archive: {error}"))
+            finally:
+                events.put(("done", ""))
+
+        threading.Thread(target=worker, daemon=True).start()
+        self.after(100, self._poll_reference_fetch, events, revisions, [])
+
+    def _poll_reference_fetch(self, events: queue.Queue, revisions: dict[str, int], errors: list[str]) -> None:
+        while True:
+            try:
+                key, value = events.get_nowait()
+            except queue.Empty:
+                break
+            same_url = self.reference_revisions["url"] == revisions["url"]
+            if key == "done":
+                self._set_reference_busy(False)
+                if not same_url:
+                    self.reference_status_var.set("URL changed; old results were discarded. Fetch details for the new URL.")
+                elif errors:
+                    self.reference_status_var.set("\n".join(errors) + "\nYou can edit the fields or retry.")
+                else:
+                    self.reference_status_var.set("Fetch finished. Review the fields, then save. Any edits you made were kept.")
+                return
+            if key == "error":
+                errors.append(value)
+            elif key == "status" and same_url:
+                self.reference_status_var.set(value)
+            elif key in ("title", "archive") and same_url and self.reference_revisions[key] == revisions[key]:
+                self.reference_vars[key].set(value)
+        self.after(100, self._poll_reference_fetch, events, revisions, errors)
+
+    def _save_reference(self) -> None:
+        if self.reference_busy:
+            return
+        try:
+            if self.reference_time_is_automatic:
+                self._set_reference_time_to_current()
+            values = {key: variable.get() for key, variable in self.reference_vars.items()}
+            entry = build_reference(**values)
+            # Re-read immediately before saving, including the duplicate check.
+            text, newline = read_utf8(BLL_DOCUMENT_FILE)
+            updated = insert_reference(text, values["number"], entry)
+            atomic_write_utf8(BLL_DOCUMENT_FILE, updated, newline)
+        except DuplicateReferenceError as error:
+            messagebox.showwarning("Duplicate reference", str(error), parent=self)
+            return
+        except (OSError, UnicodeError, ValueError) as error:
+            messagebox.showerror("Could not save reference", str(error), parent=self)
+            return
+        self.reference_status_var.set(f'Saved reference [{reference_number(values["number"])}] to {BLL_DOCUMENT_FILE.name}.')
 
     def _build_stats_tab(self) -> None:
         self.stats_tab.columnconfigure(0, weight=1)
