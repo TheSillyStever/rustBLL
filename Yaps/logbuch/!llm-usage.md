@@ -6,7 +6,7 @@ The models used were mainly:
 
 - GPT-5.6 Sol
 - GPT-6 Astra
-- GPT-6 Sol
+- GPT-6.1 Sol
 
 On higher reasoning efforts were applicable.
 
@@ -37,7 +37,9 @@ Affected section or commit: <br>
 Link: <br>
 
 ---
+
 ---
+
 ---
 
 ### 29.07.2026
@@ -71,3 +73,18 @@ Prompt summary: Understand and explain the scientific research and writing proce
 How it was verified: Testing random claims by visiting and rereading the cited source (and estimating trustworthyness of the source)
 
 Link: https://chatgpt.com/share/6aaad24a-0f8c-83ed-92dd-f6dc645af1dc
+
+---
+
+### 01.10.2026
+
+Date: 01.10.2026 / ~19:00
+
+Tool/model: OpenAI GPT 6.1 Sol on High Thinking Effort.
+
+Purpose: Credibility of an Individual and Confidence in his statement
+
+Prompt summary: Would you consider @LowLevelTV on youtube a "recognized authority"?
+To what extent would you agree on the statement that String inspection is quite commonly used during the initial stages of observing a binary
+
+Link: https://chatgpt.com/share/6abe9478-daac-83ed-ac4a-8a2d98493481
