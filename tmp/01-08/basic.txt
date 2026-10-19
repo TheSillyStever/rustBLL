@@ -15,8 +15,8 @@ print(ida_kernwin.get_kernel_version())
 detect it easy says Language C wtf + high entropy scam
 
 
-Info: 
-    File name: C:/Users/Arti/source/repos/BLL/!mainfiles/stengs
+Info:
+    File name: C:/Users/Arti/source/repos/BLL/CaseStudy/stengs
     Size: 809984(791.00 KiB)
     File type: PE64
     String: PE64
