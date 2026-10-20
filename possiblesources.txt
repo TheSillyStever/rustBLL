@@ -1,3 +1,15 @@
+https://doc.rust-lang.org/book/ch08-02-strings.html
+https://doc.rust-lang.org/book/ch04-03-slices.html
+https://publibfp.dhe.ibm.com/epubs/pdf/a227832c.pdf
+https://en.cppreference.com/cpp/string/basic_string/capacity
+
+https://doc.rust-lang.org/std/primitive.str.html
+https://doc.rust-lang.org/std/string/struct.String.html
+https://doc.rust-lang.org/std/string/index.html
+
+https://en.wikipedia.org/wiki/Null-terminated_string
+
+
 https://blog.unpac.me/
 https://blog.unpac.me/2024/01/30/malware-trends-yearly/
 https://www.rapid7.com/globalassets/_pdfs/2024-rapid7-ransomware-radar-report-final.pdf
