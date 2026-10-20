@@ -1,5 +1,5 @@
-\!mainfiles/*.exe
-\!mainfiles/*.DONOTRUN
-\!mainfiles/stengs
+\CaseStudy/*.exe
+\CaseStudy/*.DONOTRUN
+\CaseStudy/stengs
 
 **/__pycache__/

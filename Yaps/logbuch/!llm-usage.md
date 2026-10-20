@@ -7,6 +7,7 @@ The models used were mainly:
 - GPT-5.6 Sol
 - GPT-6 Astra
 - GPT-6.1 Sol
+- Gemini 4 Argon
 
 On higher reasoning efforts were applicable.
 
@@ -36,11 +37,17 @@ How it was verified: <br>
 Affected section or commit: <br>
 Link: <br>
 
+Free spaces to delete on lines add
 ---
-
 ---
-
 ---
+---
+---
+---
+---
+---
+---
+--- Align this with line 50
 
 ### 29.07.2026
 
@@ -88,3 +95,21 @@ Prompt summary: Would you consider @LowLevelTV on youtube a "recognized authorit
 To what extent would you agree on the statement that String inspection is quite commonly used during the initial stages of observing a binary
 
 Link: https://chatgpt.com/share/6abe9478-daac-83ed-ac4a-8a2d98493481
+
+---
+
+### 20.10.2026
+
+Date: 20.10.2026 / ~23:00
+
+Tool/model: Google Gemini 4 Argon on High Thinking Effort.
+
+Purpose: Verify that my assumption on space allocation for strings is expensive.
+
+Prompt summary: How expensive is allocation for strings?
+
+Output used: The "Reallocation Scenario" table gave an overview that its relatively expensive. 
+
+How it was verified: Verified trough its cited sources.
+
+Link: https://share.gemini.google/udwPxtebCRkF

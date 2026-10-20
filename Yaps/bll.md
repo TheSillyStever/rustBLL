@@ -17,11 +17,22 @@ Malware being a subset of software, allows such features to extrapolate to malwa
 So you might ask what is to be considred when dealing with non conventional malware, aka here Rust...? Asking that will likely lead you to an bigger list which should definitely contain strings.
 String inspection is commonly used during the initial stages of triaging a sample to educationally guess the functionality and possibly give xrefs for subsequent analysis [4]
 
-Because Rust represents strings (&str) as fat pointers containing a base address and a length byte rather than relying on null byte termination (like C does), disassemblers that depend on C string heuristics fail to isolate string boundaries properly [0]
+Because Rust represents strings differently (containing a base address and a length byte rather than relying on null byte termination (like C does), detailed in Section 2), disassemblers that depend on C string heuristics fail to isolate string boundaries properly [0]
 
 Let us investigate to what extent can a string-centred static-analysis framework, derived from general malware string-analysis methods, recover, semantically classify and reconstruct communication-channel artifacts in optimized Rust malware?
 
->2. Scope, Setup and Contents
+>2. The specifics of the Problem we are dealing with + Basics
+
+Looking at Rusts strings I mainly discovered 3 larger Problems we want to address here.
+
+![ Fig 1. Both IDA Pro 9.4 and Binary Ninja 6.0.10601 on a VM fail to sperate catboxmoe url from previous byte](./logbuch/media/idabinjadisplayJ.png)
+
+The obvious one is the different representations of strings in binaries that professional tools still struggle nowadays [Fig 1]. The standard C-style Strings have to simply terminate with \0 [6]. Rusts &str, read only string, on the other hand uses a fat pointer, that implies that e.g. a variable we are declaring let skibidi: &str = "tungtung"; will carry 2 words (16 bytes, 8 bytes more than C), one contains the pointer to the .data section of the binary[9]. The mutable string "let mut skibidi = String::from("dopdop")" adds one word (24 bytes total), which contains the capacity [7][8][10], As long as the length <= capacity we may append new characters instead of calling [expensive allocation](logbuch/\!llm-usage.md?plain=1#L103). 
+
+- obfstr
+- string extraction and channel reconstruction
+
+>3. Scope, Setup and Contents
 
 First off we got to deal with the specifics of the setting as well as constraints and scope so we dont encounter the good old Scope Creep.
 
@@ -34,9 +45,8 @@ And lastly I cannot ensure full blind setup for the case study. Funnily the malw
 
 We will be using IDA Pro as the main binding and info provider for us, specifically IDAPython.
 IDA still seems to be the Industry standard with the most established Tooling and Persistent Tooling
-You might argue that Binary Ninja is Objectively better for the Task, because of its Medium+High Intermediate Language, which abstracts away registers and stack layouts into variables while at the same time keeping semantic expressions, which would make building static analysis rules (e.g. locating parameter length pairs) much simpler [5]. Yet there are 2 very simple reasons for that: 1. I dont have a licence and not as proficient in Binary Ninja as in IDA as most of the folk are, 2. It doesnt really help us at our main struggle, namely both seem to fail at adequately seperating strings.
+You might argue that Binary Ninja is Objectively better for the Task, because of its Medium+High Intermediate Language, which abstracts away registers and stack layouts into variables while at the same time keeping semantic expressions, which would make building static analysis rules (e.g. locating parameter length pairs) much simpler [5]. Yet there are 2 very simple reasons for that: 1. I dont have a license and not as proficient in Binary Ninja as in IDA as most of the folk are, 2. It doesnt really help us at our main struggle, namely both seem to fail at adequately seperating strings.
 
-![Both IDA Pro and Binary Ninja 6.0.10601 on a VM fail to sperate catboxmoe url from previous pointer](./logbuch/media/idabinjadisplayJ.png)
 
 TODO Might be helpful to write down assumptions aswell
 
@@ -49,5 +59,10 @@ References:
 [1] A. Balasubramanian et al., "Programming languages | GitHub Innovation Graph" - https://innovationgraph.github.com/global-metrics/programming-languages Accessed on 19.09.2026; Archived at: https://web.archive.org/web/20260919183625/https://innovationgraph.github.com/global-metrics/programming-languages
 [2] Github, "System Programming in Rust: Beyond Safety" - https://cs.nyu.edu/~apanda/assets/papers/hotos2017-rust.pdf Accessed on 21.09.2026 / ~18:00
 [3] "Rails World 2026 Opening Keynote - DHH - YouTube" - https://youtu.be/vDjW_dRyKXY?t=1798 Accessed on 19.10.2026 / ~15:30; [Relevant section](logbuch/19.10.2026.md?plain=1#L4) TODO check whether link working
-[4] "@LowLevelTV - YouTube" ("Reasonable practitioner source") - https://youtu.be/8vk5z9VAaBQ?t=37 Accessed on 01.10.2026 / ~19:00; [Relevant section](logbuch/\!llm-usage.md?plain=1#L83)
+[4] "@LowLevelTV - YouTube" ("Reasonable practitioner source") - https://youtu.be/8vk5z9VAaBQ?t=37 Accessed on 01.10.2026 / ~19:00; [Relevant section](logbuch/\!llm-usage.md?plain=1#L88)
 [5] "Binary Ninja Intermediate Language: Overview - Binary Ninja User Documentation" - https://docs.binary.ninja/dev/bnil-overview.html Accessed on 19.10.2026 / ~00:30; Archived at: https://web.archive.org/web/20261019222934/https://docs.binary.ninja/dev/bnil-overview.html
+[6] "Carleton University, "Chapter 15 - MIPS Assembly Language"" - https://people.scs.carleton.ca/~sivarama/org_book/org_book_web/solution_manual/org_soln_one/arch_book_solution_ch15.pdf Accessed on 20.10.2026 / ~18:30; Archived at: https://web.archive.org/web/20261020184702/https://people.scs.carleton.ca/~sivarama/org_book/org_book_web/solution_manual/org_soln_one/arch_book_solution_ch15.pdf
+[7] "The Slice Type - The Rust Programming Language" - https://doc.rust-lang.org/book/ch04-03-slices.html Accessed on 20.10.2026 / ~20:30; Archived at: https://web.archive.org/web/20261020220933/https://doc.rust-lang.org/book/ch04-03-slices.html
+[8] "Storing UTF-8 Encoded Text with Strings - The Rust Programming Language" - https://doc.rust-lang.org/book/ch08-02-strings.html Accessed on 20.10.2026 / ~21:00; Archived at: https://web.archive.org/web/20261020221208/https://doc.rust-lang.org/book/ch08-02-strings.html || Also contains information from https://doc.rust-lang.org/nomicon/vec/vec-layout.html
+[9] "&str - Rust" - https://doc.rust-lang.org/std/primitive.str.html Accessed on 20.10.2026 / ~22:00; Archived at: https://web.archive.org/web/20261020221513/https://doc.rust-lang.org/std/primitive.str.html
+[10] "String in std::string - Rust" - https://doc.rust-lang.org/std/string/struct.String.html Accessed on 20.10.2026 / ~22:30; Archived at: https://web.archive.org/web/20261020221649/https://doc.rust-lang.org/std/string/struct.String.html
