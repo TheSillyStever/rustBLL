@@ -1,0 +1,3 @@
+build on a vm cuz ew rust
+
+intended to see how ida shows the specifics
