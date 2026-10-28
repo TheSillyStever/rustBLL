@@ -1,7 +1,17 @@
+https://docs.hex-rays.com/core/decompiler/concepts/ctree-view
+https://python.docs.hex-rays.com/classida__hexrays_1_1ctree__visitor__t.html
+https://docs.hex-rays.com/core/decompiler/how-tos/microcode-view#display-ctree
+https://youtu.be/Qov-uBJCoqk
+https://youtu.be/sO77G4wKv3U
+
+
+
 https://doc.rust-lang.org/book/ch08-02-strings.html
 https://doc.rust-lang.org/book/ch04-03-slices.html
 https://publibfp.dhe.ibm.com/epubs/pdf/a227832c.pdf
 https://en.cppreference.com/cpp/string/basic_string/capacity
+
+TODO Might be helpful to write down assumptions aswell
 
 https://doc.rust-lang.org/reference/type-layout.html
 https://doc.rust-lang.org/std/primitive.str.html

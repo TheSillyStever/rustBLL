@@ -79,7 +79,7 @@ Prompt summary: Understand and explain the scientific research and writing proce
 
 How it was verified: Testing random claims by visiting and rereading the cited source (and estimating trustworthyness of the source)
 
-Link: https://chatgpt.com/share/6aaad24a-0f8c-83ed-92dd-f6dc645af1dc
+Link: https://chatgpt.com/share/6ae35f5a-1df8-83ed-a7c2-b715466044d8
 
 ---
 
@@ -113,3 +113,21 @@ Output used: The "Reallocation Scenario" table gave an overview that its relativ
 How it was verified: Verified trough its cited sources.
 
 Link: https://share.gemini.google/udwPxtebCRkF
+
+---
+
+### 28.10.2026
+
+Date: 28.10.2026 / ~16:30
+
+Tool/model: Google Gemini Argon on High Thinking Effort.
+
+Purpose: Present documentation is old and slightly confusing. Needed a better lookup table for what does what on HexRays AST
+
+Prompt summary: "List me every statement or expression used in IDA ctree
+like with cit_ cot_ and shortly explain them"
+
+How it was verified: Prior reading of the sources would alert if something completely wrong was hallucinated
++ spot checked the provided information against the sources
+
+Link: https://share.gemini.google/R0KZmNWg0J4f

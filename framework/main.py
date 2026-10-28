@@ -1,16 +1,11 @@
-"""
-This is framework
+import ida_hexrays as hx
+import ida_kernwin
 
-We recover strings (I think)
-
-
-We are sperating core for various reasons;
-
-core tasks:
-discovery, reporting, orchestration, (scoring?), blueprint for specific maybe
-
-specific:
-rust, sample itself, special obfuscation, (string classification?)
-
-
-"""
+ss = hx.decompile(ida_kernwin.get_screen_ea())
+for i, tung in enumerate(ss.body.cblock):
+    if tung.opname == "expr":
+        print(f"{i}: {tung.cexpr.opname}")
+    elif tung.opname in ("while", "for"):
+        print(f"{i}: loop ({tung.opname})")
+    elif tung.opname == "return":
+        print(f"{i}: return")

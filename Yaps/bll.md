@@ -1,10 +1,7 @@
 # String centred Static Analysis of Rust Malware with Recovery and Semantic Classification of String Artifacts for Communication Channel Reconstruction
 
 ---
-Abstract:
-TODO
 
----
 >1. Introduction:
 
 For several decades C++ and C was one of the leading choices for developers generally ranking almost consistently on the 7th and 8th place since Q4 of 2021 [1]. But notably Rust has been more or less steadily climbing from 35th to 20th. This is further relevant considering how praised it gets regarding it providin memory and type safety without gc and with almost no runtime overhead, so it can match C performance in systems. Its single-ownership model also makes security, isolation, and verification easier and cheaper, turning formerly research-heavy mechanisms into practical, commoditized tools.
@@ -21,14 +18,17 @@ Because Rust represents strings differently (containing a base address and a len
 
 Let us investigate to what extent can a string-centred static-analysis framework, derived from general malware string-analysis methods, recover, semantically classify and reconstruct communication-channel artifacts in optimized Rust malware?
 
+The rough plan is to divide this into 5/6 parts, namely recovery, which shall obtain an exact value or an explicitly partial value from bytes and permitted constant derivations; classification, assigns a role to a value in a particular use; Association, explains why components belong together; Reconstruction, produces a complete, partial or ambiguous configuration while retaining the supporting evidence; concluding with transferability and evaluation to judge them.
+
 >2. The specifics of the Problem we are dealing with + Basics
 
 Looking at Rusts strings I mainly discovered 3 larger Problems we want to address here.
 
 ![ Fig 1. Both IDA Pro 9.4 and Binary Ninja 6.0.10601 on a VM fail to sperate catboxmoe url from previous byte](./logbuch/media/idabinjadisplayJ.png)
 
-The obvious one is the different representations of strings in binaries that professional tools still struggle nowadays [Fig 1]. The standard C-style Strings have to simply terminate with \0 [6]. Rusts &str, read only string, on the other hand uses a fat pointer, that implies that e.g. a variable we are declaring let skibidi: &str = "tungtung"; will carry 2 words (16 bytes, 8 bytes more than C), one contains the pointer to the .data section of the binary[9]. The mutable string "let mut skibidi = String::from("dopdop")" adds one word (24 bytes total), which contains the capacity [7][8][10], As long as the length <= capacity we may append new characters instead of calling [expensive allocation](logbuch/\!llm-usage.md?plain=1#L103). 
+The obvious one is the different representations of strings in binaries that professional tools still struggle nowadays [Fig 1]. The standard C-style Strings have to simply terminate with \0 [6]. Rusts &str, read only string, on the other hand uses a fat pointer, that implies that e.g. a variable we are declaring let test: &str = "tungtung"; will carry 2 words (16 bytes, 8 bytes more than C), one contains the pointer to the .data section of the binary[9]. The mutable string "let mut test = String::from("dopdop")" adds one word (24 bytes total), which contains the capacity [7][8][10], As long as the length <= capacity we may append new characters instead of calling [expensive allocation](logbuch/\!llm-usage.md?plain=1#L103). 
 
+TODO: explain
 - obfstr
 - string extraction and channel reconstruction
 
@@ -48,9 +48,17 @@ IDA still seems to be the Industry standard with the most established Tooling an
 You might argue that Binary Ninja is Objectively better for the Task, because of its Medium+High Intermediate Language, which abstracts away registers and stack layouts into variables while at the same time keeping semantic expressions, which would make building static analysis rules (e.g. locating parameter length pairs) much simpler [5]. Yet there are 2 very simple reasons for that: 1. I dont have a license and not as proficient in Binary Ninja as in IDA as most of the folk are, 2. It doesnt really help us at our main struggle, namely both seem to fail at adequately seperating strings.
 
 
-TODO Might be helpful to write down assumptions aswell
+>4 Framework Theory
 
-The rough plan is to divide this into 5/6 parts, namely recovery, which shall obtain an exact value or an explicitly partial value from bytes and permitted constant derivations; classification, assigns a role to a value in a particular use; Association, explains why components belong together; Reconstruction, produces a complete, partial or ambiguous configuration while retaining the supporting evidence; concluding with transferability and evaluation to judge them.
+Since we want modularity we will strictly separate all we will have 3 major Modules (with its functions).
+Each shall be independent and maybe improved without tweaking the others. 
+
+1. Export
+Here we try to export the relevant (TODO what exact) like raw bytes as hex strings, (string window?), (maybe AST tree https://docs.hex-rays.com/core/decompiler/concepts/ctree-view)
+2. Semantic Role Classification
+TODO think, maybe by winhttp constructers
+3. Channel Configuration Assembly
+Assemble the specific fragments recovered; e.g. if a function takes multiple arguments that match together e.g. scheme, host, and path we shall take the effort to combine them if something is only partial it will be marked as incomplete
 
 ---
 
