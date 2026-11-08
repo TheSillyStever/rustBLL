@@ -1,5 +1,8 @@
-\CaseStudy/*.exe
-\CaseStudy/*.DONOTRUN
-\CaseStudy/stengs
+CaseStudy/*.exe
+CaseStudy/*.DONOTRUN
+CaseStudy/stengs
+CaseStudy/stengs.i64
+CaseStudy/facts.json
+
 
 **/__pycache__/
