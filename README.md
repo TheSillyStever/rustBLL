@@ -3,7 +3,7 @@ This is an initial repository for the research on questionable Rust software for
 <br>
 Stats:
 
-- Hours worked: 55h 48min
+- Hours worked: 58h 29min
 
 - Lines yapped in bll.md: 50
 
