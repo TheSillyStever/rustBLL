@@ -5,6 +5,7 @@ recovers static slices, evaluates ASTs for call arguments/stack slices/obfstr lo
 import json
 import sys
 from pathlib import Path
+import bisect
 
 def dbg(o):
     if 0 == 0:
@@ -85,8 +86,43 @@ def main(src, dst):
     #dbg("eval funcs for call args, stack slices, and decoded strs...")
     #TODO run folder
 
-    #dbg("filter and merge baseline ida strings...")
-    #TODO
+    dbg("filter and merge baseline ida strings...")
+    spans = []
+    for r in rec:
+        lo = r["ptr"]
+        hi = r["ptr"] + r["len"]
+
+        spans.append((lo, hi))
+    spans.sort()
+    starts = []
+    for lo, hi in spans:
+        starts.append(lo)
+
+    for s in facts["ida_strings"]:
+        start = s["ptr"]
+        end = start + s["len"]
+        first = bisect.bisect_left(starts, start - 999)
+        last = bisect.bisect_left(starts, end)
+
+        # shared bytes counted once (e.g when two recovered slices overlap)
+        covered = 0
+        covered_until = start
+        for lo, hi in spans[first:last]:
+            lo = max(lo, covered_until)
+            hi = min(hi, end)
+            if lo < hi:
+                covered += hi - lo
+                covered_until = hi
+
+        # TODO a better way than keepin candidates if exact slices cover less than half of it?
+        if covered * 2 < s["len"]:
+            dbg("tung!")
+            rec.append({
+                "ptr": start,
+                "text": s["text"],
+                "len": s["len"],
+                "recovery": "ida_string"
+            })
 
     #dbg(rec)
     # with open(dst, "w", encoding="utf-8") as f:
