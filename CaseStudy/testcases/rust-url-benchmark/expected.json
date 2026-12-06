@@ -1,0 +1,2627 @@
+{
+  "dev_01.exe": {
+    "raw_strings": [
+      {
+        "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "encoding": "UTF-8",
+        "representation": "runtime_decoded",
+        "pe_locations": []
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000015b1",
+        "argument": "url",
+        "match": "exact",
+        "length": 58,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "uri": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "sink": "fixture_http",
+        "callsite": "0x000015b1",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "dev_02.exe": {
+    "raw_strings": [
+      {
+        "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "encoding": "UTF-8",
+        "representation": "runtime_decoded",
+        "pe_locations": []
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000122a",
+        "argument": "url",
+        "match": "exact",
+        "length": 58,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "uri": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "sink": "fixture_http",
+        "callsite": "0x0000122a",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "dev_03.exe": {
+    "raw_strings": [
+      {
+        "value": "https://cedar-probe.invalid/pulse?band=7",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://cedar-probe.invalid/pulse?band=7",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000014d4",
+        "argument": "url",
+        "match": "exact",
+        "length": 40,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https://cedar-probe.invalid/pulse?band=7",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014e6",
+        "argument": "log",
+        "match": "exact",
+        "length": 40,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://cedar-probe.invalid/pulse?band=7",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://cedar-probe.invalid/pulse?band=7",
+        "uri": "https://cedar-probe.invalid/pulse?band=7",
+        "sink": "fixture_http",
+        "callsite": "0x000014d4",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "dev_04.exe": {
+    "raw_strings": [
+      {
+        "value": "http",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000810",
+            "rva": "0x00002010"
+          },
+          {
+            "file_offset": "0x000008bb",
+            "rva": "0x000020bb"
+          }
+        ]
+      },
+      {
+        "value": "fern-bridge.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000814",
+            "rva": "0x00002014"
+          }
+        ]
+      },
+      {
+        "value": "/session/lookup/",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000800",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x000011db",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 4,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "fern-bridge.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x000011db",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/session/lookup/",
+        "encoding": "UTF-8",
+        "role": "path_prefix",
+        "sink": "fixture_parts",
+        "callsite": "0x000011db",
+        "argument": "path",
+        "match": "prefix",
+        "runtime_remainder": "unknown"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http",
+        "role": "scheme"
+      },
+      {
+        "value": "fern-bridge.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/session/lookup/",
+        "role": "path_prefix"
+      }
+    ],
+    "expected_urls": [],
+    "partial": true,
+    "partial_url": {
+      "scheme": "http",
+      "host": "fern-bridge.invalid",
+      "path_prefix": "/session/lookup/",
+      "runtime_remainder": "unknown",
+      "sink": "fixture_parts",
+      "callsite": "0x000011db",
+      "encoding": "UTF-8"
+    }
+  },
+  "dev_05.exe": {
+    "raw_strings": [
+      {
+        "value": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000152e",
+        "argument": "url",
+        "match": "exact",
+        "length": 57,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "uri": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "sink": "fixture_http",
+        "callsite": "0x0000152e",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "dev_06.exe": {
+    "raw_strings": [
+      {
+        "value": "https://chalk-example.invalid/reference/help?topic=paint",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "http://saffron-sample.invalid/template?edition=paper",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a38",
+            "rva": "0x00002038"
+          }
+        ]
+      },
+      {
+        "value": "C:\\bench\\logs\\debug-view.txt",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a6c",
+            "rva": "0x0000206c"
+          }
+        ]
+      },
+      {
+        "value": "\\\\mock-share\\samples\\panel.svg",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a88",
+            "rva": "0x00002088"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://chalk-example.invalid/reference/help?topic=paint",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014d0",
+        "argument": "log",
+        "match": "exact",
+        "length": 56,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "http://saffron-sample.invalid/template?edition=paper",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014e1",
+        "argument": "log",
+        "match": "exact",
+        "length": 52,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "C:\\bench\\logs\\debug-view.txt",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014f2",
+        "argument": "log",
+        "match": "exact",
+        "length": 28,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "\\\\mock-share\\samples\\panel.svg",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x00001507",
+        "argument": "log",
+        "match": "exact",
+        "length": 30,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [],
+    "expected_urls": [],
+    "partial": false
+  },
+  "dev_07.exe": {
+    "raw_strings": [
+      {
+        "value": "http://marble-note.invalid/v1/status?slot=amber",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "palette loaded [marble edition]",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a2f",
+            "rva": "0x0000202f"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://marble-note.invalid/v1/status?slot=amber",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000014d0",
+        "argument": "url",
+        "match": "exact",
+        "length": 47,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "palette loaded [marble edition]",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014e5",
+        "argument": "log",
+        "match": "exact",
+        "length": 31,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://marble-note.invalid/v1/status?slot=amber",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://marble-note.invalid/v1/status?slot=amber",
+        "uri": "http://marble-note.invalid/v1/status?slot=amber",
+        "sink": "fixture_http",
+        "callsite": "0x000014d0",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false,
+    "backing_storage": [
+      {
+        "value": "http://marble-note.invalid/v1/status?slot=amberpalette loaded [marble edition]",
+        "encoding": "UTF-8",
+        "rva": "0x00002000",
+        "split_at_bytes": 47,
+        "nul_between_slices": false
+      }
+    ]
+  },
+  "dev_08.exe": {
+    "raw_strings": [
+      {
+        "value": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000800",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000011bb",
+        "argument": "url",
+        "match": "exact",
+        "length": 57,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "uri": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+        "sink": "fixture_http",
+        "callsite": "0x000011bb",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "dev_09.exe": {
+    "raw_strings": [
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "juniper-lab.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000605",
+            "rva": "0x00002005"
+          }
+        ]
+      },
+      {
+        "value": "/ink?format=short",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000618",
+            "rva": "0x00002018"
+          }
+        ]
+      },
+      {
+        "value": "cobalt-quay.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000629",
+            "rva": "0x00002029"
+          }
+        ]
+      },
+      {
+        "value": "/packets/next?cursor=17",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x0000063c",
+            "rva": "0x0000203c"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x00001184",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 5,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "juniper-lab.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x00001184",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/ink?format=short",
+        "encoding": "UTF-8",
+        "role": "path",
+        "sink": "fixture_parts",
+        "callsite": "0x00001184",
+        "argument": "path",
+        "match": "exact",
+        "length": 17,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x000011b3",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 5,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "cobalt-quay.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x000011b3",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/packets/next?cursor=17",
+        "encoding": "UTF-8",
+        "role": "path",
+        "sink": "fixture_parts",
+        "callsite": "0x000011b3",
+        "argument": "path",
+        "match": "exact",
+        "length": 23,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https",
+        "role": "scheme"
+      },
+      {
+        "value": "juniper-lab.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/ink?format=short",
+        "role": "path"
+      },
+      {
+        "value": "cobalt-quay.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/packets/next?cursor=17",
+        "role": "path"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://juniper-lab.invalid/ink?format=short",
+        "uri": "https://juniper-lab.invalid/ink?format=short",
+        "sink": "fixture_parts",
+        "callsite": "0x00001184",
+        "argument_encoding": "UTF-8"
+      },
+      {
+        "raw": "https://cobalt-quay.invalid/packets/next?cursor=17",
+        "uri": "https://cobalt-quay.invalid/packets/next?cursor=17",
+        "sink": "fixture_parts",
+        "callsite": "0x000011b3",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "dev_10.exe": {
+    "raw_strings": [
+      {
+        "value": "https://chalk-example.invalid/reference/help?topic=paint",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "http://saffron-sample.invalid/template?edition=paper",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000638",
+            "rva": "0x00002038"
+          }
+        ]
+      },
+      {
+        "value": "C:\\bench\\logs\\debug-view.txt",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x0000066c",
+            "rva": "0x0000206c"
+          }
+        ]
+      },
+      {
+        "value": "\\\\mock-share\\samples\\panel.svg",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000688",
+            "rva": "0x00002088"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://chalk-example.invalid/reference/help?topic=paint",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x0000115e",
+        "argument": "log",
+        "match": "exact",
+        "length": 56,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "http://saffron-sample.invalid/template?edition=paper",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x0000116f",
+        "argument": "log",
+        "match": "exact",
+        "length": 52,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "C:\\bench\\logs\\debug-view.txt",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x00001180",
+        "argument": "log",
+        "match": "exact",
+        "length": 28,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "\\\\mock-share\\samples\\panel.svg",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x00001195",
+        "argument": "log",
+        "match": "exact",
+        "length": 30,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [],
+    "expected_urls": [],
+    "partial": false
+  },
+  "dev_11.exe": {
+    "raw_strings": [
+      {
+        "value": "http://marble-note.invalid/v1/status?slot=amber",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "palette loaded [marble edition]",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x0000062f",
+            "rva": "0x0000202f"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://marble-note.invalid/v1/status?slot=amber",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000115e",
+        "argument": "url",
+        "match": "exact",
+        "length": 47,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "palette loaded [marble edition]",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x00001173",
+        "argument": "log",
+        "match": "exact",
+        "length": 31,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://marble-note.invalid/v1/status?slot=amber",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://marble-note.invalid/v1/status?slot=amber",
+        "uri": "http://marble-note.invalid/v1/status?slot=amber",
+        "sink": "fixture_http",
+        "callsite": "0x0000115e",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false,
+    "backing_storage": [
+      {
+        "value": "http://marble-note.invalid/v1/status?slot=amberpalette loaded [marble edition]",
+        "encoding": "UTF-8",
+        "rva": "0x00002000",
+        "split_at_bytes": 47,
+        "nul_between_slices": false
+      }
+    ]
+  },
+  "dev_12.exe": {
+    "raw_strings": [
+      {
+        "value": "https://cedar-probe.invalid/pulse?band=7",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://cedar-probe.invalid/pulse?band=7",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000115a",
+        "argument": "url",
+        "match": "exact",
+        "length": 40,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://cedar-probe.invalid/pulse?band=7",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://cedar-probe.invalid/pulse?band=7",
+        "uri": "https://cedar-probe.invalid/pulse?band=7",
+        "sink": "fixture_http",
+        "callsite": "0x0000115a",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "dev_13.exe": {
+    "raw_strings": [
+      {
+        "value": "https://linden-map.invalid/café/雨?vue=été",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "http://opal-legend.invalid/街区/🧭?色=青",
+        "encoding": "UTF-16LE",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a2e",
+            "rva": "0x0000202e"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://linden-map.invalid/café/雨?vue=été",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000014d0",
+        "argument": "url",
+        "match": "exact",
+        "length": 46,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "http://opal-legend.invalid/街区/🧭?色=青",
+        "encoding": "UTF-16LE",
+        "role": "url",
+        "sink": "fixture_wide",
+        "callsite": "0x000014e5",
+        "argument": "url",
+        "match": "exact",
+        "length": 36,
+        "length_unit": "u16_code_units"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://linden-map.invalid/café/雨?vue=été",
+        "role": "url"
+      },
+      {
+        "value": "http://opal-legend.invalid/街区/🧭?色=青",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://linden-map.invalid/café/雨?vue=été",
+        "uri": "https://linden-map.invalid/caf%C3%A9/%E9%9B%A8?vue=%C3%A9t%C3%A9",
+        "sink": "fixture_http",
+        "callsite": "0x000014d0",
+        "argument_encoding": "UTF-8"
+      },
+      {
+        "raw": "http://opal-legend.invalid/街区/🧭?色=青",
+        "uri": "http://opal-legend.invalid/%E8%A1%97%E5%8C%BA/%F0%9F%A7%AD?%E8%89%B2=%E9%9D%92",
+        "sink": "fixture_wide",
+        "callsite": "0x000014e5",
+        "argument_encoding": "UTF-16LE"
+      }
+    ],
+    "partial": false
+  },
+  "dev_14.exe": {
+    "raw_strings": [
+      {
+        "value": "https://linden-map.invalid/café/雨?vue=été",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "http://opal-legend.invalid/街区/🧭?色=青",
+        "encoding": "UTF-16LE",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x0000062e",
+            "rva": "0x0000202e"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://linden-map.invalid/café/雨?vue=été",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000115e",
+        "argument": "url",
+        "match": "exact",
+        "length": 46,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "http://opal-legend.invalid/街区/🧭?色=青",
+        "encoding": "UTF-16LE",
+        "role": "url",
+        "sink": "fixture_wide",
+        "callsite": "0x00001173",
+        "argument": "url",
+        "match": "exact",
+        "length": 36,
+        "length_unit": "u16_code_units"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://linden-map.invalid/café/雨?vue=été",
+        "role": "url"
+      },
+      {
+        "value": "http://opal-legend.invalid/街区/🧭?色=青",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://linden-map.invalid/café/雨?vue=été",
+        "uri": "https://linden-map.invalid/caf%C3%A9/%E9%9B%A8?vue=%C3%A9t%C3%A9",
+        "sink": "fixture_http",
+        "callsite": "0x0000115e",
+        "argument_encoding": "UTF-8"
+      },
+      {
+        "raw": "http://opal-legend.invalid/街区/🧭?色=青",
+        "uri": "http://opal-legend.invalid/%E8%A1%97%E5%8C%BA/%F0%9F%A7%AD?%E8%89%B2=%E9%9D%92",
+        "sink": "fixture_wide",
+        "callsite": "0x00001173",
+        "argument_encoding": "UTF-16LE"
+      }
+    ],
+    "partial": false
+  },
+  "dev_15.exe": {
+    "raw_strings": [
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "juniper-lab.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a05",
+            "rva": "0x00002005"
+          }
+        ]
+      },
+      {
+        "value": "/ink?format=short",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a18",
+            "rva": "0x00002018"
+          }
+        ]
+      },
+      {
+        "value": "cobalt-quay.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a29",
+            "rva": "0x00002029"
+          }
+        ]
+      },
+      {
+        "value": "/packets/next?cursor=17",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a3c",
+            "rva": "0x0000203c"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x000014f6",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 5,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "juniper-lab.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x000014f6",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/ink?format=short",
+        "encoding": "UTF-8",
+        "role": "path",
+        "sink": "fixture_parts",
+        "callsite": "0x000014f6",
+        "argument": "path",
+        "match": "exact",
+        "length": 17,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x00001525",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 5,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "cobalt-quay.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x00001525",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/packets/next?cursor=17",
+        "encoding": "UTF-8",
+        "role": "path",
+        "sink": "fixture_parts",
+        "callsite": "0x00001525",
+        "argument": "path",
+        "match": "exact",
+        "length": 23,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https",
+        "role": "scheme"
+      },
+      {
+        "value": "juniper-lab.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/ink?format=short",
+        "role": "path"
+      },
+      {
+        "value": "cobalt-quay.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/packets/next?cursor=17",
+        "role": "path"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://juniper-lab.invalid/ink?format=short",
+        "uri": "https://juniper-lab.invalid/ink?format=short",
+        "sink": "fixture_parts",
+        "callsite": "0x000014f6",
+        "argument_encoding": "UTF-8"
+      },
+      {
+        "raw": "https://cobalt-quay.invalid/packets/next?cursor=17",
+        "uri": "https://cobalt-quay.invalid/packets/next?cursor=17",
+        "sink": "fixture_parts",
+        "callsite": "0x00001525",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "dev_16.exe": {
+    "raw_strings": [
+      {
+        "value": "http",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000c10",
+            "rva": "0x00002010"
+          },
+          {
+            "file_offset": "0x00000cb7",
+            "rva": "0x000020b7"
+          }
+        ]
+      },
+      {
+        "value": "fern-bridge.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000c14",
+            "rva": "0x00002014"
+          }
+        ]
+      },
+      {
+        "value": "/session/lookup/",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000c00",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x00001653",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 4,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "fern-bridge.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x00001653",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/session/lookup/",
+        "encoding": "UTF-8",
+        "role": "path_prefix",
+        "sink": "fixture_parts",
+        "callsite": "0x00001653",
+        "argument": "path",
+        "match": "prefix",
+        "runtime_remainder": "unknown"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http",
+        "role": "scheme"
+      },
+      {
+        "value": "fern-bridge.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/session/lookup/",
+        "role": "path_prefix"
+      }
+    ],
+    "expected_urls": [],
+    "partial": true,
+    "partial_url": {
+      "scheme": "http",
+      "host": "fern-bridge.invalid",
+      "path_prefix": "/session/lookup/",
+      "runtime_remainder": "unknown",
+      "sink": "fixture_parts",
+      "callsite": "0x00001653",
+      "encoding": "UTF-8"
+    }
+  },
+  "eval_01.exe": {
+    "raw_strings": [
+      {
+        "value": "http://velvet-vault.invalid/r?nonce=lx8",
+        "encoding": "UTF-8",
+        "representation": "runtime_decoded",
+        "pe_locations": []
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://velvet-vault.invalid/r?nonce=lx8",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x00001596",
+        "argument": "url",
+        "match": "exact",
+        "length": 39,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://velvet-vault.invalid/r?nonce=lx8",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://velvet-vault.invalid/r?nonce=lx8",
+        "uri": "http://velvet-vault.invalid/r?nonce=lx8",
+        "sink": "fixture_http",
+        "callsite": "0x00001596",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "eval_02.exe": {
+    "raw_strings": [
+      {
+        "value": "http",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          },
+          {
+            "file_offset": "0x0000064e",
+            "rva": "0x0000204e"
+          },
+          {
+            "file_offset": "0x000006ec",
+            "rva": "0x000020ec"
+          }
+        ]
+      },
+      {
+        "value": "seagrass-jetty.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000604",
+            "rva": "0x00002004"
+          }
+        ]
+      },
+      {
+        "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x0000061a",
+            "rva": "0x0000201a"
+          }
+        ]
+      },
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          },
+          {
+            "file_offset": "0x0000064e",
+            "rva": "0x0000204e"
+          }
+        ]
+      },
+      {
+        "value": "topaz-orbit.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000653",
+            "rva": "0x00002053"
+          }
+        ]
+      },
+      {
+        "value": "/q?n=2",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000666",
+            "rva": "0x00002066"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x00001180",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 4,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "seagrass-jetty.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x00001180",
+        "argument": "host",
+        "match": "exact",
+        "length": 22,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "encoding": "UTF-8",
+        "role": "path",
+        "sink": "fixture_parts",
+        "callsite": "0x00001180",
+        "argument": "path",
+        "match": "exact",
+        "length": 52,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x000011b3",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 5,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "topaz-orbit.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x000011b3",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/q?n=2",
+        "encoding": "UTF-8",
+        "role": "path",
+        "sink": "fixture_parts",
+        "callsite": "0x000011b3",
+        "argument": "path",
+        "match": "exact",
+        "length": 6,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http",
+        "role": "scheme"
+      },
+      {
+        "value": "seagrass-jetty.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "role": "path"
+      },
+      {
+        "value": "https",
+        "role": "scheme"
+      },
+      {
+        "value": "topaz-orbit.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/q?n=2",
+        "role": "path"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://seagrass-jetty.invalid/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "uri": "http://seagrass-jetty.invalid/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "sink": "fixture_parts",
+        "callsite": "0x00001180",
+        "argument_encoding": "UTF-8"
+      },
+      {
+        "raw": "https://topaz-orbit.invalid/q?n=2",
+        "uri": "https://topaz-orbit.invalid/q?n=2",
+        "sink": "fixture_parts",
+        "callsite": "0x000011b3",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "eval_03.exe": {
+    "raw_strings": [
+      {
+        "value": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+        "encoding": "UTF-16LE",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a40",
+            "rva": "0x00002040"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000014d0",
+        "argument": "url",
+        "match": "exact",
+        "length": 64,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+        "encoding": "UTF-16LE",
+        "role": "url",
+        "sink": "fixture_wide",
+        "callsite": "0x000014e5",
+        "argument": "url",
+        "match": "exact",
+        "length": 44,
+        "length_unit": "u16_code_units"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+        "role": "url"
+      },
+      {
+        "value": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+        "uri": "http://ember-atlas.invalid/%E8%B3%87%E6%96%99/ni%C3%B1o/%C3%A9t%C3%A9?%E5%AD%A3%E7%AF%80=%E6%98%A5&lang=es",
+        "sink": "fixture_http",
+        "callsite": "0x000014d0",
+        "argument_encoding": "UTF-8"
+      },
+      {
+        "raw": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+        "uri": "https://quartz-index.invalid/%CE%B2/%F0%9F%9A%B2?%E5%8F%B7=%E4%B9%9D&mode=%E6%B7%B1",
+        "sink": "fixture_wide",
+        "callsite": "0x000014e5",
+        "argument_encoding": "UTF-16LE"
+      }
+    ],
+    "partial": false
+  },
+  "eval_04.exe": {
+    "raw_strings": [
+      {
+        "value": "http://velvet-vault.invalid/r?nonce=lx8",
+        "encoding": "UTF-8",
+        "representation": "runtime_decoded",
+        "pe_locations": []
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://velvet-vault.invalid/r?nonce=lx8",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x00001240",
+        "argument": "url",
+        "match": "exact",
+        "length": 39,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://velvet-vault.invalid/r?nonce=lx8",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://velvet-vault.invalid/r?nonce=lx8",
+        "uri": "http://velvet-vault.invalid/r?nonce=lx8",
+        "sink": "fixture_http",
+        "callsite": "0x00001240",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "eval_05.exe": {
+    "raw_strings": [
+      {
+        "value": "http://wren-compass.invalid/x?k=map",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000800",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://wren-compass.invalid/x?k=map",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000011ac",
+        "argument": "url",
+        "match": "exact",
+        "length": 35,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://wren-compass.invalid/x?k=map",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://wren-compass.invalid/x?k=map",
+        "uri": "http://wren-compass.invalid/x?k=map",
+        "sink": "fixture_http",
+        "callsite": "0x000011ac",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "eval_06.exe": {
+    "raw_strings": [
+      {
+        "value": "http://pewter-manual.invalid/a?ref=desk",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a27",
+            "rva": "0x00002027"
+          }
+        ]
+      },
+      {
+        "value": "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a75",
+            "rva": "0x00002075"
+          }
+        ]
+      },
+      {
+        "value": "\\\\paper-share\\assets\\drafts\\index.md",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000aa3",
+            "rva": "0x000020a3"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://pewter-manual.invalid/a?ref=desk",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014d0",
+        "argument": "log",
+        "match": "exact",
+        "length": 39,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014e1",
+        "argument": "log",
+        "match": "exact",
+        "length": 78,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014f2",
+        "argument": "log",
+        "match": "exact",
+        "length": 46,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "\\\\paper-share\\assets\\drafts\\index.md",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x00001507",
+        "argument": "log",
+        "match": "exact",
+        "length": 36,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [],
+    "expected_urls": [],
+    "partial": false
+  },
+  "eval_07.exe": {
+    "raw_strings": [
+      {
+        "value": "http",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          },
+          {
+            "file_offset": "0x00000a4e",
+            "rva": "0x0000204e"
+          },
+          {
+            "file_offset": "0x00000aec",
+            "rva": "0x000020ec"
+          }
+        ]
+      },
+      {
+        "value": "seagrass-jetty.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a04",
+            "rva": "0x00002004"
+          }
+        ]
+      },
+      {
+        "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a1a",
+            "rva": "0x0000201a"
+          }
+        ]
+      },
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          },
+          {
+            "file_offset": "0x00000a4e",
+            "rva": "0x0000204e"
+          }
+        ]
+      },
+      {
+        "value": "topaz-orbit.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a53",
+            "rva": "0x00002053"
+          }
+        ]
+      },
+      {
+        "value": "/q?n=2",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a66",
+            "rva": "0x00002066"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x000014f2",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 4,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "seagrass-jetty.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x000014f2",
+        "argument": "host",
+        "match": "exact",
+        "length": 22,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "encoding": "UTF-8",
+        "role": "path",
+        "sink": "fixture_parts",
+        "callsite": "0x000014f2",
+        "argument": "path",
+        "match": "exact",
+        "length": 52,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x00001525",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 5,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "topaz-orbit.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x00001525",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/q?n=2",
+        "encoding": "UTF-8",
+        "role": "path",
+        "sink": "fixture_parts",
+        "callsite": "0x00001525",
+        "argument": "path",
+        "match": "exact",
+        "length": 6,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http",
+        "role": "scheme"
+      },
+      {
+        "value": "seagrass-jetty.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "role": "path"
+      },
+      {
+        "value": "https",
+        "role": "scheme"
+      },
+      {
+        "value": "topaz-orbit.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/q?n=2",
+        "role": "path"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://seagrass-jetty.invalid/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "uri": "http://seagrass-jetty.invalid/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+        "sink": "fixture_parts",
+        "callsite": "0x000014f2",
+        "argument_encoding": "UTF-8"
+      },
+      {
+        "raw": "https://topaz-orbit.invalid/q?n=2",
+        "uri": "https://topaz-orbit.invalid/q?n=2",
+        "sink": "fixture_parts",
+        "callsite": "0x00001525",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "eval_08.exe": {
+    "raw_strings": [
+      {
+        "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000014cc",
+        "argument": "url",
+        "match": "exact",
+        "length": 73,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "uri": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "sink": "fixture_http",
+        "callsite": "0x000014cc",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "eval_09.exe": {
+    "raw_strings": [
+      {
+        "value": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+        "encoding": "UTF-16LE",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000640",
+            "rva": "0x00002040"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000115e",
+        "argument": "url",
+        "match": "exact",
+        "length": 64,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+        "encoding": "UTF-16LE",
+        "role": "url",
+        "sink": "fixture_wide",
+        "callsite": "0x00001173",
+        "argument": "url",
+        "match": "exact",
+        "length": 44,
+        "length_unit": "u16_code_units"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+        "role": "url"
+      },
+      {
+        "value": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+        "uri": "http://ember-atlas.invalid/%E8%B3%87%E6%96%99/ni%C3%B1o/%C3%A9t%C3%A9?%E5%AD%A3%E7%AF%80=%E6%98%A5&lang=es",
+        "sink": "fixture_http",
+        "callsite": "0x0000115e",
+        "argument_encoding": "UTF-8"
+      },
+      {
+        "raw": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+        "uri": "https://quartz-index.invalid/%CE%B2/%F0%9F%9A%B2?%E5%8F%B7=%E4%B9%9D&mode=%E6%B7%B1",
+        "sink": "fixture_wide",
+        "callsite": "0x00001173",
+        "argument_encoding": "UTF-16LE"
+      }
+    ],
+    "partial": false
+  },
+  "eval_10.exe": {
+    "raw_strings": [
+      {
+        "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000115a",
+        "argument": "url",
+        "match": "exact",
+        "length": 73,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "uri": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "sink": "fixture_http",
+        "callsite": "0x0000115a",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "eval_11.exe": {
+    "raw_strings": [
+      {
+        "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "inventory note (for console display only)",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a4c",
+            "rva": "0x0000204c"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x000014d0",
+        "argument": "url",
+        "match": "exact",
+        "length": 76,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "inventory note (for console display only)",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x000014e5",
+        "argument": "log",
+        "match": "exact",
+        "length": 41,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "uri": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "sink": "fixture_http",
+        "callsite": "0x000014d0",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false,
+    "backing_storage": [
+      {
+        "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12inventory note (for console display only)",
+        "encoding": "UTF-8",
+        "rva": "0x00002000",
+        "split_at_bytes": 76,
+        "nul_between_slices": false
+      }
+    ]
+  },
+  "eval_12.exe": {
+    "raw_strings": [
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x0000081a",
+            "rva": "0x0000201a"
+          }
+        ]
+      },
+      {
+        "value": "spruce-span.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x0000081f",
+            "rva": "0x0000201f"
+          }
+        ]
+      },
+      {
+        "value": "/routing/instances/by-key/",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000800",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x000011e3",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 5,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "spruce-span.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x000011e3",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/routing/instances/by-key/",
+        "encoding": "UTF-8",
+        "role": "path_prefix",
+        "sink": "fixture_parts",
+        "callsite": "0x000011e3",
+        "argument": "path",
+        "match": "prefix",
+        "runtime_remainder": "unknown"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https",
+        "role": "scheme"
+      },
+      {
+        "value": "spruce-span.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/routing/instances/by-key/",
+        "role": "path_prefix"
+      }
+    ],
+    "expected_urls": [],
+    "partial": true,
+    "partial_url": {
+      "scheme": "https",
+      "host": "spruce-span.invalid",
+      "path_prefix": "/routing/instances/by-key/",
+      "runtime_remainder": "unknown",
+      "sink": "fixture_parts",
+      "callsite": "0x000011e3",
+      "encoding": "UTF-8"
+    }
+  },
+  "eval_13.exe": {
+    "raw_strings": [
+      {
+        "value": "http://wren-compass.invalid/x?k=map",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000a00",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://wren-compass.invalid/x?k=map",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000151f",
+        "argument": "url",
+        "match": "exact",
+        "length": 35,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "http://wren-compass.invalid/x?k=map",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "http://wren-compass.invalid/x?k=map",
+        "uri": "http://wren-compass.invalid/x?k=map",
+        "sink": "fixture_http",
+        "callsite": "0x0000151f",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false
+  },
+  "eval_14.exe": {
+    "raw_strings": [
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000c1a",
+            "rva": "0x0000201a"
+          }
+        ]
+      },
+      {
+        "value": "spruce-span.invalid",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000c1f",
+            "rva": "0x0000201f"
+          }
+        ]
+      },
+      {
+        "value": "/routing/instances/by-key/",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000c00",
+            "rva": "0x00002000"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https",
+        "encoding": "UTF-8",
+        "role": "scheme",
+        "sink": "fixture_parts",
+        "callsite": "0x000016c4",
+        "argument": "scheme",
+        "match": "exact",
+        "length": 5,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "spruce-span.invalid",
+        "encoding": "UTF-8",
+        "role": "host",
+        "sink": "fixture_parts",
+        "callsite": "0x000016c4",
+        "argument": "host",
+        "match": "exact",
+        "length": 19,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "/routing/instances/by-key/",
+        "encoding": "UTF-8",
+        "role": "path_prefix",
+        "sink": "fixture_parts",
+        "callsite": "0x000016c4",
+        "argument": "path",
+        "match": "prefix",
+        "runtime_remainder": "unknown"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https",
+        "role": "scheme"
+      },
+      {
+        "value": "spruce-span.invalid",
+        "role": "host"
+      },
+      {
+        "value": "/routing/instances/by-key/",
+        "role": "path_prefix"
+      }
+    ],
+    "expected_urls": [],
+    "partial": true,
+    "partial_url": {
+      "scheme": "https",
+      "host": "spruce-span.invalid",
+      "path_prefix": "/routing/instances/by-key/",
+      "runtime_remainder": "unknown",
+      "sink": "fixture_parts",
+      "callsite": "0x000016c4",
+      "encoding": "UTF-8"
+    }
+  },
+  "eval_15.exe": {
+    "raw_strings": [
+      {
+        "value": "http://pewter-manual.invalid/a?ref=desk",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000627",
+            "rva": "0x00002027"
+          }
+        ]
+      },
+      {
+        "value": "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000675",
+            "rva": "0x00002075"
+          }
+        ]
+      },
+      {
+        "value": "\\\\paper-share\\assets\\drafts\\index.md",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x000006a3",
+            "rva": "0x000020a3"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "http://pewter-manual.invalid/a?ref=desk",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x0000115e",
+        "argument": "log",
+        "match": "exact",
+        "length": 39,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x0000116f",
+        "argument": "log",
+        "match": "exact",
+        "length": 78,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x00001180",
+        "argument": "log",
+        "match": "exact",
+        "length": 46,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "\\\\paper-share\\assets\\drafts\\index.md",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x00001195",
+        "argument": "log",
+        "match": "exact",
+        "length": 36,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [],
+    "expected_urls": [],
+    "partial": false
+  },
+  "eval_16.exe": {
+    "raw_strings": [
+      {
+        "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x00000600",
+            "rva": "0x00002000"
+          }
+        ]
+      },
+      {
+        "value": "inventory note (for console display only)",
+        "encoding": "UTF-8",
+        "representation": "contiguous_pe_bytes",
+        "pe_locations": [
+          {
+            "file_offset": "0x0000064c",
+            "rva": "0x0000204c"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "encoding": "UTF-8",
+        "role": "url",
+        "sink": "fixture_http",
+        "callsite": "0x0000115e",
+        "argument": "url",
+        "match": "exact",
+        "length": 76,
+        "length_unit": "bytes"
+      },
+      {
+        "value": "inventory note (for console display only)",
+        "encoding": "UTF-8",
+        "role": "log",
+        "sink": "fixture_log",
+        "callsite": "0x00001173",
+        "argument": "log",
+        "match": "exact",
+        "length": 41,
+        "length_unit": "bytes"
+      }
+    ],
+    "relevant": [
+      {
+        "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "role": "url"
+      }
+    ],
+    "expected_urls": [
+      {
+        "raw": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "uri": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "sink": "fixture_http",
+        "callsite": "0x0000115e",
+        "argument_encoding": "UTF-8"
+      }
+    ],
+    "partial": false,
+    "backing_storage": [
+      {
+        "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12inventory note (for console display only)",
+        "encoding": "UTF-8",
+        "rva": "0x00002000",
+        "split_at_bytes": 76,
+        "nul_between_slices": false
+      }
+    ]
+  }
+}

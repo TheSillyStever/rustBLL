@@ -1,0 +1,3105 @@
+{
+  "dev_01.exe": {
+    "entry_rva": "0x000014c0",
+    "export_rvas": {
+      "fixture_http": "0x00001020",
+      "fixture_log": "0x000013f0",
+      "fixture_parts": "0x000010f0",
+      "fixture_wide": "0x00001320"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 105,
+    "callsites": [
+      {
+        "rva": "0x000015b1",
+        "instruction": "call",
+        "machine_bytes": "e86afaffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001020",
+        "entry_path_edges": 42
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 302,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000015b1",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+                "encoding": "UTF-8",
+                "length": 58,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "plaintext_absent_from_pe_runtime_decoded_url_verified"
+    ]
+  },
+  "dev_02.exe": {
+    "entry_rva": "0x00001163",
+    "export_rvas": {
+      "fixture_http": "0x00001027",
+      "fixture_log": "0x0000112b",
+      "fixture_parts": "0x0000105f",
+      "fixture_wide": "0x000010ec"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 78,
+    "callsites": [
+      {
+        "rva": "0x0000122a",
+        "instruction": "call",
+        "machine_bytes": "e8f8fdffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001027",
+        "entry_path_edges": 40
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 524,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000122a",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+                "encoding": "UTF-8",
+                "length": 58,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "plaintext_absent_from_pe_runtime_decoded_url_verified"
+    ]
+  },
+  "dev_03.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 109,
+    "callsites": [
+      {
+        "rva": "0x000014d4",
+        "instruction": "call",
+        "machine_bytes": "e827fbffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 7
+      },
+      {
+        "rva": "0x000014e6",
+        "instruction": "tail_jump",
+        "machine_bytes": "e9e5feffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 12
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 352,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014d4",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://cedar-probe.invalid/pulse?band=7",
+                "encoding": "UTF-8",
+                "length": 40,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014e6",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "https://cedar-probe.invalid/pulse?band=7",
+                "encoding": "UTF-8",
+                "length": 40,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "same_literal_at_distinct_http_and_log_callsites"
+    ]
+  },
+  "dev_04.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetEnvironmentVariableA"
+      ]
+    },
+    "reachable_instructions": 134,
+    "callsites": [
+      {
+        "rva": "0x000011db",
+        "instruction": "call",
+        "machine_bytes": "e858feffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x00001038",
+        "entry_path_edges": 47
+      }
+    ],
+    "runs": [
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "alpha-17"
+        },
+        "exit_code": 0,
+        "executed_instructions": 660,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000011db",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "http",
+                "encoding": "UTF-8",
+                "length": 4,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002010"
+              },
+              {
+                "value": "fern-bridge.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002014"
+              },
+              {
+                "value": "/session/lookup/alpha-17",
+                "encoding": "UTF-8",
+                "length": 24,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "tile_2027.north~west"
+        },
+        "exit_code": 0,
+        "executed_instructions": 1002,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000011db",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "http",
+                "encoding": "UTF-8",
+                "length": 4,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002010"
+              },
+              {
+                "value": "fern-bridge.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002014"
+              },
+              {
+                "value": "/session/lookup/tile_2027.north~west",
+                "encoding": "UTF-8",
+                "length": 36,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": null
+        },
+        "exit_code": 2,
+        "executed_instructions": 20,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "bad/path"
+        },
+        "exit_code": 2,
+        "executed_instructions": 99,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "exit_code": 2,
+        "executed_instructions": 20,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "two_environment_inputs_change_path_missing_invalid_oversize_rejected"
+    ]
+  },
+  "dev_05.exe": {
+    "entry_rva": "0x000014b0",
+    "export_rvas": {
+      "fixture_http": "0x00001010",
+      "fixture_log": "0x000013e0",
+      "fixture_parts": "0x000010e0",
+      "fixture_wide": "0x00001310"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetProcessHeap",
+        "HeapAlloc",
+        "HeapFree"
+      ]
+    },
+    "reachable_instructions": 108,
+    "callsites": [
+      {
+        "rva": "0x0000152e",
+        "instruction": "call",
+        "machine_bytes": "e8ddfaffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001010",
+        "entry_path_edges": 23
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 275,
+        "api_trace": [
+          "GetProcessHeap",
+          "HeapAlloc",
+          "GetProcessHeap",
+          "HeapFree",
+          "ExitProcess"
+        ],
+        "heap_events": [
+          {
+            "api": "HeapAlloc",
+            "size": 57,
+            "sinks_seen": 0
+          },
+          {
+            "api": "HeapFree",
+            "size": 57,
+            "sinks_seen": 1
+          }
+        ],
+        "calls": [
+          {
+            "callsite": "0x0000152e",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+                "encoding": "UTF-8",
+                "length": 57,
+                "length_unit": "bytes",
+                "storage": "live_heap_allocation",
+                "allocation_size": 57
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "url_sized_heap_allocation_at_sink_then_freed"
+    ]
+  },
+  "dev_06.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 65,
+    "callsites": [
+      {
+        "rva": "0x000014d0",
+        "instruction": "call",
+        "machine_bytes": "e8fbfeffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x000014e1",
+        "instruction": "call",
+        "machine_bytes": "e8eafeffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 8
+      },
+      {
+        "rva": "0x000014f2",
+        "instruction": "call",
+        "machine_bytes": "e8d9feffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 11
+      },
+      {
+        "rva": "0x00001507",
+        "instruction": "tail_jump",
+        "machine_bytes": "e9c4feffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 15
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 721,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014d0",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "https://chalk-example.invalid/reference/help?topic=paint",
+                "encoding": "UTF-8",
+                "length": 56,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014e1",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "http://saffron-sample.invalid/template?edition=paper",
+                "encoding": "UTF-8",
+                "length": 52,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002038"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014f2",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "C:\\bench\\logs\\debug-view.txt",
+                "encoding": "UTF-8",
+                "length": 28,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000206c"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001507",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "\\\\mock-share\\samples\\panel.svg",
+                "encoding": "UTF-8",
+                "length": 30,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002088"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "zero_entry_reachable_network_sinks"
+    ]
+  },
+  "dev_07.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 106,
+    "callsites": [
+      {
+        "rva": "0x000014d0",
+        "instruction": "call",
+        "machine_bytes": "e82bfbffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x000014e5",
+        "instruction": "tail_jump",
+        "machine_bytes": "e9e6feffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 9
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 361,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014d0",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://marble-note.invalid/v1/status?slot=amber",
+                "encoding": "UTF-8",
+                "length": 47,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014e5",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "palette loaded [marble edition]",
+                "encoding": "UTF-8",
+                "length": 31,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000202f"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "adjacent_pointer_delta_and_bytes"
+    ]
+  },
+  "dev_08.exe": {
+    "entry_rva": "0x0000114c",
+    "export_rvas": {
+      "fixture_http": "0x00001010",
+      "fixture_log": "0x00001114",
+      "fixture_parts": "0x00001048",
+      "fixture_wide": "0x000010d5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetProcessHeap",
+        "HeapAlloc",
+        "HeapFree"
+      ]
+    },
+    "reachable_instructions": 76,
+    "callsites": [
+      {
+        "rva": "0x000011bb",
+        "instruction": "call",
+        "machine_bytes": "e850feffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001010",
+        "entry_path_edges": 23
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 447,
+        "api_trace": [
+          "GetProcessHeap",
+          "HeapAlloc",
+          "GetProcessHeap",
+          "HeapFree",
+          "ExitProcess"
+        ],
+        "heap_events": [
+          {
+            "api": "HeapAlloc",
+            "size": 57,
+            "sinks_seen": 0
+          },
+          {
+            "api": "HeapFree",
+            "size": 57,
+            "sinks_seen": 1
+          }
+        ],
+        "calls": [
+          {
+            "callsite": "0x000011bb",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+                "encoding": "UTF-8",
+                "length": 57,
+                "length_unit": "bytes",
+                "storage": "live_heap_allocation",
+                "allocation_size": 57
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "url_sized_heap_allocation_at_sink_then_freed"
+    ]
+  },
+  "dev_09.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 70,
+    "callsites": [
+      {
+        "rva": "0x00001184",
+        "instruction": "call",
+        "machine_bytes": "e8affeffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x00001038",
+        "entry_path_edges": 12
+      },
+      {
+        "rva": "0x000011b3",
+        "instruction": "call",
+        "machine_bytes": "e880feffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x00001038",
+        "entry_path_edges": 20
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 700,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x00001184",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              },
+              {
+                "value": "juniper-lab.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002005"
+              },
+              {
+                "value": "/ink?format=short",
+                "encoding": "UTF-8",
+                "length": 17,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002018"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000011b3",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              },
+              {
+                "value": "cobalt-quay.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002029"
+              },
+              {
+                "value": "/packets/next?cursor=17",
+                "encoding": "UTF-8",
+                "length": 23,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000203c"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "two_distinct_fragment_pairings_no_complete_pe_literal"
+    ]
+  },
+  "dev_10.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 33,
+    "callsites": [
+      {
+        "rva": "0x0000115e",
+        "instruction": "call",
+        "machine_bytes": "e8a1ffffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x0000116f",
+        "instruction": "call",
+        "machine_bytes": "e890ffffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 8
+      },
+      {
+        "rva": "0x00001180",
+        "instruction": "call",
+        "machine_bytes": "e87fffffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 11
+      },
+      {
+        "rva": "0x00001195",
+        "instruction": "tail_jump",
+        "machine_bytes": "e96affffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 15
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 1221,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000115e",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "https://chalk-example.invalid/reference/help?topic=paint",
+                "encoding": "UTF-8",
+                "length": 56,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x0000116f",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "http://saffron-sample.invalid/template?edition=paper",
+                "encoding": "UTF-8",
+                "length": 52,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002038"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001180",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "C:\\bench\\logs\\debug-view.txt",
+                "encoding": "UTF-8",
+                "length": 28,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000206c"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001195",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "\\\\mock-share\\samples\\panel.svg",
+                "encoding": "UTF-8",
+                "length": 30,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002088"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "zero_entry_reachable_network_sinks"
+    ]
+  },
+  "dev_11.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 42,
+    "callsites": [
+      {
+        "rva": "0x0000115e",
+        "instruction": "call",
+        "machine_bytes": "e89dfeffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x00001173",
+        "instruction": "tail_jump",
+        "machine_bytes": "e98cffffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 9
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 579,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000115e",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://marble-note.invalid/v1/status?slot=amber",
+                "encoding": "UTF-8",
+                "length": 47,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001173",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "palette loaded [marble edition]",
+                "encoding": "UTF-8",
+                "length": 31,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000202f"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "adjacent_pointer_delta_and_bytes"
+    ]
+  },
+  "dev_12.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 22,
+    "callsites": [
+      {
+        "rva": "0x0000115a",
+        "instruction": "tail_jump",
+        "machine_bytes": "e9a1feffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 4
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 298,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000115a",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://cedar-probe.invalid/pulse?band=7",
+                "encoding": "UTF-8",
+                "length": 40,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact"
+    ]
+  },
+  "dev_13.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 109,
+    "callsites": [
+      {
+        "rva": "0x000014d0",
+        "instruction": "call",
+        "machine_bytes": "e82bfbffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x000014e5",
+        "instruction": "tail_jump",
+        "machine_bytes": "e916feffff",
+        "sink": "fixture_wide",
+        "target_rva": "0x00001300",
+        "entry_path_edges": 9
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 367,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014d0",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://linden-map.invalid/café/雨?vue=été",
+                "encoding": "UTF-8",
+                "length": 46,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014e5",
+            "sink": "fixture_wide",
+            "arguments": [
+              {
+                "value": "http://opal-legend.invalid/街区/🧭?色=青",
+                "encoding": "UTF-16LE",
+                "length": 36,
+                "length_unit": "u16_code_units",
+                "storage": "image",
+                "rva": "0x0000202e",
+                "nul_terminated": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "raw_utf8_and_nul_terminated_utf16_units_no_utf8_wide_duplicate"
+    ]
+  },
+  "dev_14.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 44,
+    "callsites": [
+      {
+        "rva": "0x0000115e",
+        "instruction": "call",
+        "machine_bytes": "e89dfeffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x00001173",
+        "instruction": "tail_jump",
+        "machine_bytes": "e94dffffff",
+        "sink": "fixture_wide",
+        "target_rva": "0x000010c5",
+        "entry_path_edges": 9
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 609,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000115e",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://linden-map.invalid/café/雨?vue=été",
+                "encoding": "UTF-8",
+                "length": 46,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001173",
+            "sink": "fixture_wide",
+            "arguments": [
+              {
+                "value": "http://opal-legend.invalid/街区/🧭?色=青",
+                "encoding": "UTF-16LE",
+                "length": 36,
+                "length_unit": "u16_code_units",
+                "storage": "image",
+                "rva": "0x0000202e",
+                "nul_terminated": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "raw_utf8_and_nul_terminated_utf16_units_no_utf8_wide_duplicate"
+    ]
+  },
+  "dev_15.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 164,
+    "callsites": [
+      {
+        "rva": "0x000014f6",
+        "instruction": "call",
+        "machine_bytes": "e8d5fbffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x000010d0",
+        "entry_path_edges": 12
+      },
+      {
+        "rva": "0x00001525",
+        "instruction": "call",
+        "machine_bytes": "e8a6fbffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x000010d0",
+        "entry_path_edges": 20
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 503,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014f6",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              },
+              {
+                "value": "juniper-lab.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002005"
+              },
+              {
+                "value": "/ink?format=short",
+                "encoding": "UTF-8",
+                "length": 17,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002018"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001525",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              },
+              {
+                "value": "cobalt-quay.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002029"
+              },
+              {
+                "value": "/packets/next?cursor=17",
+                "encoding": "UTF-8",
+                "length": 23,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000203c"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "two_distinct_fragment_pairings_no_complete_pe_literal"
+    ]
+  },
+  "dev_16.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetEnvironmentVariableA"
+      ]
+    },
+    "reachable_instructions": 272,
+    "callsites": [
+      {
+        "rva": "0x00001653",
+        "instruction": "call",
+        "machine_bytes": "e878faffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x000010d0",
+        "entry_path_edges": 76
+      }
+    ],
+    "runs": [
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "alpha-17"
+        },
+        "exit_code": 0,
+        "executed_instructions": 442,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x00001653",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "http",
+                "encoding": "UTF-8",
+                "length": 4,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002010"
+              },
+              {
+                "value": "fern-bridge.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002014"
+              },
+              {
+                "value": "/session/lookup/alpha-17",
+                "encoding": "UTF-8",
+                "length": 24,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "tile_2027.north~west"
+        },
+        "exit_code": 0,
+        "executed_instructions": 669,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x00001653",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "http",
+                "encoding": "UTF-8",
+                "length": 4,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002010"
+              },
+              {
+                "value": "fern-bridge.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002014"
+              },
+              {
+                "value": "/session/lookup/tile_2027.north~west",
+                "encoding": "UTF-8",
+                "length": 36,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": null
+        },
+        "exit_code": 2,
+        "executed_instructions": 18,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "bad/path"
+        },
+        "exit_code": 2,
+        "executed_instructions": 73,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "exit_code": 2,
+        "executed_instructions": 18,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "two_environment_inputs_change_path_missing_invalid_oversize_rejected"
+    ]
+  },
+  "eval_01.exe": {
+    "entry_rva": "0x000014c0",
+    "export_rvas": {
+      "fixture_http": "0x00001020",
+      "fixture_log": "0x000013f0",
+      "fixture_parts": "0x000010f0",
+      "fixture_wide": "0x00001320"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 102,
+    "callsites": [
+      {
+        "rva": "0x00001596",
+        "instruction": "call",
+        "machine_bytes": "e885faffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001020",
+        "entry_path_edges": 38
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 230,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x00001596",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://velvet-vault.invalid/r?nonce=lx8",
+                "encoding": "UTF-8",
+                "length": 39,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "plaintext_absent_from_pe_runtime_decoded_url_verified"
+    ]
+  },
+  "eval_02.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 67,
+    "callsites": [
+      {
+        "rva": "0x00001180",
+        "instruction": "call",
+        "machine_bytes": "e8b3feffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x00001038",
+        "entry_path_edges": 10
+      },
+      {
+        "rva": "0x000011b3",
+        "instruction": "call",
+        "machine_bytes": "e880feffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x00001038",
+        "entry_path_edges": 18
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 837,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x00001180",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "http",
+                "encoding": "UTF-8",
+                "length": 4,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              },
+              {
+                "value": "seagrass-jetty.invalid",
+                "encoding": "UTF-8",
+                "length": 22,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002004"
+              },
+              {
+                "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+                "encoding": "UTF-8",
+                "length": 52,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201a"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000011b3",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000204e"
+              },
+              {
+                "value": "topaz-orbit.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002053"
+              },
+              {
+                "value": "/q?n=2",
+                "encoding": "UTF-8",
+                "length": 6,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002066"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "two_distinct_fragment_pairings_no_complete_pe_literal"
+    ]
+  },
+  "eval_03.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 109,
+    "callsites": [
+      {
+        "rva": "0x000014d0",
+        "instruction": "call",
+        "machine_bytes": "e82bfbffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x000014e5",
+        "instruction": "tail_jump",
+        "machine_bytes": "e916feffff",
+        "sink": "fixture_wide",
+        "target_rva": "0x00001300",
+        "entry_path_edges": 9
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 457,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014d0",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+                "encoding": "UTF-8",
+                "length": 64,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014e5",
+            "sink": "fixture_wide",
+            "arguments": [
+              {
+                "value": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+                "encoding": "UTF-16LE",
+                "length": 44,
+                "length_unit": "u16_code_units",
+                "storage": "image",
+                "rva": "0x00002040",
+                "nul_terminated": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "raw_utf8_and_nul_terminated_utf16_units_no_utf8_wide_duplicate"
+    ]
+  },
+  "eval_04.exe": {
+    "entry_rva": "0x00001162",
+    "export_rvas": {
+      "fixture_http": "0x00001026",
+      "fixture_log": "0x0000112a",
+      "fixture_parts": "0x0000105e",
+      "fixture_wide": "0x000010eb"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 86,
+    "callsites": [
+      {
+        "rva": "0x00001240",
+        "instruction": "call",
+        "machine_bytes": "e8e1fdffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001026",
+        "entry_path_edges": 37
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 380,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x00001240",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://velvet-vault.invalid/r?nonce=lx8",
+                "encoding": "UTF-8",
+                "length": 39,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "plaintext_absent_from_pe_runtime_decoded_url_verified"
+    ]
+  },
+  "eval_05.exe": {
+    "entry_rva": "0x0000114c",
+    "export_rvas": {
+      "fixture_http": "0x00001010",
+      "fixture_log": "0x00001114",
+      "fixture_parts": "0x00001048",
+      "fixture_wide": "0x000010d5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetProcessHeap",
+        "HeapAlloc",
+        "HeapFree"
+      ]
+    },
+    "reachable_instructions": 73,
+    "callsites": [
+      {
+        "rva": "0x000011ac",
+        "instruction": "call",
+        "machine_bytes": "e85ffeffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001010",
+        "entry_path_edges": 20
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 290,
+        "api_trace": [
+          "GetProcessHeap",
+          "HeapAlloc",
+          "GetProcessHeap",
+          "HeapFree",
+          "ExitProcess"
+        ],
+        "heap_events": [
+          {
+            "api": "HeapAlloc",
+            "size": 35,
+            "sinks_seen": 0
+          },
+          {
+            "api": "HeapFree",
+            "size": 35,
+            "sinks_seen": 1
+          }
+        ],
+        "calls": [
+          {
+            "callsite": "0x000011ac",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://wren-compass.invalid/x?k=map",
+                "encoding": "UTF-8",
+                "length": 35,
+                "length_unit": "bytes",
+                "storage": "live_heap_allocation",
+                "allocation_size": 35
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "url_sized_heap_allocation_at_sink_then_freed"
+    ]
+  },
+  "eval_06.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 65,
+    "callsites": [
+      {
+        "rva": "0x000014d0",
+        "instruction": "call",
+        "machine_bytes": "e8fbfeffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x000014e1",
+        "instruction": "call",
+        "machine_bytes": "e8eafeffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 8
+      },
+      {
+        "rva": "0x000014f2",
+        "instruction": "call",
+        "machine_bytes": "e8d9feffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 11
+      },
+      {
+        "rva": "0x00001507",
+        "instruction": "tail_jump",
+        "machine_bytes": "e9c4feffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 15
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 862,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014d0",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "http://pewter-manual.invalid/a?ref=desk",
+                "encoding": "UTF-8",
+                "length": 39,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014e1",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+                "encoding": "UTF-8",
+                "length": 78,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002027"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014f2",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+                "encoding": "UTF-8",
+                "length": 46,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002075"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001507",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "\\\\paper-share\\assets\\drafts\\index.md",
+                "encoding": "UTF-8",
+                "length": 36,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x000020a3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "zero_entry_reachable_network_sinks"
+    ]
+  },
+  "eval_07.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 161,
+    "callsites": [
+      {
+        "rva": "0x000014f2",
+        "instruction": "call",
+        "machine_bytes": "e8d9fbffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x000010d0",
+        "entry_path_edges": 10
+      },
+      {
+        "rva": "0x00001525",
+        "instruction": "call",
+        "machine_bytes": "e8a6fbffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x000010d0",
+        "entry_path_edges": 18
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 560,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014f2",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "http",
+                "encoding": "UTF-8",
+                "length": 4,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              },
+              {
+                "value": "seagrass-jetty.invalid",
+                "encoding": "UTF-8",
+                "length": 22,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002004"
+              },
+              {
+                "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+                "encoding": "UTF-8",
+                "length": 52,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201a"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001525",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000204e"
+              },
+              {
+                "value": "topaz-orbit.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002053"
+              },
+              {
+                "value": "/q?n=2",
+                "encoding": "UTF-8",
+                "length": 6,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002066"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "two_distinct_fragment_pairings_no_complete_pe_literal"
+    ]
+  },
+  "eval_08.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 54,
+    "callsites": [
+      {
+        "rva": "0x000014cc",
+        "instruction": "tail_jump",
+        "machine_bytes": "e92ffbffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 4
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 305,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014cc",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+                "encoding": "UTF-8",
+                "length": 73,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact"
+    ]
+  },
+  "eval_09.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 44,
+    "callsites": [
+      {
+        "rva": "0x0000115e",
+        "instruction": "call",
+        "machine_bytes": "e89dfeffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x00001173",
+        "instruction": "tail_jump",
+        "machine_bytes": "e94dffffff",
+        "sink": "fixture_wide",
+        "target_rva": "0x000010c5",
+        "entry_path_edges": 9
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 791,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000115e",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+                "encoding": "UTF-8",
+                "length": 64,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001173",
+            "sink": "fixture_wide",
+            "arguments": [
+              {
+                "value": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+                "encoding": "UTF-16LE",
+                "length": 44,
+                "length_unit": "u16_code_units",
+                "storage": "image",
+                "rva": "0x00002040",
+                "nul_terminated": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "raw_utf8_and_nul_terminated_utf16_units_no_utf8_wide_duplicate"
+    ]
+  },
+  "eval_10.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 22,
+    "callsites": [
+      {
+        "rva": "0x0000115a",
+        "instruction": "tail_jump",
+        "machine_bytes": "e9a1feffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 4
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 529,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000115a",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+                "encoding": "UTF-8",
+                "length": 73,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact"
+    ]
+  },
+  "eval_11.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 106,
+    "callsites": [
+      {
+        "rva": "0x000014d0",
+        "instruction": "call",
+        "machine_bytes": "e82bfbffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x000014e5",
+        "instruction": "tail_jump",
+        "machine_bytes": "e9e6feffff",
+        "sink": "fixture_log",
+        "target_rva": "0x000013d0",
+        "entry_path_edges": 9
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 493,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000014d0",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+                "encoding": "UTF-8",
+                "length": 76,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x000014e5",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "inventory note (for console display only)",
+                "encoding": "UTF-8",
+                "length": 41,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000204c"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "adjacent_pointer_delta_and_bytes"
+    ]
+  },
+  "eval_12.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetEnvironmentVariableA"
+      ]
+    },
+    "reachable_instructions": 135,
+    "callsites": [
+      {
+        "rva": "0x000011e3",
+        "instruction": "call",
+        "machine_bytes": "e850feffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x00001038",
+        "entry_path_edges": 48
+      }
+    ],
+    "runs": [
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "alpha-17"
+        },
+        "exit_code": 0,
+        "executed_instructions": 798,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000011e3",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201a"
+              },
+              {
+                "value": "spruce-span.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201f"
+              },
+              {
+                "value": "/routing/instances/by-key/alpha-17",
+                "encoding": "UTF-8",
+                "length": 34,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "tile_2027.north~west"
+        },
+        "exit_code": 0,
+        "executed_instructions": 1140,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000011e3",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201a"
+              },
+              {
+                "value": "spruce-span.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201f"
+              },
+              {
+                "value": "/routing/instances/by-key/tile_2027.north~west",
+                "encoding": "UTF-8",
+                "length": 46,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": null
+        },
+        "exit_code": 2,
+        "executed_instructions": 20,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "bad/path"
+        },
+        "exit_code": 2,
+        "executed_instructions": 99,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "exit_code": 2,
+        "executed_instructions": 20,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "two_environment_inputs_change_path_missing_invalid_oversize_rejected"
+    ]
+  },
+  "eval_13.exe": {
+    "entry_rva": "0x000014b0",
+    "export_rvas": {
+      "fixture_http": "0x00001010",
+      "fixture_log": "0x000013e0",
+      "fixture_parts": "0x000010e0",
+      "fixture_wide": "0x00001310"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetProcessHeap",
+        "HeapAlloc",
+        "HeapFree"
+      ]
+    },
+    "reachable_instructions": 105,
+    "callsites": [
+      {
+        "rva": "0x0000151f",
+        "instruction": "call",
+        "machine_bytes": "e8ecfaffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001010",
+        "entry_path_edges": 20
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 194,
+        "api_trace": [
+          "GetProcessHeap",
+          "HeapAlloc",
+          "GetProcessHeap",
+          "HeapFree",
+          "ExitProcess"
+        ],
+        "heap_events": [
+          {
+            "api": "HeapAlloc",
+            "size": 35,
+            "sinks_seen": 0
+          },
+          {
+            "api": "HeapFree",
+            "size": 35,
+            "sinks_seen": 1
+          }
+        ],
+        "calls": [
+          {
+            "callsite": "0x0000151f",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "http://wren-compass.invalid/x?k=map",
+                "encoding": "UTF-8",
+                "length": 35,
+                "length_unit": "bytes",
+                "storage": "live_heap_allocation",
+                "allocation_size": 35
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "url_sized_heap_allocation_at_sink_then_freed"
+    ]
+  },
+  "eval_14.exe": {
+    "entry_rva": "0x000014a0",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x000013d0",
+      "fixture_parts": "0x000010d0",
+      "fixture_wide": "0x00001300"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetEnvironmentVariableA"
+      ]
+    },
+    "reachable_instructions": 292,
+    "callsites": [
+      {
+        "rva": "0x000016c4",
+        "instruction": "call",
+        "machine_bytes": "e807faffff",
+        "sink": "fixture_parts",
+        "target_rva": "0x000010d0",
+        "entry_path_edges": 96
+      }
+    ],
+    "runs": [
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "alpha-17"
+        },
+        "exit_code": 0,
+        "executed_instructions": 516,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000016c4",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201a"
+              },
+              {
+                "value": "spruce-span.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201f"
+              },
+              {
+                "value": "/routing/instances/by-key/alpha-17",
+                "encoding": "UTF-8",
+                "length": 34,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "tile_2027.north~west"
+        },
+        "exit_code": 0,
+        "executed_instructions": 743,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x000016c4",
+            "sink": "fixture_parts",
+            "arguments": [
+              {
+                "value": "https",
+                "encoding": "UTF-8",
+                "length": 5,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201a"
+              },
+              {
+                "value": "spruce-span.invalid",
+                "encoding": "UTF-8",
+                "length": 19,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000201f"
+              },
+              {
+                "value": "/routing/instances/by-key/tile_2027.north~west",
+                "encoding": "UTF-8",
+                "length": 46,
+                "length_unit": "bytes",
+                "storage": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": null
+        },
+        "exit_code": 2,
+        "executed_instructions": 18,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "bad/path"
+        },
+        "exit_code": 2,
+        "executed_instructions": 73,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      },
+      {
+        "environment": {
+          "FIXTURE_ROUTE": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "exit_code": 2,
+        "executed_instructions": 18,
+        "api_trace": [
+          "GetEnvironmentVariableA",
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": []
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "two_environment_inputs_change_path_missing_invalid_oversize_rejected"
+    ]
+  },
+  "eval_15.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 33,
+    "callsites": [
+      {
+        "rva": "0x0000115e",
+        "instruction": "call",
+        "machine_bytes": "e8a1ffffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x0000116f",
+        "instruction": "call",
+        "machine_bytes": "e890ffffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 8
+      },
+      {
+        "rva": "0x00001180",
+        "instruction": "call",
+        "machine_bytes": "e87fffffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 11
+      },
+      {
+        "rva": "0x00001195",
+        "instruction": "tail_jump",
+        "machine_bytes": "e96affffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 15
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 1452,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000115e",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "http://pewter-manual.invalid/a?ref=desk",
+                "encoding": "UTF-8",
+                "length": 39,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x0000116f",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+                "encoding": "UTF-8",
+                "length": 78,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002027"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001180",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+                "encoding": "UTF-8",
+                "length": 46,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002075"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001195",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "\\\\paper-share\\assets\\drafts\\index.md",
+                "encoding": "UTF-8",
+                "length": 36,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x000020a3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "zero_entry_reachable_network_sinks"
+    ]
+  },
+  "eval_16.exe": {
+    "entry_rva": "0x0000113c",
+    "export_rvas": {
+      "fixture_http": "0x00001000",
+      "fixture_log": "0x00001104",
+      "fixture_parts": "0x00001038",
+      "fixture_wide": "0x000010c5"
+    },
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess"
+      ]
+    },
+    "reachable_instructions": 42,
+    "callsites": [
+      {
+        "rva": "0x0000115e",
+        "instruction": "call",
+        "machine_bytes": "e89dfeffff",
+        "sink": "fixture_http",
+        "target_rva": "0x00001000",
+        "entry_path_edges": 5
+      },
+      {
+        "rva": "0x00001173",
+        "instruction": "tail_jump",
+        "machine_bytes": "e98cffffff",
+        "sink": "fixture_log",
+        "target_rva": "0x00001104",
+        "entry_path_edges": 9
+      }
+    ],
+    "runs": [
+      {
+        "environment": {},
+        "exit_code": 0,
+        "executed_instructions": 852,
+        "api_trace": [
+          "ExitProcess"
+        ],
+        "heap_events": [],
+        "calls": [
+          {
+            "callsite": "0x0000115e",
+            "sink": "fixture_http",
+            "arguments": [
+              {
+                "value": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+                "encoding": "UTF-8",
+                "length": 76,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x00002000"
+              }
+            ]
+          },
+          {
+            "callsite": "0x00001173",
+            "sink": "fixture_log",
+            "arguments": [
+              {
+                "value": "inventory note (for console display only)",
+                "encoding": "UTF-8",
+                "length": 41,
+                "length_unit": "bytes",
+                "storage": "image",
+                "rva": "0x0000204c"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "pe32_plus_amd64",
+      "four_distinct_unforwarded_sink_exports",
+      "stripped_no_coff_or_codeview",
+      "kernel32_import_allowlist",
+      "entry_cfg_exact_sink_edges",
+      "emulated_abi_arguments_exact",
+      "adjacent_pointer_delta_and_bytes"
+    ]
+  }
+}

@@ -131,3 +131,19 @@ How it was verified: Prior reading of the sources would alert if something compl
 + spot checked the provided information against the sources
 
 Link: https://share.gemini.google/R0KZmNWg0J4f
+
+---
+
+### 05.12.2026
+
+Date: 05.12.2026 / ~23:00
+
+Tool/model: OpenAI GPT 6.2 Sol on Extra High Thinking Effort.
+
+Purpose: Get unbiased testing material.
+
+Prompt summary: I need you to independently create a reproducible benchmark suite of 32 harmless test binaries. [...]
+
+Output used: rust-url-recovery-benchmark.zip
+
+Link: https://chatgpt.com/share/6b156c76-c190-83ed-b98a-7992cfb645e9

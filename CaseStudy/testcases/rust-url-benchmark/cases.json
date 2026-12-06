@@ -1,0 +1,80 @@
+{
+  "dev": {
+    "direct": {
+      "url": "https://cedar-probe.invalid/pulse?band=7",
+      "also_log_profile": "3"
+    },
+    "adjacent": {
+      "url": "http://marble-note.invalid/v1/status?slot=amber",
+      "log": "palette loaded [marble edition]"
+    },
+    "owned": {
+      "url": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief"
+    },
+    "fragmented": {
+      "pairs": [
+        ["https", "juniper-lab.invalid", "/ink?format=short"],
+        ["https", "cobalt-quay.invalid", "/packets/next?cursor=17"]
+      ]
+    },
+    "dynamic": {
+      "scheme": "http",
+      "host": "fern-bridge.invalid",
+      "prefix": "/session/lookup/"
+    },
+    "obfuscated": {
+      "url": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2"
+    },
+    "unicode": {
+      "utf8": "https://linden-map.invalid/café/雨?vue=été",
+      "utf16": "http://opal-legend.invalid/街区/🧭?色=青"
+    },
+    "logging": {
+      "values": [
+        "https://chalk-example.invalid/reference/help?topic=paint",
+        "http://saffron-sample.invalid/template?edition=paper",
+        "C:\\bench\\logs\\debug-view.txt",
+        "\\\\mock-share\\samples\\panel.svg"
+      ]
+    }
+  },
+  "eval": {
+    "direct": {
+      "url": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+      "also_log_profile": null
+    },
+    "adjacent": {
+      "url": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+      "log": "inventory note (for console display only)"
+    },
+    "owned": {
+      "url": "http://wren-compass.invalid/x?k=map"
+    },
+    "fragmented": {
+      "pairs": [
+        ["http", "seagrass-jetty.invalid", "/media/playlists/final/playlist.m3u?lang=fr&limit=21"],
+        ["https", "topaz-orbit.invalid", "/q?n=2"]
+      ]
+    },
+    "dynamic": {
+      "scheme": "https",
+      "host": "spruce-span.invalid",
+      "prefix": "/routing/instances/by-key/"
+    },
+    "obfuscated": {
+      "url": "http://velvet-vault.invalid/r?nonce=lx8"
+    },
+    "unicode": {
+      "utf8": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+      "utf16": "https://quartz-index.invalid/β/🚲?号=九&mode=深"
+    },
+    "logging": {
+      "values": [
+        "http://pewter-manual.invalid/a?ref=desk",
+        "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+        "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+        "\\\\paper-share\\assets\\drafts\\index.md"
+      ]
+    }
+  }
+}
