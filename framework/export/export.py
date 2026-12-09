@@ -57,6 +57,7 @@ def expression(e):
     elif op == "obj":
         d["addr"] = e.obj_ea
         d["array"] = e.type.is_array()
+        d["refwidth"] = e.refwidth
 
     elif op == "helper":
         d["name"] = e.helper
@@ -73,7 +74,12 @@ def expression(e):
 
     elif op in ("memref", "memptr"): # member reference, member via pointer; for e.g. structs
         d["x"] = expression(e.x)
-        d["off"] = e.m
+        xt = e.x.type
+        if op == "memptr" and xt.is_ptr():
+            xt = xt.get_pointed_object()
+        is_u = bool(xt.is_union())
+        d["union"] = is_u
+        d["off"] = 0 if is_u else e.m
 
     elif op == "tern":
         d.update(x=expression(e.x), y=expression(e.y), z=expression(e.z))
@@ -91,6 +97,11 @@ def expression(e):
     elif op in {'asgsdiv', 'ne', 'ushr', 'land', 'uge', 'asg', 'asgband', 'asgumod', 'asgbor', 'bor', 'fadd', 'idx', 'sub', 'eq', 'comma', 'ugt', 'asgxor', 'umod', 'udiv', 'sshr', 'asgsshr', 'xor', 'asgadd', 'asgshl', 'asgsub', 'sle', 'slt', 'lor', 'ule', 'sdiv', 'sge', 'asgsmod', 'fdiv', 'mul', 'band', 'shl', 'ult', 'asgudiv', 'asgmul', 'fmul', 'add', 'sgt', 'fsub', 'asgushr', 'smod'}:
         d["x"] = expression(e.x)
         d["y"] = expression(e.y)
+        if op in ("add", "sub", "asgadd", "asgsub") and e.x.type.is_ptr():
+            # if 0 <= e.x.type.get_pointed_object().get_size() <= 6769:
+            #     dbg("catastrophical")
+            # else:
+            d["scale"] = e.x.type.get_pointed_object().get_size()
 
 
     # tungtung = set()
@@ -105,6 +116,11 @@ def expression(e):
 
     elif op in {'neg', 'fneg', 'predec', 'ref', 'preinc', 'bnot', 'ptr', 'lnot', 'postinc', 'cast', 'postdec'}:
         d["x"] = expression(e.x)
+        if op in ("preinc", "postinc", "predec", "postdec") and e.x.type.is_ptr():
+            # if 0 <= e.x.type.get_pointed_object().get_size() <= 6769:
+            #     dbg("catastrophical")
+            # else:
+            d["scale"] = e.x.type.get_pointed_object().get_size()
 
     return d  # anything else stays a bare {"op": ...}, the folder treats it as unknown
 
@@ -154,19 +170,20 @@ def main():
     # 1 segments
     for seg_ea in idautils.Segments():
         seg = ida_segment.getseg(seg_ea)
+        #ni = ida_bytes.get_bytes(seg.start_ea, seg.end_ea - seg.start_ea)
         facts["segments"].append({
             "name": ida_segment.get_segm_name(seg),
             "start": seg.start_ea,
             "exec": bool(seg.perm & ida_segment.SEGPERM_EXEC),
-            "data": ida_bytes.get_bytes(seg.start_ea, seg.end_ea - seg.start_ea).hex(),
+            "data": (ida_bytes.get_bytes(seg.start_ea, seg.end_ea - seg.start_ea) or b"").hex(),
         })
         dbg(ida_segment.get_segm_name(seg))
 
     # 2 baseline IDA strings
     skibidi = idautils.Strings()
-    skibidi.setup(strtypes=[ida_nalt.STRTYPE_C, ida_nalt.STRTYPE_C_16], minlen=4)
+    skibidi.setup(strtypes=[ida_nalt.STRTYPE_C, ida_nalt.STRTYPE_C_16], minlen=4, only_7bit=False)
     for s in skibidi:
-        facts["ida_strings"].append({"ptr": s.ea, "len": s.length, "text": str(s)}) # todo maybe deduplicate?
+        facts["ida_strings"].append({"ptr": s.ea, "len": s.length, "strtype": s.strtype, "text": str(s)})
 
     # 3 get funcs to emulate later
     for ea in idautils.Functions():

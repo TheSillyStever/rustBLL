@@ -147,3 +147,21 @@ Prompt summary: I need you to independently create a reproducible benchmark suit
 Output used: rust-url-recovery-benchmark.zip
 
 Link: https://chatgpt.com/share/6b156c76-c190-83ed-b98a-7992cfb645e9
+
+---
+
+### 09.12.2026
+
+Date: 09.12.2026 / ~20:30
+
+Tool/model: Google Gemini 4 Neon on High Thinking Effort.
+
+Purpose: Get a better understanding and directions for UTF-16LE
+
+Prompt summary: Explain how to reliably extract UTF-16 strings from function calls without false positives.
+
+Output used: All info, especially suggestions from point 3 "Three-Stage Fallback for (ptr, count, callee)"
+
+How it was verified: Code kinda works
+
+Link: https://share.gemini.google/qkGL1ISlGl7p

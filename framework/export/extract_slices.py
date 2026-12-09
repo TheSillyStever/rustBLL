@@ -7,6 +7,12 @@ import sys
 from pathlib import Path
 import bisect
 
+from collections import Counter
+UNHANDLED = Counter()
+def miss(kind, name):
+    UNHANDLED[(kind, name)] += 1
+
+
 def dbg(o):
     if 0 == 0:
         print("[DBG] " + str(o))
@@ -37,6 +43,8 @@ TUNGTUNG = {
 }
 
 TUNGSIGNED = {"slt": "ult", "sle": "ule", "sgt": "ugt", "sge": "uge", "sshr": "ushr"}
+PART = {"LOBYTE": 0, "LOWORD": 0, "LODWORD": 0, "HIBYTE": 1, "HIWORD": 2, "HIDWORD": 4}
+UNIT = {"BYTE": 1, "WORD": 2, "DWORD": 4}
 
 
 def get_text(raw):
@@ -77,6 +85,39 @@ def to_signed(v, size):
         return v
     w = v % (256 ** size)
     return int.from_bytes(w.to_bytes(size, "big"), "big", signed=True)
+
+
+def part_offset(name):
+    if name in PART:
+        return PART[name]
+    for unit, width in UNIT.items():
+        if name.startswith(unit):
+            suffix = name[len(unit):]
+            if suffix.isdigit():
+                return int(suffix) * width
+    return None
+
+
+def try_utf16_slice(raw, min_chars=4, wide_hint=False):
+    if not raw or len(raw) < min_chars * 2 or len(raw) % 2 != 0 or len(raw) > MAX_LEN * 2:
+        return None
+    if not wide_hint and b"\x00" not in raw:
+        return None
+    high = raw[1::2] # aka every odd byte which shall be 0x00
+    if high.count(0) * 2 < len(high):
+        return None
+    try:
+        s = raw.decode("utf-16-le")
+    except Exception as e:
+        dbg(e)
+    if s.endswith("\x00"):
+        s = s[:-1]
+    if len(s) < min_chars:
+        return None
+    for c in s:
+        if not c.isprintable() and c not in "\r\n\t":
+            return None
+    return s
 
 
 class Folder:
@@ -189,6 +230,15 @@ class Folder:
             return None
         if op in ("memref", "memptr"):
             dbg("not implemented")
+        if op == "call" and e.get("args"):
+            off = part_offset(e["callee"])
+            if off is not None:
+                base = self.where(e["args"][0])
+                if isinstance(base, int):
+                    return base + off
+            miss("lhs_macro", e["callee"])
+            return None
+        miss("where_op", op)
         return None
 
     def value(self, e, load_sz=None):
@@ -201,7 +251,8 @@ class Folder:
         if op in ("var", "obj", "ptr", "idx", "memref", "memptr"):
             loc = self.where(e)
             is_arr = e.get("array") or (op == "var" and e["var"] < len(self.lvars) and self.lvars[e["var"]]["width"] > 8)
-            if (is_arr or size == 0 or size > 8) and not load_sz:
+            is_obj_ptr = (op == "obj" and e.get("refwidth", 1) <= 0)
+            if (is_arr or is_obj_ptr or size == 0 or size > 8) and not load_sz:
                 return loc
             return self.load(loc, load_sz or size)
         if op == "ref":
@@ -261,6 +312,7 @@ class Folder:
             return self.call(e)
         if "x" in e and "y" in e:
             return self.binary(op, self.value(e["x"]), self.value(e["y"]), e)
+        miss("expr_op", op)
         return None
 
     def assign(self, lhs, v, size, site=None):
@@ -289,6 +341,7 @@ class Folder:
                 self.stack_slices.append({
                     "ptr": ptr,
                     "text": text,
+                    "encoding": "utf-8",
                     "len": len(raw),
                     "site": site,
                     "recovery": recovery,
@@ -302,7 +355,7 @@ class Folder:
         size = e.get("size", 0)
 
         if op in ("add", "sub"):
-            step = b # * e.get("scale", 1)
+            step = b * e.get("scale", 1)
             if op == "sub":
                 step = -step
             if is_virtual_ptr(a):
@@ -329,39 +382,117 @@ class Folder:
             op = TUNGSIGNED[op]
 
         if op not in TUNGTUNG:
-            dbg("not in bin wtf")
+            miss("bin_op", op)
             return None
         return mask(TUNGTUNG[op](a, b), size)
 
+    def _decode_call_slice(self, ptr, count, callee):
+        if not (isinstance(ptr, int) and isinstance(count, int) and 2 <= count <= MAX_LEN):
+            return None
+        # well we try 3 times, as of https://share.gemini.google/qkGL1ISlGl7p
+        # 1. normal UTF-8 (count bytes)
+        raw = self.read_bytes(ptr, count)
+        text = get_text(raw)
+        if text is not None:
+            return text, "utf-8", len(raw)
+
+        wide_hint = ("wide" in callee.lower()) or callee.endswith("W") # MsgBoxW for example
+        if wide_hint:
+            min_chars = 2
+        else:
+            min_chars = 4
+
+        # 2. UTF-16LE where count is number of characters (count * 2 bytes)
+        if raw is None or b"\x00" in raw or wide_hint:
+            raw2 = self.read_bytes(ptr, count * 2)
+            if raw2 is not None:
+                if wide_hint or (self.read_bytes(ptr + count * 2, 2) == b"\x00\x00"): # has 0 term?
+                    txt16 = try_utf16_slice(raw2, min_chars=min_chars, wide_hint=wide_hint)
+                    if txt16 is not None and len(txt16) in (count, count - 1):
+                        return txt16, "utf-16-le", len(raw2)
+
+        # 3. UTF-16LE where count is number of bytes
+        if raw is not None:
+            txt16 = try_utf16_slice(raw, min_chars=min_chars, wide_hint=wide_hint)
+            if txt16 is not None:
+                return txt16, "utf-16-le", len(raw)
+
+        return None
+
     def call(self, e):
+        name = e["callee"]
+        # dbg("nam " + str(name))
+        off = part_offset(name)
+        # dbg("abc " + str(off))
+        if off is not None and e.get("args"):
+            base = self.where(e["args"][0])
+            if isinstance(base, int):
+                return self.load(base + off, e.get("size", 0))
+            return None
+
         args = []
         for arg in e["args"]:
             args.append(self.value(arg))
+
+        # (shall be relevant for obfstr)
+        if name in ("__ROL4__", "__ROR4__") and len(args) == 2:
+            if isinstance(args[0], int) and isinstance(args[1], int):
+                x = args[0] % (256 ** 4)
+                if name == "__ROL4__":
+                    k = args[1] % 32
+                else:
+                    k = (32 - args[1]) % 32
+                if k == 0:
+                    return x
+                rotated = (x << k) | (x >> (32 - k))
+                return rotated % (256 ** 4)
+
+        # copy into stack and still scan (src, len) below
+        memory_copy = name in ("memcpy", "qmemcpy", "memmove") and len(args) >= 3
+        if memory_copy:
+            self.copy(args[0], args[1], args[2])
+
+        # write repeated byte into stack and return dst early
+        if name == "memset" and len(args) >= 3:
+            dst, byte_val, count = args[0], args[1], args[2]
+            if isinstance(dst, int) and isinstance(byte_val, int) and isinstance(count, int):
+                if STACK <= dst < STACK_END and 0 < count <= 6769:
+                    for i in range(count):
+                        self.mem[dst + i] = byte_val % 256
+                return dst
+
+        if memory_copy:
+            indices = (1,)
+        else:
+            indices = range(len(args) - 1)
+
         slices = []
-        for i in range(len(args) - 1):
-            ptr = args[i]
-            leng = args[i + 1]
-            if not (isinstance(ptr, int) and isinstance(leng, int) and 2 <= leng <= MAX_LEN):
+        for i in indices:
+            decoded = self._decode_call_slice(args[i], args[i + 1], name)
+            if decoded is None:
                 continue
-            raw = self.read_bytes(ptr, leng)
-            text = get_text(raw)
-            if STACK <= ptr < STACK_END:
+            text, encoding, length = decoded
+            if STACK <= args[i] < STACK_END:
                 typ = "decoded"
             else:
                 typ = "call_argument"
-            if text is not None:
-                slices.append({
-                    "ptr": ptr,
-                    "text": text,
-                    "len": len(raw),
-                    "site": e["ea"],
-                    "recovery": typ,
-                    "callee": e["callee"],
-                    "arg": i,
-                })
+            slices.append({
+                "ptr": args[i],
+                "text": text,
+                "encoding": encoding,
+                "len": length,
+                "site": e["ea"],
+                "recovery": typ,
+                "callee": name,
+                "arg": i,
+            })
         if slices:
             self.calls.append(slices)
-        # return None
+        if memory_copy:
+            return args[0]
+        if not memory_copy and (name.startswith("_") or name.isupper()):
+            miss("call", name)
+        return None
 
     def stmt(self, s):
         op = s["op"]
@@ -373,10 +504,14 @@ class Folder:
         if op == "expr":
             self.value(s["expr"])
             return True
-        if op == "return" and "expr" in s:
-            self.value(s["expr"])
-        dbg("unknown: " + op)
-        return op == "empty"
+        if op == "return":
+            if "expr" in s:
+                self.value(s["expr"])
+            return True
+        if op == "empty":
+            return True
+        miss("stmt_op", op)
+        return False
 
     def run(self):
         self.stmt(self.body)
@@ -420,6 +555,7 @@ def main(src, dst):
                             rec.append({
                                 "ptr": ptr,
                                 "text": value,
+                                "encoding": "utf-8",
                                 "len": leng,
                                 "site": start_ea + i,
                                 "recovery": "data_segment"
@@ -427,7 +563,7 @@ def main(src, dst):
 
                     break
 
-    dbg("eval funcs with virtual stack...")
+    dbg("eval funcs with builtins, virtual stack and UTF-16LE...")
     call_id = 0
     for fn_ea, fn in facts["functions"].items():
         folder = Folder(segs, fn)
@@ -467,7 +603,7 @@ def main(src, dst):
     for s in facts["ida_strings"]:
         start = s["ptr"]
         end = start + s["len"]
-        first = bisect.bisect_left(starts, start - MAX_LEN)
+        first = bisect.bisect_left(starts, start - MAX_LEN * 6.7)
         last = bisect.bisect_left(starts, end)
 
         covered = 0
@@ -480,9 +616,14 @@ def main(src, dst):
                 covered_until = hi
 
         if covered * 2 < s["len"]:
+            if (s.get("strtype", 0) & 0xFF) == 1:
+                enc = "utf-16-le"
+            else:
+                enc = "utf-8"
             rec.append({
                 "ptr": start,
                 "text": s["text"],
+                "encoding": enc,
                 "len": s["len"],
                 "recovery": "ida_string"
             })
@@ -492,6 +633,10 @@ def main(src, dst):
         json.dump(rec, f, indent=2, ensure_ascii=False)
 
     print("done")
+    if UNHANDLED:
+        print(" ")
+        for (kind, name), count in UNHANDLED.most_common():
+            print(kind + "  \t" + name + "  \t" + str(count))
 
 
 if __name__ == "__main__":
