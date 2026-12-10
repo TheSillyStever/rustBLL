@@ -19,6 +19,12 @@ def dbg(o):
 
 
 MAX_LEN = 999
+STEP_BUDGET = (1000 - 7) * 67
+TOTAL_BUDGET = (1000 - 7) * 420
+LOOP_BOUND = 670
+UNBOUNDED_BREAK_CAP = 2
+class OutOfBudget(Exception):
+    pass
 
 LIT = 0x6000_0000_0000_0000
 LIT_END = 0x6001_0000_0000_0000
@@ -110,6 +116,7 @@ def try_utf16_slice(raw, min_chars=4, wide_hint=False):
         s = raw.decode("utf-16-le")
     except Exception as e:
         dbg(e)
+        return None
     if s.endswith("\x00"):
         s = s[:-1]
     if len(s) < min_chars:
@@ -129,8 +136,17 @@ class Folder:
         self.segs = segs
         self.lvars = fn["lvars"]
         self.body = fn["body"]
+        self.ret = None
+        self.early_rets = []
+        self.loop_breaks = []
+        self.loop_continues = []
+        self.steps = 0
+        self.budget = STEP_BUDGET
+        self.total = 0
+        self.conditional = False
         self.calls = []
         self.stack_slices = []
+        self.warnings = set()
 
         Folder.frames += 1
         self.frame_id = Folder.frames
@@ -242,6 +258,11 @@ class Folder:
         return None
 
     def value(self, e, load_sz=None):
+        self.steps += 1
+        self.total += 1
+        if self.steps > self.budget or self.total > TOTAL_BUDGET:
+            raise OutOfBudget()
+
         op, size = e["op"], e.get("size", 0)
 
         if op == "num":
@@ -344,6 +365,7 @@ class Folder:
                     "encoding": "utf-8",
                     "len": len(raw),
                     "site": site,
+                    "conditional": self.conditional,
                     "recovery": recovery,
                 })
 
@@ -482,6 +504,7 @@ class Folder:
                 "encoding": encoding,
                 "len": length,
                 "site": e["ea"],
+                "conditional": self.conditional,
                 "recovery": typ,
                 "callee": name,
                 "arg": i,
@@ -494,27 +517,186 @@ class Folder:
             miss("call", name)
         return None
 
+    @staticmethod
+    def _intersect_mem(mem_a, mem_b):
+        result = {}
+        for k, v in mem_a.items():
+            if mem_b.get(k) == v:
+                result[k] = v
+        return result
+
     def stmt(self, s):
         op = s["op"]
         if op == "block":
             for child in s["body"]:
-                if not self.stmt(child):
-                    return False
-            return True
+                r = self.stmt(child)
+                if r:
+                    return r
+            return None
         if op == "expr":
             self.value(s["expr"])
-            return True
+            return None
         if op == "return":
             if "expr" in s:
-                self.value(s["expr"])
-            return True
-        if op == "empty":
-            return True
-        miss("stmt_op", op)
-        return False
+                self.ret = self.value(s["expr"])
+            else:
+                self.ret = None
+            return "return"
+        if op in ("break", "continue"):
+            return op
+
+        if op == "if":
+            c = self.value(s["cond"])
+            if c is not None:
+                if c:
+                    branch = s.get("yes")
+                else:
+                    branch = s.get("no")
+                if branch:
+                    return self.stmt(branch)
+                return None
+
+            before = dict(self.mem)
+            before_ret = self.ret
+            prev_cond = self.conditional
+            self.conditional = True
+            try:
+                if s.get("yes"):
+                    r1 = self.stmt(s["yes"])
+                else:
+                    r1 = None
+                mem_yes = dict(self.mem)
+                ret_yes = self.ret
+
+                self.mem.clear()
+                self.mem.update(before)
+                self.ret = before_ret
+                if s.get("no"):
+                    r2 = self.stmt(s["no"])
+                else:
+                    r2 = None
+                mem_no = dict(self.mem)
+                ret_no = self.ret
+            finally:
+                self.conditional = prev_cond
+
+            if r1 == r2 and r1 is not None:
+                self.mem.clear()
+                self.mem.update(self._intersect_mem(mem_yes, mem_no))
+                if r1 == "return":
+                    if ret_yes == ret_no:
+                        self.ret = ret_yes
+                    else:
+                        self.ret = None
+                return r1
+
+            if r1 == "return":
+                self.early_rets.append(ret_yes)
+            if r2 == "return":
+                self.early_rets.append(ret_no)
+            if r1 == "break" and self.loop_breaks:
+                self.loop_breaks[-1].append(mem_yes)
+            if r2 == "break" and self.loop_breaks:
+                self.loop_breaks[-1].append(mem_no)
+            if r1 == "continue" and self.loop_continues:
+                self.loop_continues[-1].append(mem_yes)
+            if r2 == "continue" and self.loop_continues:
+                self.loop_continues[-1].append(mem_no)
+
+            if r1 is None:
+                fall_yes = mem_yes
+            else:
+                fall_yes = None
+            if r2 is None:
+                fall_no = mem_no
+            else:
+                fall_no = None
+
+            if fall_yes is not None and fall_no is not None:
+                merged = self._intersect_mem(fall_yes, fall_no)
+            elif fall_yes is not None:
+                merged = fall_yes
+            elif fall_no is not None:
+                merged = fall_no
+            else:
+                merged = self._intersect_mem(mem_yes, mem_no)
+                self.mem.clear()
+                self.mem.update(merged)
+                if r1 in ("break", "continue"):
+                    return r1
+                return r2
+
+            self.mem.clear()
+            self.mem.update(merged)
+            self.ret = before_ret
+            return None
+
+        if op in ("for", "while", "do"):
+            if op == "for":
+                self.value(s["init"])
+            breaks = []
+            continues = []
+            self.loop_breaks.append(breaks)
+            self.loop_continues.append(continues)
+            const_forever = (s["cond"].get("op") == "num" and bool(s["cond"].get("value")))
+            break_iters = 0
+            try:
+                for it in range(LOOP_BOUND):
+                    if op != "do" or it > 0:
+                        c = self.value(s["cond"])
+                        if not c:
+                            break
+                    before = dict(self.mem)
+                    continues.clear()
+                    r = self.stmt(s["body"])
+                    if r == "return":
+                        if not breaks:
+                            return "return"
+                        break
+                    if continues:
+                        if r != "continue":
+                            merged = dict(self.mem)
+                        else:
+                            merged = None
+                        for cm in continues:
+                            if merged is None:
+                                merged = cm
+                            else:
+                                merged = self._intersect_mem(merged, cm)
+                        if merged is not None:
+                            self.mem.clear()
+                            self.mem.update(merged)
+                    if r == "break":
+                        break
+                    if op == "for":
+                        self.value(s["step"])
+                    if self.mem == before:
+                        break
+                    if const_forever and breaks:
+                        break_iters += 1
+                        if break_iters >= UNBOUNDED_BREAK_CAP:
+                            break
+            finally:
+                self.loop_breaks.pop()
+                self.loop_continues.pop()
+
+            for bm in breaks:
+                merged = self._intersect_mem(self.mem, bm)
+                self.mem.clear()
+                self.mem.update(merged)
+            return None
+
+        if op != "empty":
+            miss("stmt_op", op)
+        return None
 
     def run(self):
-        self.stmt(self.body)
+        try:
+            self.stmt(self.body)
+        except OutOfBudget:
+            dbg("step budget!!!!!!!!")
+        except Exception as e:
+            dbg(e)
         return self.calls, self.stack_slices
 
 

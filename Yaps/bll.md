@@ -28,33 +28,50 @@ Looking at Rusts strings I mainly discovered 3 larger Problems we want to addres
 
 The obvious one is the different representations of strings in binaries that professional tools still struggle nowadays [Fig 1]. The standard C-style Strings have to simply terminate with \0 [6]. Rusts &str, read only string, on the other hand uses a fat pointer, that implies that e.g. a variable we are declaring let test: &str = "tungtung"; will carry 2 words (16 bytes, 8 bytes more than C), one contains the pointer to the .data section of the binary[9]. The mutable string "let mut test = String::from("dopdop")" adds one word (24 bytes total), which contains the capacity [7][8][10], As long as the length <= capacity we may append new characters instead of calling [expensive allocation](logbuch/\!llm-usage.md?plain=1#L103). 
 
-TODO: explain
-- obfstr
-- string extraction and channel reconstruction
-
 >3. Scope, Setup and Contents
 
 First off we got to deal with the specifics of the setting as well as constraints and scope so we dont encounter the good old Scope Creep.
 
 The diagnostic workflow used to evaluate symbol recovery and string extraction follows common methodologies established for modern compiled binary analysis [0].
 
-Neither the malware executable nor any of the compiled test controls shall be launched, attached to a debugger, or passed to a CPU emulator, this tool is static only after all.
+Neither the malware executable nor any of the compiled test controls shall be launched, attached to a debugger, this tool is static only after all.
 Going further we will be focusing only on x86-64 Windows Portable Executables architecture and limiting ourself to the test controls and the single case study itself for evaluation
 
 And lastly I cannot ensure full blind setup for the case study. Funnily the malware author (likely seperate from the one that compiled the malware and distributes it) embeds a link to the public repo of the malware for anyone to use. I had a glance at the cargo.toml to understand what we are dealing with; so its not a strictly non source informed research. (Moreover there doesnt seem to me that there is a reliable way to determine the commit or other changes for it to be perfect ground truth)
 
+Therefore 32 compiled binaries will be used in addition to the real world sample. These include:
+1. Plain URL literal sent to HTTP
+2. URL and unrelated text stored continuously, then split into separate HTTP and log slices
+3. URL allocated via String::from() and sent to HTTP
+4. Scheme, host and path passed separately
+5. Static scheme and host, runtime-generated path from environment input; verify two different inputs
+6. obfstr!-encoded URL sent to HTTP; plaintext absent
+7. One non-ASCII UTF-8 URL and one UTF-16LE null-terminated URL
+8. Irrelevant URLs and file paths sent only to logging
+
+Each sample gets 2 build profiles and 2 executables for development and for eval. All of them were written by an LLM, such blinded benchmark construction is beneficial in our case, while more common in biology these practices can be applied to CS quite well [11], separating developers from test construction and evaluation; testers usually favor confirmatory test cases; we dont want that; while we defined what we want in our more or less vauge prompt, we still kept out specifics alongside prompting for the speration of "dev" binaries, where I may decompile and inspect those alongside "eval" that shall only be used for later evaluation of the framework.
+
 We will be using IDA Pro as the main binding and info provider for us, specifically IDAPython.
 IDA still seems to be the Industry standard with the most established Tooling and Persistent Tooling
-You might argue that Binary Ninja is Objectively better for the Task, because of its Medium+High Intermediate Language, which abstracts away registers and stack layouts into variables while at the same time keeping semantic expressions, which would make building static analysis rules (e.g. locating parameter length pairs) much simpler [5]. Yet there are 2 very simple reasons for that: 1. I dont have a license and not as proficient in Binary Ninja as in IDA as most of the folk are, 2. It doesnt really help us at our main struggle, namely both seem to fail at adequately seperating strings.
+You might argue that Binary Ninja is Objectively better for the Task, because of its Medium+High Intermediate Language, which abstracts away registers and stack layouts into variables while at the same time keeping semantic expressions, which would make building static analysis rules (e.g. locating parameter length pairs) much simpler [5]. Yet there are 2 very simple reasons for that: 1. I dont have a license and not as proficient in Binary Ninja as in IDA as most of the folk are, 2. It doesnt really help us at our main struggle, namely both seem to fail at adequately seperating strings (see Fig 1.).
 
 
 >4 Framework Theory
 
-Since we want modularity we will strictly separate all we will have 3 major Modules (with its functions).
-Each shall be independent and maybe improved without tweaking the others. 
+![r](./logbuch/media/sketchofframework.png)
+
+Since we want modularity we will strictly separate all we will have 4 major Modules (with its functions).
+Each shall be independent and may be improved without tweaking the others. 
 
 1. Export
-Here we try to export the relevant (TODO what exact) like raw bytes as hex strings, (string window?), (maybe AST tree https://docs.hex-rays.com/core/decompiler/concepts/ctree-view)
+This one should be quite simple, can be regarded as the equivallent of "Adapter" in Fig 2
+
+Its objective is to dump a so called ctree that IDA Pro builds when decompiling a function, which is a (in no way elegant) way of representing the specific function in a C-level Abstract Syntax Tree
+
+![A screenshot of IDA Pros Pseudocode decompilation of a function is dev07.exe alongside the ctree visualized by hrdevhelper plugin](./logbuch/media/dev7example.png)
+
+Why ctree in particular will be discussed later; 
+
 2. Semantic Role Classification
 TODO think, maybe by winhttp constructers
 3. Channel Configuration Assembly
@@ -74,3 +91,4 @@ References:
 [8] "Storing UTF-8 Encoded Text with Strings - The Rust Programming Language" - https://doc.rust-lang.org/book/ch08-02-strings.html Accessed on 20.10.2026 / ~21:00; Archived at: https://web.archive.org/web/20261020221208/https://doc.rust-lang.org/book/ch08-02-strings.html || Also contains information from https://doc.rust-lang.org/nomicon/vec/vec-layout.html
 [9] "&str - Rust" - https://doc.rust-lang.org/std/primitive.str.html Accessed on 20.10.2026 / ~22:00; Archived at: https://web.archive.org/web/20261020221513/https://doc.rust-lang.org/std/primitive.str.html
 [10] "String in std::string - Rust" - https://doc.rust-lang.org/std/string/struct.String.html Accessed on 20.10.2026 / ~22:30; Archived at: https://web.archive.org/web/20261020221649/https://doc.rust-lang.org/std/string/struct.String.html
+[11] Salman, I., Rodriguez, P., Turhan, B., Tosun, A., + Gureller, "What Leads to a Confirmatory or Disconfirmatory Behavior of Software Testers?" - https://ieeexplore.ieee.org/document/9179007 Accessed on 10.12.2026 / ~19:30; Archived at: https://web.archive.org/web/20261210164859/https://ieeexplore.ieee.org/document/9179007
