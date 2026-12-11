@@ -188,7 +188,7 @@ def main():
     # 3 get funcs to emulate later
     for ea in idautils.Functions():
         f = ida_funcs.get_func(ea)
-        if f.end_ea - ea > 32768:  # todo
+        if f.end_ea - ea > 32768 * 100:  # todo
             dbg("too big")
             facts["warnings"].append({"ea": ea, "why": "too big"})
             continue

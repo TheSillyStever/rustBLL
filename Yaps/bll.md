@@ -20,6 +20,13 @@ Let us investigate to what extent can a string-centred static-analysis framework
 
 The rough plan is to divide this into 5/6 parts, namely recovery, which shall obtain an exact value or an explicitly partial value from bytes and permitted constant derivations; classification, assigns a role to a value in a particular use; Association, explains why components belong together; Reconstruction, produces a complete, partial or ambiguous configuration while retaining the supporting evidence; concluding with transferability and evaluation to judge them.
 
+Therefore we can well theorize that...
+1... a static analysis operating on decompiler representations is expected to somewhat accurately isolate Rust string boundaries and resolve deterministic compiletime obfuscation, while hitting limits whenever values depend on runtime input or significantly more complex crossfunc data flow.
+
+2... combining recovered artifacts with local call site context should separate communication relevant strings from noise (e.g. logging) to allow complete or explicitly partial channel reconstruction, tho compiler inlining or abstraction layers may reduce classification certainty
+
+3... decoupling binary extraction from downstream analysis is expected to make classification and assembly tool independent, contrastfully transferring the extraction frontend to other reverse-engineering frameworks will likely depend on how closely their intermediate representations align
+
 >2. The specifics of the Problem we are dealing with + Basics
 
 Looking at Rusts strings I mainly discovered 3 larger Problems we want to address here.
@@ -66,11 +73,24 @@ Each shall be independent and may be improved without tweaking the others.
 1. Export
 This one should be quite simple, can be regarded as the equivallent of "Adapter" in Fig 2
 
-Its objective is to dump a so called ctree that IDA Pro builds when decompiling a function, which is a (in no way elegant) way of representing the specific function in a C-level Abstract Syntax Tree
+The script can be well reduced to its 3 main objectives namely 
+  1. the simple dump of each binary segment of the executable
+  2. the simple dump of all the strings IDA Pro considers
+  3. the not so simple parse of IDA Pros ctree for each function in the binary
+
+The so called ctree, that IDA Pro builds when decompiling a function [12][13], is a (in no way elegant) way of representing it in a C-level Abstract Syntax Tree, as you can see here:
 
 ![A screenshot of IDA Pros Pseudocode decompilation of a function is dev07.exe alongside the ctree visualized by hrdevhelper plugin](./logbuch/media/dev7example.png)
 
-Why ctree in particular will be discussed later; 
+Under the acknowledgment of the ridiculous ISA of CISC (like single intstruction multiple data, all SIMD instructions together are well over thousands of instructions) alongside HexRays assumption that everything shall be represented in C calling conventions, IDAs ctree makes parsing unfathomably easier with the simple reason of it having a predictable structure. A popular cpu emulator like unicorn-engine/unicorn has around 0.5mil LOC (according to ghloc.dev), we shall be able to keep ours at less than 1k thanks to the ctree (well and to our more limited scope).
+
+2. Slices Extractor
+Subjectively the most interresting script, as we search for (ptr, lenght aka &str) pairs in the previously dumped json.
+This may be achived trough 4 phases in the script
+To begin with we scan the data segments (considered to be all non executing segments) in 8 byte chunks reading every pair of 64bit integers (little endian) as (ptr, leng). If 2 <= leng <= 999 and ptr, ptr + leng falls inside any loaded segment and decodes as printable UTF-8 we consider this as a success and record it towards our findings json with a "recovery": "data_segment" marking (TODO: relevance for later?). 
+TODO Folder
+Lastly if both still somehow didnt recover all, we get the IDA Pro strings as fallback, since in most cases they wont be identical to the ones recovered (see Fig 1: our recovery could start with https, while IDAs is Jhttps) we only keep IDAs strings if less than 50% is found in previously recovered strings (this includes the not recovered ones)
+
 
 2. Semantic Role Classification
 TODO think, maybe by winhttp constructers
@@ -92,3 +112,5 @@ References:
 [9] "&str - Rust" - https://doc.rust-lang.org/std/primitive.str.html Accessed on 20.10.2026 / ~22:00; Archived at: https://web.archive.org/web/20261020221513/https://doc.rust-lang.org/std/primitive.str.html
 [10] "String in std::string - Rust" - https://doc.rust-lang.org/std/string/struct.String.html Accessed on 20.10.2026 / ~22:30; Archived at: https://web.archive.org/web/20261020221649/https://doc.rust-lang.org/std/string/struct.String.html
 [11] Salman, I., Rodriguez, P., Turhan, B., Tosun, A., + Gureller, "What Leads to a Confirmatory or Disconfirmatory Behavior of Software Testers?" - https://ieeexplore.ieee.org/document/9179007 Accessed on 10.12.2026 / ~19:30; Archived at: https://web.archive.org/web/20261210164859/https://ieeexplore.ieee.org/document/9179007
+[12] "Introduction to Hex-Rays decompilation internals" - https://www.elastic.co/security-labs/threat-command/introduction-to-hexrays-decompilation-internals#ctree Accessed on 11.12.2026 / ~22:00; Archived at: https://web.archive.org/web/20261211211401/https://www.elastic.co/security-labs/threat-command/introduction-to-hexrays-decompilation-internals#ctree
+[13] "Hex-Rays Decompiler primer – Hex Rays" - https://hex-rays.com/blog/hex-rays-decompiler-primer Accessed on 11.12.2026 / ~22:00; Archived at: https://web.archive.org/web/20261211211556/https://hex-rays.com/blog/hex-rays-decompiler-primer
