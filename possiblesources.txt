@@ -1,3 +1,8 @@
+https://hex-rays.com/blog/igors-tip-of-the-week-67-decompiler-helpers
+https://hex-rays.com/blog/igors-tip-of-the-week-138-pointer-math-in-the-decompiler + https://reverseengineering.stackexchange.com/questions/12478/pointer-arithmetic-in-c-generated-by-ida-hexrays-decompiler
+
+https://python.docs.hex-rays.com/ida_hexrays/index.html
+
 https://docs.hex-rays.com/core/decompiler/concepts/ctree-view
 https://python.docs.hex-rays.com/classida__hexrays_1_1ctree__visitor__t.html
 https://docs.hex-rays.com/core/decompiler/how-tos/microcode-view#display-ctree

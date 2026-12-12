@@ -85,10 +85,13 @@ The so called ctree, that IDA Pro builds when decompiling a function [12][13], i
 Under the acknowledgment of the ridiculous ISA of CISC (like single intstruction multiple data, all SIMD instructions together are well over thousands of instructions) alongside HexRays assumption that everything shall be represented in C calling conventions, IDAs ctree makes parsing unfathomably easier with the simple reason of it having a predictable structure. A popular cpu emulator like unicorn-engine/unicorn has around 0.5mil LOC (according to ghloc.dev), we shall be able to keep ours at less than 1k thanks to the ctree (well and to our more limited scope).
 
 2. Slices Extractor
+
 Subjectively the most interresting script, as we search for (ptr, lenght aka &str) pairs in the previously dumped json.
 This may be achived trough 4 phases in the script
 To begin with we scan the data segments (considered to be all non executing segments) in 8 byte chunks reading every pair of 64bit integers (little endian) as (ptr, leng). If 2 <= leng <= 999 and ptr, ptr + leng falls inside any loaded segment and decodes as printable UTF-8 we consider this as a success and record it towards our findings json with a "recovery": "data_segment" marking (TODO: relevance for later?). 
-TODO Folder
+
+Now the earlier discussed ctree needs to be partially evaluated. We walk the AST statements in execution order (stmt func responsible for directing that)
+
 Lastly if both still somehow didnt recover all, we get the IDA Pro strings as fallback, since in most cases they wont be identical to the ones recovered (see Fig 1: our recovery could start with https, while IDAs is Jhttps) we only keep IDAs strings if less than 50% is found in previously recovered strings (this includes the not recovered ones)
 
 

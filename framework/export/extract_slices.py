@@ -1,3 +1,4 @@
+# pycharm: ignore[SpellCheckingInspection]
 """
 recovers static slices, evaluates ASTs for call arguments/stack slices/obfstr loops, and merges IDA strings
 """
@@ -23,6 +24,7 @@ STEP_BUDGET = (1000 - 7) * 67
 TOTAL_BUDGET = (1000 - 7) * 420
 LOOP_BOUND = 670
 UNBOUNDED_BREAK_CAP = 2
+INLINE_BUDGET = 5000
 class OutOfBudget(Exception):
     pass
 
@@ -132,8 +134,11 @@ class Folder:
     walk exported JSON AST dicts without ida and simulates a virtual stack frame
     """
     frames = 0
-    def __init__(self, segs, fn):
+    def __init__(self, segs, fn_ea, fn, functions, parent=None, args=()):
         self.segs = segs
+        self.fn_ea = fn_ea
+        self.fn_name = fn["name"]
+        self.functions = functions
         self.lvars = fn["lvars"]
         self.body = fn["body"]
         self.ret = None
@@ -141,26 +146,56 @@ class Folder:
         self.loop_breaks = []
         self.loop_continues = []
         self.steps = 0
-        self.budget = STEP_BUDGET
-        self.total = 0
-        self.conditional = False
-        self.calls = []
-        self.stack_slices = []
-        self.warnings = set()
+        if parent:
+            self.budget = INLINE_BUDGET
+        else:
+            self.budget = STEP_BUDGET
 
         Folder.frames += 1
         self.frame_id = Folder.frames
         self.base = STACK + self.frame_id * 0x100_0000 # each 16 mb
-        self.mem = {}
-        self.lit_bytes = bytearray()
-        self.lit_cache = {}
+
+        if parent:
+            self.root = parent.root
+            self.depth = parent.depth + 1
+            self.conditional = parent.conditional
+            self.mem = parent.mem
+        else:
+            self.root = self
+            self.depth = 0
+            self.conditional = False
+            self.mem = {}
+            self.total = 0
+            self.calls = []
+            self.stack_slices = []
+            self.warnings = set()
+            self.frame_owners = {}
+            self.frame_vars = {}
+            self.lit_bytes = bytearray()
+            self.lit_cache = {}
+
+        self.root.frame_owners[self.frame_id] = self.fn_ea
+        vars_list = []
+        for lv in self.lvars:
+            if lv.get("stkoff") is not None and lv.get("width", 0) > 0:
+                lo = self.base + lv["stkoff"]
+                hi = lo + lv["width"]
+                vars_list.append((lo, hi))
+        self.root.frame_vars[self.frame_id] = vars_list
+
+        for idx, val in zip(fn["args"], args):
+            if idx < len(self.lvars):
+                w = self.lvars[idx]["width"]
+            else:
+                w = 8
+            self.store(self.home(idx), val, min(w, 8))
 
     def intern_lit(self, s):
-        if s in self.lit_cache:
-            return self.lit_cache[s]
-        addr = LIT + len(self.lit_bytes)
-        self.lit_bytes.extend(s.encode("utf-8", errors="replace") + b"\x00")
-        self.lit_cache[s] = addr
+        if s in self.root.lit_cache:
+            return self.root.lit_cache[s]
+        addr = LIT + len(self.root.lit_bytes)
+        self.root.lit_bytes.extend(s.encode("utf-8", errors="replace") + b"\x00")
+        self.root.lit_cache[s] = addr
         return addr
 
     def home(self, idx):
@@ -191,8 +226,8 @@ class Folder:
                 return None
         if LIT <= addr < LIT_END:
             off = addr - LIT
-            if off + n <= len(self.lit_bytes):
-                return bytes(self.lit_bytes[off : off + n])
+            if off + n <= len(self.root.lit_bytes):
+                return bytes(self.root.lit_bytes[off : off + n])
             return None
         for start, data, _ in self.segs:
             if start <= addr and addr + n <= start + len(data):
@@ -259,8 +294,8 @@ class Folder:
 
     def value(self, e, load_sz=None):
         self.steps += 1
-        self.total += 1
-        if self.steps > self.budget or self.total > TOTAL_BUDGET:
+        self.root.total += 1
+        if self.steps > self.budget or self.root.total > TOTAL_BUDGET:
             raise OutOfBudget()
 
         op, size = e["op"], e.get("size", 0)
@@ -301,6 +336,7 @@ class Folder:
             return self.assign(e["x"], v, sz, e["ea"])
         if op.startswith("asg"):
             if "x" not in e or "y" not in e:
+                self.root.warnings.add("unexported operands " + op)
                 return None
             return self.assign(e["x"], self.binary(op[3:], self.value(e["x"]), self.value(e["y"]), e), size, e.get("ea"))
         if op in ("preinc", "postinc", "predec", "postdec"):
@@ -334,6 +370,7 @@ class Folder:
         if "x" in e and "y" in e:
             return self.binary(op, self.value(e["x"]), self.value(e["y"]), e)
         miss("expr_op", op)
+        self.root.warnings.add("unsupported expr " + op)
         return None
 
     def assign(self, lhs, v, size, site=None):
@@ -359,12 +396,14 @@ class Folder:
                 else:
                     recovery = "stack_slice"
 
-                self.stack_slices.append({
+                self.root.stack_slices.append({
                     "ptr": ptr,
                     "text": text,
                     "encoding": "utf-8",
                     "len": len(raw),
                     "site": site,
+                    "fn_ea": self.fn_ea,
+                    "fn": self.fn_name,
                     "conditional": self.conditional,
                     "recovery": recovery,
                 })
@@ -405,6 +444,7 @@ class Folder:
 
         if op not in TUNGTUNG:
             miss("bin_op", op)
+            self.root.warnings.add("unsupported op " + op)
             return None
         return mask(TUNGTUNG[op](a, b), size)
 
@@ -504,17 +544,65 @@ class Folder:
                 "encoding": encoding,
                 "len": length,
                 "site": e["ea"],
+                "fn_ea": self.fn_ea,
+                "fn": self.fn_name,
                 "conditional": self.conditional,
                 "recovery": typ,
                 "callee": name,
                 "arg": i,
             })
         if slices:
-            self.calls.append(slices)
+            self.root.calls.append(slices)
         if memory_copy:
             return args[0]
-        if not memory_copy and (name.startswith("_") or name.isupper()):
+
+        # inline small helpers (depth < 2; JSON body < 16 KB) sharing self.mem
+        target = e.get("target")
+        if target:
+            callee = self.functions.get(hex(target))
+        else:
+            callee = None
+        if callee and self.depth < 2 and callee.get("small"):
+            sub = Folder(self.segs, hex(target), callee, self.functions, parent=self, args=args)
+            try:
+                sub.stmt(sub.body)
+            except OutOfBudget:
+                if self.root.total > TOTAL_BUDGET:
+                    raise
+                return None
+            return sub.effective_return()
+
+        # if unknown callee clear bytes starting at each passed stack pointer
+        for a in args:
+            if isinstance(a, int) and STACK <= a < STACK_END:
+                fid = (a - STACK) // 0x100_0000
+                end = None
+                for lo, hi in self.root.frame_vars.get(fid, ()):
+                    if lo <= a < hi:
+                        if end is None or hi > end:
+                            end = hi
+                if end is not None:
+                    limit = max(16, end - a)
+                else:
+                    limit = 16
+                limit = min(4096, limit)
+                for i in range(limit):
+                    self.mem.pop(a + i, None)
+
+        if name.startswith("_") or name.isupper():
             miss("call", name)
+        return None
+
+    def effective_return(self):
+        if not self.early_rets:
+            return self.ret
+        vals = set(self.early_rets)
+        if self.ret is not None:
+            vals.add(self.ret)
+        else:
+            return None
+        if len(vals) == 1:
+            return next(iter(vals))
         return None
 
     @staticmethod
@@ -688,6 +776,7 @@ class Folder:
 
         if op != "empty":
             miss("stmt_op", op)
+            self.root.warnings.add("unsupported stmt " + op)
         return None
 
     def run(self):
@@ -746,26 +835,25 @@ def main(src, dst):
                     break
 
     dbg("eval funcs with builtins, virtual stack and UTF-16LE...")
+    for fn in facts["functions"].values():
+        fn["small"] = len(json.dumps(fn["body"])) < 16000
+
     call_id = 0
     for fn_ea, fn in facts["functions"].items():
-        folder = Folder(segs, fn)
+        folder = Folder(segs, fn_ea, fn, facts["functions"])
         calls, stack_slices = folder.run()
         for r in stack_slices:
-            key = (fn_ea, r["site"], "store", r["ptr"], r["len"], r["text"])
+            key = (r["fn_ea"], r["site"], "store", r["ptr"], r["len"], r["text"])
             if key not in seen2:
                 seen2.add(key)
-                r["fn"] = fn["name"]
-                r["fn_ea"] = fn_ea
                 rec.append(r)
         for slices in calls:
             call_id += 1
             for r in slices:
-                key = (fn_ea, r["site"], r["arg"], r["ptr"], r["len"], r["text"])
+                key = (r["fn_ea"], r["site"], r["arg"], r["ptr"], r["len"], r["text"])
                 if key not in seen2:
                     seen2.add(key)
                     r["call_id"] = f"C{call_id}"
-                    r["fn"] = fn["name"]
-                    r["fn_ea"] = fn_ea
                     rec.append(r)
 
     dbg("filter and merge baseline ida strings...")
