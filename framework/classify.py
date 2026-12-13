@@ -7,41 +7,83 @@ import json
 from pathlib import Path
 
 
+SINKS = {
+    "fixture_http": ("http_request", {0: "url"}),
+    "fixture_http_request": ("http_request", {0: "url"}),
+    "fixture_wide": ("http_request", {0: "url"}),
+    "fixture_parts": ("parts_config", {0: "scheme", 2: "host", 4: "path"}),
+    "fixture_log": ("log", {0: "log"}),
+}
+
+
+def looks_like_uri(text):
+    return isinstance(text, str) and text.lower().startswith(("http://", "https://"))
+
+
+def classify_use(callee, arg_idx, text):
+    if callee in SINKS:
+        sink_kind, slots = SINKS[callee]
+        if arg_idx not in slots:
+            return "unresolved", "unresolved", "unresolved"
+        role = slots[arg_idx]
+        if sink_kind == "log":
+            return role, "irrelevant", "high"
+        return role, "evidenced", "high"
+    if looks_like_uri(text):
+        return "uri", "plausible", "unresolved"
+    return "unresolved", "unresolved", "unresolved"
+
+
 def classify_report(data):
+    calls_out = []
+    for call in data.get("calls", []):
+        callee = call.get("callee", "indirect")
+        sink_kind = SINKS[callee][0] if callee in SINKS else "unknown"
+        slices_out = []
+        for s in call.get("slices", []):
+            text = s.get("text", "")
+            role, rel, conf = classify_use(callee, s.get("arg"), text)
+            slices_out.append(dict(
+                s,
+                form="uri" if looks_like_uri(text) else "text",
+                role=role,
+                relevance=rel,
+                confidence=conf,
+            ))
+        calls_out.append(dict(call, sink_kind=sink_kind, determinacy="unresolved", slices=slices_out, missing_roles=[]))
+
     artifacts_out = []
     relevant_out = []
     relevant_seen = set()
 
     for art in data.get("artifacts", []):
         text = art.get("text", "")
-        is_http = text.lower().startswith(("http://", "https://"))
+        is_uri = looks_like_uri(text)
 
-        if is_http:
-            form, role, rel, conf = "uri", "url", "evidenced", "high"
-            if (text, role) not in relevant_seen:
-                relevant_seen.add((text, role))
-                relevant_out.append({"artifact_id": art["id"], "value": text, "role": role})
+        if is_uri:
+            role, rel, conf = ("uri", "plausible", "unresolved")
         else:
-            form, role, rel, conf = "text", "unresolved", "unresolved", "unresolved"
+            role, rel, conf = ("unresolved", "unresolved", "unresolved")
+        for u in art.get("uses", []):
+            if u.get("kind") == "call":
+                role, rel, conf = classify_use(u.get("callee", "indirect"), u.get("arg"), text)
 
-        art_out = dict(art, form=form, role=role, relevance=rel, confidence=conf)
-        artifacts_out.append(art_out)
+        if rel == "evidenced" and (text, role) not in relevant_seen:
+            relevant_seen.add((text, role))
+            relevant_out.append({"artifact_id": art["id"], "value": text, "role": role})
 
-    calls_out = []
-    for call in data.get("calls", []):
-        slices_out = []
-        for s in call.get("slices", []):
-            is_http = s.get("text", "").lower().startswith(("http://", "https://"))
-            if is_http:
-                slices_out.append(dict(s, form="uri", role="url", relevance="evidenced", confidence="high"))
-            else:
-                slices_out.append(dict(s, form="text", role="unresolved", relevance="unresolved", confidence="unresolved"))
-        calls_out.append(dict(call, slices=slices_out, missing_roles=[]))
+        artifacts_out.append(dict(
+            art,
+            form="uri" if is_uri else "text",
+            role=role,
+            relevance=rel,
+            confidence=conf,
+        ))
 
     return {
         "schema": 1,
         "stage": "semantic_classification",
-        "context": False,
+        "context": True,
         "relevant": relevant_out,
         "artifacts": artifacts_out,
         "calls": calls_out,

@@ -64,7 +64,7 @@ Output used: documentation_helper.py
 How it was verified: Manually running and testing
 
 Link: Codex chats cannot be shared. May export JSON log on request.
-
+Updated on 13.12.2026 to switch to citation keys, by Gemini 4 Neon on High Thinking effort.
 ---
 
 ### 16.09.2026

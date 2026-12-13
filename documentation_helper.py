@@ -38,6 +38,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent
 LOGBUCH_DIRECTORY = REPOSITORY_ROOT / "Yaps" / "logbuch"
 LLM_USAGE_FILE = LOGBUCH_DIRECTORY / "!llm-usage.md"
 BLL_DOCUMENT_FILE = REPOSITORY_ROOT / "Yaps" / "bll.md"
+REFERENCES_BIB_FILE = REPOSITORY_ROOT / "Yaps" / "references.bib"
 README_FILE = REPOSITORY_ROOT / "README.md"
 
 DATE_FORMAT = "%d.%m.%Y"
@@ -120,6 +121,14 @@ BULLET_RE = re.compile(r"^\s*[-+*]\s+(.+?)\s*$")
 MARKDOWN_IMAGE_RE = re.compile(r"!\[[^\]]*]\([^)]*\)")
 MARKDOWN_REFERENCE_IMAGE_RE = re.compile(r"!\[[^\]]*]\[[^\]]*]")
 HTML_IMAGE_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+CITATION_KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_:-]*$")
+REFERENCE_ENTRY_RE = re.compile(r"^\s*\[@([A-Za-z0-9][A-Za-z0-9_:-]*)\]")
+PANDOC_CITATION_BRACKET_RE = re.compile(
+    r"(?<!!)\[((?:[^\[\]]*?[\s;-])?@[A-Za-z0-9][A-Za-z0-9_:-]*[^\[\]]*)\](?!\s*[\(\[])"
+)
+PANDOC_CITATION_KEY_RE = re.compile(r"(?:(?<=^)|(?<=[\s;-]))@([A-Za-z0-9][A-Za-z0-9_:-]*)")
+LEGACY_NUMERIC_CITATION_RE = re.compile(r"(?<!!)\[(\d+(?:\s*,\s*[^\[\]]+)?)\](?!\s*[\(\[])")
+BIBTEX_ENTRY_RE = re.compile(r"(?m)^\s*@[A-Za-z]+\s*\{\s*([^,\s]+)\s*,")
 
 
 def enable_windows_high_dpi() -> None:
@@ -247,11 +256,16 @@ def now_time_text() -> str:
     return datetime.now().strftime(TIME_FORMAT)
 
 
-def reference_number(value: str) -> str:
-    value = value.strip()
-    if not re.fullmatch(r"[0-9]+", value) or int(value) < 1:
-        raise ValueError("Reference number must be a positive integer, for example 1.")
-    return str(int(value))
+def reference_key(value: str) -> str:
+    cleaned = value.strip()
+    if cleaned.startswith("@"):
+        cleaned = cleaned[1:].strip()
+    if not CITATION_KEY_RE.fullmatch(cleaned):
+        raise ValueError(
+            "Citation key must start with a letter or digit and contain only "
+            "letters, digits, '_', '-', or ':' (for example, rust_slices or xiao2026)."
+        )
+    return cleaned
 
 
 def reference_url(value: str) -> str:
@@ -277,19 +291,79 @@ def reference_url(value: str) -> str:
     ))
 
 
-def build_reference(number: str, title: str, url: str, date: str, archive: str,
-                    accessed_time: str | None = None) -> str:
-    number = reference_number(number)
+def escape_bibtex_text(value: str) -> str:
+    replacements = {
+        "\\": r"\textbackslash{}",
+        "&": r"\&",
+        "%": r"\%",
+        "$": r"\$",
+        "#": r"\#",
+        "_": r"\_",
+        "{": r"\{",
+        "}": r"\}",
+    }
+    return "".join(replacements.get(ch, ch) for ch in value)
+
+
+def build_reference(
+    key: str,
+    title: str,
+    url: str,
+    date: str,
+    archive: str = "",
+    accessed_time: str | None = None,
+) -> str:
+    key = reference_key(key)
     title = title.strip()
     if not title or "\n" in title or "\r" in title:
         raise ValueError("Enter a webpage title on one line.")
     url = reference_url(url)
     date = parse_date(date).strftime(DATE_FORMAT)
-    if not archive.strip():
-        raise ValueError("Fetch an archive link or paste one before saving.")
-    archive = reference_url(archive)
-    accessed_time = parse_time(accessed_time if accessed_time is not None else rounded_half_hour_text()).strftime(TIME_FORMAT)
-    return f'[{number}] "{title}" - {url} Accessed on {date} / ~{accessed_time}; Archived at: {archive}'
+    accessed_time = parse_time(
+        accessed_time if accessed_time is not None else rounded_half_hour_text()
+    ).strftime(TIME_FORMAT)
+    archive_text = archive.strip()
+    if archive_text:
+        archive_url = reference_url(archive_text)
+        return (
+            f'[@{key}] "{title}" - {url} Accessed on {date} / ~{accessed_time}; '
+            f"Archived at: {archive_url}"
+        )
+    return f'[@{key}] "{title}" - {url} Accessed on {date} / ~{accessed_time}'
+
+
+def build_bibtex_entry(
+    key: str,
+    title: str,
+    url: str,
+    date: str,
+    archive: str = "",
+    accessed_time: str | None = None,
+) -> str:
+    key = reference_key(key)
+    title = title.strip()
+    if not title or "\n" in title or "\r" in title:
+        raise ValueError("Enter a webpage title on one line.")
+    url = reference_url(url)
+    parsed_date = parse_date(date)
+    date_text = parsed_date.strftime(DATE_FORMAT)
+    iso_date = parsed_date.strftime("%Y-%m-%d")
+    accessed_time = parse_time(
+        accessed_time if accessed_time is not None else rounded_half_hour_text()
+    ).strftime(TIME_FORMAT)
+    note_parts = [f"Accessed on {date_text} / ~{accessed_time}"]
+    archive_text = archive.strip()
+    if archive_text:
+        note_parts.append(f"Archived at: {reference_url(archive_text)}")
+    lines = [
+        f"@online{{{key},",
+        f"  title        = {{{{{escape_bibtex_text(title)}}}}},",
+        f"  url          = {{{url}}},",
+        f"  urldate      = {{{iso_date}}},",
+        f"  note         = {{{'; '.join(note_parts)}}},",
+        "}",
+    ]
+    return "\n".join(lines)
 
 
 def reference_section(text: str) -> tuple[list[str], int, int]:
@@ -326,18 +400,30 @@ class DuplicateReferenceError(ValueError):
     pass
 
 
-def check_reference_number(text: str, number: str) -> tuple[list[str], int, int]:
-    number = reference_number(number)
+def extract_reference_keys(text: str) -> list[str]:
+    lines, start, end = reference_section(text)
+    keys: list[str] = []
+    for line in lines[start:end]:
+        match = REFERENCE_ENTRY_RE.match(line)
+        if match:
+            keys.append(match.group(1))
+    return keys
+
+
+def check_reference_key(text: str, key: str) -> tuple[list[str], int, int]:
+    key = reference_key(key)
     lines, start, end = reference_section(text)
     for line in lines[start:end]:
-        match = re.match(r"^\s*\[([0-9]+)\]", line)
-        if match and int(match.group(1)) == int(number):
-            raise DuplicateReferenceError(f"Reference [{number}] already exists. Choose another number.")
+        match = REFERENCE_ENTRY_RE.match(line)
+        if match and match.group(1).casefold() == key.casefold():
+            raise DuplicateReferenceError(
+                f"Reference [@{key}] already exists. Choose another citation key."
+            )
     return lines, start, end
 
 
-def insert_reference(text: str, number: str, entry: str) -> str:
-    lines, start, end = check_reference_number(text, number)
+def insert_reference(text: str, key: str, entry: str) -> str:
+    lines, start, end = check_reference_key(text, key)
     # Use the first available blank line, as in the paper's existing layout.
     empty = next((index for index in range(start, end) if not lines[index].strip()), None)
     if empty is not None:
@@ -346,6 +432,124 @@ def insert_reference(text: str, number: str, entry: str) -> str:
         lines.insert(end, entry)
     result = "\n".join(lines)
     return result if result.endswith("\n") else result + "\n"
+
+
+def extract_bibtex_keys(bib_text: str) -> list[str]:
+    return [match.group(1) for match in BIBTEX_ENTRY_RE.finditer(normalize_newlines(bib_text))]
+
+
+def check_bibtex_key(bib_text: str, key: str) -> None:
+    key = reference_key(key)
+    for existing in extract_bibtex_keys(bib_text):
+        if existing.casefold() == key.casefold():
+            raise DuplicateReferenceError(
+                f"BibLaTeX entry @{key} already exists in {REFERENCES_BIB_FILE.name}."
+            )
+
+
+def insert_bibtex_entry(bib_text: str, key: str, entry: str) -> str:
+    check_bibtex_key(bib_text, key)
+    cleaned = normalize_newlines(bib_text).rstrip("\n")
+    entry_clean = normalize_newlines(entry).strip("\n")
+    if cleaned:
+        return cleaned + "\n\n" + entry_clean + "\n"
+    return entry_clean + "\n"
+
+
+def strip_fenced_code_blocks(text: str) -> str:
+    lines = normalize_newlines(text).split("\n")
+    kept: list[str] = []
+    fence = ""
+    for line in lines:
+        stripped = line.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if fence:
+            if re.fullmatch(re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*", stripped):
+                fence = ""
+            continue
+        if marker:
+            fence = marker.group(1)
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
+def body_without_references(text: str) -> str:
+    try:
+        lines, start, end = reference_section(text)
+    except ValueError:
+        return normalize_newlines(text)
+    # Also omit the References: heading line itself (start - 1).
+    body_lines = lines[: max(0, start - 1)] + lines[end:]
+    return "\n".join(body_lines)
+
+
+def extract_inline_citations(text: str) -> list[str]:
+    body = strip_fenced_code_blocks(body_without_references(text))
+    keys: list[str] = []
+    for match in PANDOC_CITATION_BRACKET_RE.finditer(body):
+        keys.extend(PANDOC_CITATION_KEY_RE.findall(match.group(1)))
+    return keys
+
+
+def find_legacy_numeric_citations(text: str) -> list[str]:
+    body = strip_fenced_code_blocks(body_without_references(text))
+    return [match.group(0) for match in LEGACY_NUMERIC_CITATION_RE.finditer(body)]
+
+
+@dataclass(frozen=True)
+class CitationReport:
+    inline_occurrences: int
+    cited_keys: tuple[str, ...]
+    defined_keys: tuple[str, ...]
+    missing_references: tuple[str, ...]
+    unused_references: tuple[str, ...]
+    legacy_numeric_citations: tuple[str, ...]
+    bib_missing_keys: tuple[str, ...] = ()
+    bib_extra_keys: tuple[str, ...] = ()
+
+    @property
+    def is_clean(self) -> bool:
+        return not (
+            self.missing_references
+            or self.unused_references
+            or self.legacy_numeric_citations
+            or self.bib_missing_keys
+            or self.bib_extra_keys
+        )
+
+
+def analyze_citations(text: str, bib_text: str | None = None) -> CitationReport:
+    inline_all = extract_inline_citations(text)
+    cited_unique = list(dict.fromkeys(inline_all))
+    try:
+        defined = extract_reference_keys(text)
+    except ValueError:
+        defined = []
+    defined_lookup = {key.casefold() for key in defined}
+    cited_lookup = {key.casefold() for key in cited_unique}
+    missing = [key for key in cited_unique if key.casefold() not in defined_lookup]
+    unused = [key for key in defined if key.casefold() not in cited_lookup]
+    legacy = find_legacy_numeric_citations(text)
+    bib_missing: list[str] = []
+    bib_extra: list[str] = []
+    if bib_text is not None:
+        bib_keys = extract_bibtex_keys(bib_text)
+        bib_lookup = {key.casefold() for key in bib_keys}
+        expected_keys = list(dict.fromkeys([*defined, *cited_unique]))
+        expected_lookup = {key.casefold() for key in expected_keys}
+        bib_missing = [key for key in expected_keys if key.casefold() not in bib_lookup]
+        bib_extra = [key for key in bib_keys if key.casefold() not in expected_lookup]
+    return CitationReport(
+        inline_occurrences=len(inline_all),
+        cited_keys=tuple(cited_unique),
+        defined_keys=tuple(defined),
+        missing_references=tuple(missing),
+        unused_references=tuple(unused),
+        legacy_numeric_citations=tuple(legacy),
+        bib_missing_keys=tuple(bib_missing),
+        bib_extra_keys=tuple(bib_extra),
+    )
 
 
 class PageTitleParser(HTMLParser):
@@ -690,6 +894,7 @@ def markdown_visible_text_and_images(markdown: str) -> tuple[str, int]:
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
     text = re.sub(r"(?m)^\s*(?:```|~~~).*$", " ", text)
     text = re.sub(r"(?<!!)\[([^\]]+)]\([^)]*\)", r"\1", text)
+    text = PANDOC_CITATION_BRACKET_RE.sub(" ", text)
     text = re.sub(r"(?<!!)\[([^\]]+)]\[[^\]]*]", r"\1", text)
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"(?m)^\s{0,3}(?:#{1,6}\s+|>\s*|[-+*]\s+|\d+[.)]\s+)", "", text)
@@ -707,6 +912,7 @@ class StatsSnapshot:
     text_page_equivalent: float
     image_page_equivalent: float
     estimated_pages: int
+    citations: CitationReport | None = None
 
     @property
     def hours_label(self) -> str:
@@ -717,9 +923,11 @@ class StatsSnapshot:
 def calculate_stats(
     logbook_directory: Path = LOGBUCH_DIRECTORY,
     bll_file: Path = BLL_DOCUMENT_FILE,
+    bib_file: Path | None = REFERENCES_BIB_FILE,
 ) -> StatsSnapshot:
     work_minutes, ignored = calculate_work_minutes(logbook_directory)
     markdown, _ = read_utf8(bll_file)
+    bib_text = read_utf8(bib_file)[0] if (bib_file is not None and bib_file.exists()) else None
     nonempty_lines = sum(1 for line in markdown.splitlines() if line.strip())
     visible_text, image_count = markdown_visible_text_and_images(markdown)
     text_pages = len(visible_text) / TEXT_CHARACTERS_PER_PAGE
@@ -734,6 +942,7 @@ def calculate_stats(
         text_page_equivalent=text_pages,
         image_page_equivalent=image_pages,
         estimated_pages=math.ceil(combined) if combined > 0 else 0,
+        citations=analyze_citations(markdown, bib_text),
     )
 
 
@@ -1242,7 +1451,7 @@ class DocumentationHelper(tk.Tk):
         fields.grid(row=0, column=0, sticky="ew", padx=12, pady=12)
         fields.columnconfigure(1, weight=1)
         self.reference_vars = {
-            "number": tk.StringVar(), "url": tk.StringVar(),
+            "key": tk.StringVar(), "url": tk.StringVar(),
             "title": tk.StringVar(), "date": tk.StringVar(value=now_date_text()),
             "archive": tk.StringVar(),
             "accessed_time": tk.StringVar(value=rounded_half_hour_text()),
@@ -1250,9 +1459,9 @@ class DocumentationHelper(tk.Tk):
         self.reference_revisions = {key: 0 for key in self.reference_vars}
         self.reference_busy = False
         self.reference_time_is_automatic = True
-        labels = (("number", "Reference number:"), ("url", "Source URL:"),
+        labels = (("key", "Citation key (e.g. rust_slices):"), ("url", "Source URL:"),
                   ("title", "Source title:"), ("date", "Accessed on (DD.MM.YYYY):"),
-                  ("accessed_time", "Access time (~HH:MM):"), ("archive", "Archived at:"))
+                  ("accessed_time", "Access time (~HH:MM):"), ("archive", "Archived at (optional):"))
         for row, (key, label) in enumerate(labels):
             ttk.Label(fields, text=label).grid(row=row, column=0, sticky="w", padx=8, pady=7)
             ttk.Entry(fields, textvariable=self.reference_vars[key]).grid(
@@ -1266,10 +1475,10 @@ class DocumentationHelper(tk.Tk):
         )
         ttk.Label(
             self.references_tab,
-            text="Enter a URL and number, fetch the details, then review and save. "
-                 "Fetching sends the URL to Wayback for public archiving. "
+            text="Enter a semantic citation key (without @, e.g. xiao2026 or rust_slices) and URL, "
+                 "fetch the details, then review and save. Fetching sends the URL to Wayback for public archiving. "
                  "PDF titles use metadata or a first-page guess: review before saving. "
-                 "Access time rounds down to the half hour and is editable.",
+                 "Archive URL is optional (e.g. for videos). Saving updates both bll.md and references.bib.",
             wraplength=700, justify="left",
         ).grid(row=1, column=0, sticky="w", padx=16, pady=(0, 10))
         actions = ttk.Frame(self.references_tab)
@@ -1284,7 +1493,9 @@ class DocumentationHelper(tk.Tk):
         preview.grid(row=3, column=0, sticky="ew", padx=12, pady=12)
         self.reference_preview = ScrolledText(preview, height=5, wrap="word", state="disabled")
         self.reference_preview.pack(fill="x", padx=8, pady=8)
-        self.reference_status_var = tk.StringVar(value=f"References are saved to {BLL_DOCUMENT_FILE}")
+        self.reference_status_var = tk.StringVar(
+            value=f"References are saved to {BLL_DOCUMENT_FILE.name} and {REFERENCES_BIB_FILE.name}"
+        )
         ttk.Label(self.references_tab, textvariable=self.reference_status_var,
                   wraplength=700, justify="left").grid(row=4, column=0, sticky="w", padx=16, pady=6)
         self.reference_save_button = ttk.Button(
@@ -1311,9 +1522,14 @@ class DocumentationHelper(tk.Tk):
 
     def _update_reference_preview(self) -> None:
         values = {key: variable.get().strip() for key, variable in self.reference_vars.items()}
-        text = (f'[{values["number"] or "x"}] "{values["title"] or "Webpage title"}" - '
-                f'{values["url"] or "URL"} Accessed on {values["date"]} / ~{values["accessed_time"]}; '
-                f'Archived at: {values["archive"] or "Archive URL"}')
+        key_preview = values["key"].lstrip("@").strip() or "citation_key"
+        archive_suffix = f'; Archived at: {values["archive"]}' if values["archive"] else ""
+        text = (
+            f'[@{key_preview}] "{values["title"] or "Webpage title"}" - '
+            f'{values["url"] or "URL"} Accessed on {values["date"]} / ~{values["accessed_time"]}'
+            f"{archive_suffix}\n"
+            f"Inline citation: [@{key_preview}]  |  With page: [@{key_preview}, p. 2]"
+        )
         self.reference_preview.configure(state="normal")
         self._set_text(self.reference_preview, text)
         self.reference_preview.configure(state="disabled")
@@ -1330,10 +1546,13 @@ class DocumentationHelper(tk.Tk):
             return
         try:
             url = reference_url(self.reference_vars["url"].get())
-            number = reference_number(self.reference_vars["number"].get())
+            key = reference_key(self.reference_vars["key"].get())
             # Catch a missing heading or duplicate before asking Wayback to capture.
             text, _ = read_utf8(BLL_DOCUMENT_FILE)
-            check_reference_number(text, number)
+            check_reference_key(text, key)
+            if REFERENCES_BIB_FILE.exists():
+                bib_text, _ = read_utf8(REFERENCES_BIB_FILE)
+                check_bibtex_key(bib_text, key)
         except DuplicateReferenceError as error:
             messagebox.showwarning("Duplicate reference", str(error), parent=self)
             return
@@ -1398,18 +1617,28 @@ class DocumentationHelper(tk.Tk):
             if self.reference_time_is_automatic:
                 self._set_reference_time_to_current()
             values = {key: variable.get() for key, variable in self.reference_vars.items()}
+            normalized_key = reference_key(values["key"])
             entry = build_reference(**values)
-            # Re-read immediately before saving, including the duplicate check.
+            bib_entry = build_bibtex_entry(**values)
+            # Re-read immediately before saving, including duplicate checks in both files.
             text, newline = read_utf8(BLL_DOCUMENT_FILE)
-            updated = insert_reference(text, values["number"], entry)
+            updated = insert_reference(text, normalized_key, entry)
+            if REFERENCES_BIB_FILE.exists():
+                bib_text, bib_newline = read_utf8(REFERENCES_BIB_FILE)
+            else:
+                bib_text, bib_newline = "", "\n"
+            updated_bib = insert_bibtex_entry(bib_text, normalized_key, bib_entry)
             atomic_write_utf8(BLL_DOCUMENT_FILE, updated, newline)
+            atomic_write_utf8(REFERENCES_BIB_FILE, updated_bib, bib_newline)
         except DuplicateReferenceError as error:
             messagebox.showwarning("Duplicate reference", str(error), parent=self)
             return
         except (OSError, UnicodeError, ValueError) as error:
             messagebox.showerror("Could not save reference", str(error), parent=self)
             return
-        self.reference_status_var.set(f'Saved reference [{reference_number(values["number"])}] to {BLL_DOCUMENT_FILE.name}.')
+        self.reference_status_var.set(
+            f"Saved reference [@{normalized_key}] to {BLL_DOCUMENT_FILE.name} and {REFERENCES_BIB_FILE.name}."
+        )
 
     def _build_stats_tab(self) -> None:
         self.stats_tab.columnconfigure(0, weight=1)
@@ -1490,6 +1719,21 @@ class DocumentationHelper(tk.Tk):
             f"Images: {stats.image_count} "
             f"({stats.image_page_equivalent:.2f} page equivalent)"
         )
+        if stats.citations is not None:
+            citations = stats.citations
+            details += (
+                f"\nCitations: {len(citations.cited_keys)} unique keys "
+                f"({citations.inline_occurrences} inline uses) / "
+                f"{len(citations.defined_keys)} defined in References"
+            )
+            if citations.missing_references:
+                details += f"\nMissing references: {', '.join(citations.missing_references)}"
+            if citations.unused_references:
+                details += f"\nUnused references: {', '.join(citations.unused_references)}"
+            if citations.legacy_numeric_citations:
+                details += f"\nLegacy numeric citations: {', '.join(citations.legacy_numeric_citations)}"
+            if citations.bib_missing_keys:
+                details += f"\nMissing in {REFERENCES_BIB_FILE.name}: {', '.join(citations.bib_missing_keys)}"
         if stats.ignored_log_headings:
             details += (
                 f"\nIgnored incomplete or malformed Logbuch headings: "
@@ -1524,10 +1768,37 @@ class DocumentationHelper(tk.Tk):
             self._refresh_stats()
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if "--check-citations" in args:
+        text, _ = read_utf8(BLL_DOCUMENT_FILE)
+        bib_text = read_utf8(REFERENCES_BIB_FILE)[0] if REFERENCES_BIB_FILE.exists() else None
+        report = analyze_citations(text, bib_text)
+        print(
+            f"Inline citations: {report.inline_occurrences} occurrences "
+            f"({len(report.cited_keys)} unique keys)"
+        )
+        print(f"References defined in {BLL_DOCUMENT_FILE.name}: {len(report.defined_keys)}")
+        if bib_text is not None:
+            print(f"Entries defined in {REFERENCES_BIB_FILE.name}: {len(extract_bibtex_keys(bib_text))}")
+        if report.missing_references:
+            print("Missing in References:", ", ".join(report.missing_references))
+        if report.unused_references:
+            print("Unused in References:", ", ".join(report.unused_references))
+        if report.legacy_numeric_citations:
+            print("Legacy numeric citations:", ", ".join(report.legacy_numeric_citations))
+        if report.bib_missing_keys:
+            print(f"Missing in {REFERENCES_BIB_FILE.name}:", ", ".join(report.bib_missing_keys))
+        if report.bib_extra_keys:
+            print(f"Extra in {REFERENCES_BIB_FILE.name}:", ", ".join(report.bib_extra_keys))
+        if report.is_clean:
+            print("Status: OK (all inline citations, References entries, and BibLaTeX keys match).")
+            return 0
+        return 1
     app = DocumentationHelper()
     app.mainloop()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
