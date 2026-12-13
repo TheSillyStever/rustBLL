@@ -90,7 +90,10 @@ Subjectively the most interresting script, as we search for (ptr, lenght aka &st
 This may be achived trough 4 phases in the script
 To begin with we scan the data segments (considered to be all non executing segments) in 8 byte chunks reading every pair of 64bit integers (little endian) as (ptr, leng). If 2 <= leng <= 999 and ptr, ptr + leng falls inside any loaded segment and decodes as printable UTF-8 we consider this as a success and record it towards our findings json with a "recovery": "data_segment" marking (TODO: relevance for later?). 
 
-Now the earlier discussed ctree needs to be partially evaluated. We walk the AST statements in execution order (stmt func responsible for directing that)
+Now the earlier discussed ctree needs to be partially evaluated. We walk the AST statements in execution order (stmt func responsible for directing that):
+This is best illustrated in a flow chart:
+![A flowchart showing how the folder works](./logbuch/media/folderflowchart.png)
+While the control flow is somewhat intuitive it gets more interresting when we get to evaluate an expression, as it may be
 
 Lastly if both still somehow didnt recover all, we get the IDA Pro strings as fallback, since in most cases they wont be identical to the ones recovered (see Fig 1: our recovery could start with https, while IDAs is Jhttps) we only keep IDAs strings if less than 50% is found in previously recovered strings (this includes the not recovered ones)
 

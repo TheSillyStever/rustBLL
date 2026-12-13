@@ -134,6 +134,7 @@ class Folder:
     walk exported JSON AST dicts without ida and simulates a virtual stack frame
     """
     frames = 0
+    calls_seq = 0
     def __init__(self, segs, fn_ea, fn, functions, parent=None, args=()):
         self.segs = segs
         self.fn_ea = fn_ea
@@ -166,8 +167,7 @@ class Folder:
             self.conditional = False
             self.mem = {}
             self.total = 0
-            self.calls = []
-            self.stack_slices = []
+            self.observations = []
             self.warnings = set()
             self.frame_owners = {}
             self.frame_vars = {}
@@ -325,6 +325,40 @@ class Folder:
             if c:
                 return self.value(e["y"])
             return self.value(e["z"])
+
+        if op in ("land", "lor"):
+            a = self.value(e["x"])
+            if op == "land" and a == 0:
+                return 0
+            if op == "lor" and isinstance(a, int) and a != 0:
+                return 1
+            if isinstance(a, int):
+                b = self.value(e["y"])
+                if isinstance(b, int):
+                    return int(bool(b))
+                return None
+
+            before = dict(self.mem)
+            prev_cond = self.conditional
+            self.conditional = True
+            try:
+                b = self.value(e["y"])
+            finally:
+                self.conditional = prev_cond
+
+            for k in list(self.mem):
+                if before.get(k) != self.mem[k]:
+                    del self.mem[k]
+            for k, v in before.items():
+                if k not in self.mem:
+                    self.mem[k] = v
+
+            if op == "land" and b == 0:
+                return 0
+            if op == "lor" and isinstance(b, int) and b != 0:
+                return 1
+            return None
+
         if op == "asg":
             sz = e["x"].get("size") or size
             rhs_sz = e["y"].get("size", 0)
@@ -391,22 +425,12 @@ class Folder:
                 if text is None:
                     continue
 
-                if STACK <= ptr < STACK_END:
-                    recovery = "decoded"
-                else:
-                    recovery = "stack_slice"
-
-                self.root.stack_slices.append({
+                self._record_slices(site, [{
                     "ptr": ptr,
+                    "len": len(raw),
                     "text": text,
                     "encoding": "utf-8",
-                    "len": len(raw),
-                    "site": site,
-                    "fn_ea": self.fn_ea,
-                    "fn": self.fn_name,
-                    "conditional": self.conditional,
-                    "recovery": recovery,
-                })
+                }])
 
         return v
 
@@ -481,6 +505,51 @@ class Folder:
 
         return None
 
+    def _record_slices(self, site, slices, *, call=None):
+        self.root.observations.append({
+            "site": hex(site),
+            "fn_ea": self.fn_ea,
+            "fn": self.fn_name,
+            "conditional": self.conditional,
+            "slices": slices,
+            "call": call,
+        })
+
+    def _record_call(self, e, args, *, memory_copy):
+        if memory_copy:
+            indices = (1,)
+        else:
+            indices = range(len(args) - 1)
+
+        slices = []
+        for i in indices:
+            decoded = self._decode_call_slice(args[i], args[i + 1], e["callee"])
+            if decoded is None:
+                continue
+            text, encoding, length = decoded
+            slices.append({
+                "arg": i,
+                "ptr": args[i],
+                "len": length,
+                "text": text,
+                "encoding": encoding,
+            })
+
+        if not memory_copy or slices:
+            Folder.calls_seq += 1
+        if slices:
+            unresolved = []
+            if not memory_copy:
+                for i, arg in enumerate(args):
+                    if arg is None:
+                        unresolved.append(i)
+            self._record_slices(e["ea"], slices, call={
+                "id": f"C{Folder.calls_seq}",
+                "callee": e["callee"],
+                "arg_count": len(args),
+                "unresolved_args": unresolved,
+            })
+
     def call(self, e):
         name = e["callee"]
         # dbg("nam " + str(name))
@@ -523,36 +592,7 @@ class Folder:
                         self.mem[dst + i] = byte_val % 256
                 return dst
 
-        if memory_copy:
-            indices = (1,)
-        else:
-            indices = range(len(args) - 1)
-
-        slices = []
-        for i in indices:
-            decoded = self._decode_call_slice(args[i], args[i + 1], name)
-            if decoded is None:
-                continue
-            text, encoding, length = decoded
-            if STACK <= args[i] < STACK_END:
-                typ = "decoded"
-            else:
-                typ = "call_argument"
-            slices.append({
-                "ptr": args[i],
-                "text": text,
-                "encoding": encoding,
-                "len": length,
-                "site": e["ea"],
-                "fn_ea": self.fn_ea,
-                "fn": self.fn_name,
-                "conditional": self.conditional,
-                "recovery": typ,
-                "callee": name,
-                "arg": i,
-            })
-        if slices:
-            self.root.calls.append(slices)
+        self._record_call(e, args, memory_copy=memory_copy)
         if memory_copy:
             return args[0]
 
@@ -786,7 +826,7 @@ class Folder:
             dbg("step budget!!!!!!!!")
         except Exception as e:
             dbg(e)
-        return self.calls, self.stack_slices
+        return self.observations
 
 
 def main(src, dst):
@@ -798,6 +838,27 @@ def main(src, dst):
 
     with open(src, "r", encoding="utf-8") as f:
         facts = json.load(f)
+
+    records = {}
+    calls_out = []
+    warnings = {}
+
+    def add_record(where, text, enc, length, exact, rec_type, use=None):
+        key = (where, text, enc)
+        if key not in records:
+            records[key] = {
+                "id": f"A{len(records) + 1}",
+                "text": text,
+                "encoding": enc,
+                "ptr": where,
+                "len": length,
+                "exact": exact,
+                "recovery": rec_type,
+                "uses": [],
+            }
+        if use and use not in records[key]["uses"]:
+            records[key]["uses"].append(use)
+        return records[key]["id"]
 
     dbg("static slices in non executing segments")
     segs = []
@@ -819,51 +880,80 @@ def main(src, dst):
                     offset = ptr - target_start
                     value = get_text(target_data[offset:offset + leng])
                     if value is not None:
-                        key = (ptr, value)
-
-                        if key not in seen1:
-                            seen1.add(key)
-                            rec.append({
-                                "ptr": ptr,
-                                "text": value,
-                                "encoding": "utf-8",
-                                "len": leng,
-                                "site": start_ea + i,
-                                "recovery": "data_segment"
-                            })
-
+                        add_record(hex(ptr), value, "utf-8", leng, True, "data_segment",{"site": hex(start_ea + i), "kind": "data"})
                     break
 
-    dbg("eval funcs with builtins, virtual stack and UTF-16LE...")
+    dbg("eval funcs...")
     for fn in facts["functions"].values():
         fn["small"] = len(json.dumps(fn["body"])) < 16000
 
     call_id = 0
     for fn_ea, fn in facts["functions"].items():
         folder = Folder(segs, fn_ea, fn, facts["functions"])
-        calls, stack_slices = folder.run()
-        for r in stack_slices:
-            key = (r["fn_ea"], r["site"], "store", r["ptr"], r["len"], r["text"])
-            if key not in seen2:
-                seen2.add(key)
-                rec.append(r)
-        for slices in calls:
-            call_id += 1
-            for r in slices:
-                key = (r["fn_ea"], r["site"], r["arg"], r["ptr"], r["len"], r["text"])
-                if key not in seen2:
-                    seen2.add(key)
-                    r["call_id"] = f"C{call_id}"
-                    rec.append(r)
+        for observation in folder.run():
+            call = observation["call"]
+            site_function = observation["fn_ea"]
+            if call is not None:
+                kind = "call"
+            else:
+                kind = "store"
+
+            for recovered in observation["slices"]:
+                ptr = recovered["ptr"]
+                if STACK <= ptr < STACK_END:
+                    frame_id = (ptr - STACK) // 0x100_0000
+                    where = "frame:" + folder.frame_owners.get(frame_id, site_function)
+                    rec_type = "decoded"
+                else:
+                    if LIT <= ptr < LIT_END:
+                        where = "literal:" + site_function
+                    else:
+                        where = hex(ptr)
+                    if call is not None:
+                        rec_type = "call_argument"
+                    else:
+                        rec_type = "stack_slice"
+
+                use = {
+                    "site": observation["site"],
+                    "kind": kind,
+                    "fn_ea": site_function,
+                    "fn": observation["fn"],
+                    "conditional": observation["conditional"],
+                }
+                if call is not None:
+                    use.update(call_id=call["id"], callee=call["callee"], arg=recovered["arg"])
+
+                artifact_id = add_record(
+                    where, recovered["text"], recovered["encoding"], recovered["len"],
+                    True, rec_type, use,
+                )
+                if call is not None:
+                    recovered.update(ptr=where, artifact_id=artifact_id)
+
+            if call is not None:
+                calls_out.append({
+                    "id": call["id"],
+                    "site": observation["site"],
+                    "callee": call["callee"],
+                    "fn_ea": site_function,
+                    "fn": observation["fn"],
+                    "conditional": observation["conditional"],
+                    "arg_count": call["arg_count"],
+                    "slices": observation["slices"],
+                    "unresolved_args": call["unresolved_args"],
+                })
+
+        if folder.warnings:
+            warnings[fn_ea] = sorted(folder.warnings)
 
     dbg("filter and merge baseline ida strings...")
     spans = []
-    for r in rec:
-        if is_virtual_ptr(r["ptr"]):
+    for r in records.values():
+        if not r["ptr"].startswith("0x"):
             continue
-        lo = r["ptr"]
-        hi = r["ptr"] + r["len"]
-
+        lo = int(r["ptr"], 16)
+        hi = lo + r["len"]
         spans.append((lo, hi))
     spans.sort()
     starts = []
@@ -885,22 +975,18 @@ def main(src, dst):
                 covered += hi - lo
                 covered_until = hi
 
-        if covered * 2 < s["len"]:
-            if (s.get("strtype", 0) & 0xFF) == 1:
-                enc = "utf-16-le"
-            else:
-                enc = "utf-8"
-            rec.append({
-                "ptr": start,
-                "text": s["text"],
-                "encoding": enc,
-                "len": s["len"],
-                "recovery": "ida_string"
-            })
+        if covered * 2 >= s["len"]:
+            continue
 
-    #dbg(rec)
+        if (s.get("strtype", 0) & 0xFF) == 1:
+            enc = "utf-16-le"
+        else:
+            enc = "utf-8"
+        add_record(hex(start), s["text"], enc, s["len"], False, "ida_string")
+
+    rec = list(records.values())
     with open(dst, "w", encoding="utf-8") as f:
-        json.dump(rec, f, indent=2, ensure_ascii=False)
+        json.dump({"artifacts": rec, "calls": calls_out, "warnings": warnings}, f, indent=2, ensure_ascii=False)
 
     print("done")
     if UNHANDLED:
