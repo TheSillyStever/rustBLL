@@ -165,3 +165,23 @@ Output used: All info, especially suggestions from point 3 "Three-Stage Fallback
 How it was verified: Code kinda works
 
 Link: https://share.gemini.google/qkGL1ISlGl7p
+
+---
+
+### 14.12.2026
+
+Date: 14.12.2026 / ~17:00
+
+Tool/model: Gemini Neon 4 on High Thinking Effort.
+
+Purpose: Get proper regexes (pycharm fails to autocomplete them) for:
+One to validate a single DNS label
+One to catch obviously invalid or unsafe characters in a URL
+A string of characters that are safe to leave unencoded in a URI
+
+Prompt summary: I need a few Python constants and regexes for basic URL and domain handling:
+...
+
+How it was verified: Simply works
+
+Link: https://share.gemini.google/zVVjQyjJgCZZ

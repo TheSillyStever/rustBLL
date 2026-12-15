@@ -20,8 +20,8 @@ def dbg(o):
 
 
 MAX_LEN = 999
-STEP_BUDGET = (1000 - 7) * 67
-TOTAL_BUDGET = (1000 - 7) * 420
+STEP_BUDGET = 25000
+TOTAL_BUDGET = 300000
 LOOP_BOUND = 670
 UNBOUNDED_BREAK_CAP = 2
 INLINE_BUDGET = 5000
@@ -280,7 +280,10 @@ class Folder:
                 return base + i * e["size"]
             return None
         if op in ("memref", "memptr"):
-            dbg("not implemented")
+            base = self.where(e["x"]) if op == "memref" else self.value(e["x"])
+            if isinstance(base, int):
+                return base + e["off"]
+            return None
         if op == "call" and e.get("args"):
             off = part_offset(e["callee"])
             if off is not None:
@@ -832,10 +835,6 @@ class Folder:
 def main(src, dst):
     print("start")
 
-    rec = []
-    seen1 = set()
-    seen2 = set()
-
     with open(src, "r", encoding="utf-8") as f:
         facts = json.load(f)
 
@@ -887,7 +886,6 @@ def main(src, dst):
     for fn in facts["functions"].values():
         fn["small"] = len(json.dumps(fn["body"])) < 16000
 
-    call_id = 0
     for fn_ea, fn in facts["functions"].items():
         folder = Folder(segs, fn_ea, fn, facts["functions"])
         for observation in folder.run():

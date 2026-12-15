@@ -55,7 +55,7 @@ In the top pseudocode view, the decompiler fails, because two separate strings a
 Because such structured representations hide low-level CPU complexity, they directly motivate both the tool selection in Chapter 3 and the evaluator designed in Chapter 4.
 
 >3. Scope, Methodology and Experimental Setup
-
+3.1 Scope, Constraints, Basic Tooling
 First off we got to deal with the specifics of the setting as well as constraints and scope so we dont encounter the good old Scope Creep.
 
 The diagnostic workflow used to evaluate symbol recovery and string extraction follows common methodologies established for modern compiled binary analysis [@xiao2026].
@@ -63,9 +63,12 @@ The diagnostic workflow used to evaluate symbol recovery and string extraction f
 Neither the malware executable nor any of the compiled test controls shall be launched, attached to a debugger, this tool is static only after all.
 Going further we will be focusing only on x86-64 Windows Portable Executables architecture and limiting ourself to the test controls and the single case study itself for evaluation
 
-And lastly I cannot ensure full blind setup for the case study. Funnily the malware author (likely seperate from the one that compiled the malware and distributes it) embeds a link to the public repo of the malware for anyone to use. I had a glance at the cargo.toml to understand what we are dealing with; so its not a strictly non source informed research. (Moreover there doesnt seem to me that there is a reliable way to determine the commit or other changes for it to be perfect ground truth)
+We will be using IDA Pro as the main binding and info provider for us, specifically IDAPython.
+IDA still seems to be the Industry standard with the most established Tooling and Persistent Tooling
+You might argue that Binary Ninja is Objectively better for the Task, because of its Medium+High Intermediate Language, which abstracts away registers and stack layouts into variables while at the same time keeping semantic expressions, which would make building static analysis rules (e.g. locating parameter length pairs) much simpler [@bnil_overview]. Yet there are 2 very simple reasons for that: 1. I dont have a license and not as proficient in Binary Ninja as in IDA as most of the folk are, 2. It doesnt really help us at our main struggle, namely both seem to fail at adequately seperating strings (see Fig 1.).
 
-Therefore 32 compiled binaries will be used in addition to the real world sample. These include:
+3.2 Benchmark suite
+32 compiled binaries will be used in addition to the real world sample. These include:
 1. Plain URL literal sent to HTTP
 2. URL and unrelated text stored continuously, then split into separate HTTP and log slices
 3. URL allocated via String::from() and sent to HTTP
@@ -75,14 +78,15 @@ Therefore 32 compiled binaries will be used in addition to the real world sample
 7. One non-ASCII UTF-8 URL and one UTF-16LE null-terminated URL
 8. Irrelevant URLs and file paths sent only to logging
 
-Each sample gets 2 build profiles and 2 executables for development and for eval. All of them were written by an LLM, such blinded benchmark construction is beneficial in our case, while more common in biology these practices can be applied to CS quite well [@salman_testers], separating developers from test construction and evaluation; testers usually favor confirmatory test cases; we dont want that; while we defined what we want in our more or less vauge prompt, we still kept out specifics alongside prompting for the speration of "dev" binaries, where I may decompile and inspect those alongside "eval" that shall only be used for later evaluation of the framework.
+Each sample gets 2 build profiles (one optimized for speed, one for size) and 2 executables for development and for eval. All of them were written by an LLM, such blinded benchmark construction is beneficial in our case, while more common in biology, these practices can be applied to CS quite well [@salman_testers], separating developers from test construction and evaluation; testers usually favor confirmatory test cases; we dont want that; while we defined what we want in our more or less vauge prompt, we still kept out specifics alongside prompting for the speration of "dev" binaries, where I may decompile and inspect those alongside "eval" that shall only be used for later evaluation of the framework.
+With these so called fixtures we have complete control over the ground truth, and can later evaluate with precision.
+3.3 Case study
+For the case study we will use a sample I got to aquire randomly after numerous reports of this being used in a "Cloudflare verification scam", where it is requested to execute a powershell command which downloads and runs this malware.
+And lastly I cannot ensure full blind setup for the case study. Funnily the malware author (likely separate from the one that compiled the malware and distributes it) embeds a link to the public repo of the malware for anyone to use. I had a glance at the cargo.toml to understand what we are dealing with; so its not a strictly non source informed research. (Moreover there doesnt seem to me that there is a reliable way to determine the commit or other changes for it to be perfect ground truth).
+3.4 Evaluation Metrics, AI Tooling Transparency
+TODO eval
 
-In addition to that it 
-
-We will be using IDA Pro as the main binding and info provider for us, specifically IDAPython.
-IDA still seems to be the Industry standard with the most established Tooling and Persistent Tooling
-You might argue that Binary Ninja is Objectively better for the Task, because of its Medium+High Intermediate Language, which abstracts away registers and stack layouts into variables while at the same time keeping semantic expressions, which would make building static analysis rules (e.g. locating parameter length pairs) much simpler [@bnil_overview]. Yet there are 2 very simple reasons for that: 1. I dont have a license and not as proficient in Binary Ninja as in IDA as most of the folk are, 2. It doesnt really help us at our main struggle, namely both seem to fail at adequately seperating strings (see Fig 1.).
-
+While not discrediting myself, it needs to be stated that while the overall research questions, 4 stage architecture, JSON data contracts, eval was done by me, for the actual implementation the shockingly intelligent(for an autcomplete) JetBrains PyCharm AI Autocomplete significantly assisted with Python implementation speed and syntax, and (frontier) LLMs were used for docs lookup and better explanation, advice the above mentioned benchmark generation. All uses of LLMs are documented in TODO page
 
 >4 Framework Theory
 
@@ -91,34 +95,64 @@ You might argue that Binary Ninja is Objectively better for the Task, because of
 Since we want modularity we will strictly separate all we will have 4 major Modules (with its functions).
 Each shall be independent and may be improved without tweaking the others. 
 
-1. Export
-This one should be quite simple, can be regarded as the equivallent of "Adapter" in Fig 3
+4.1 Export
+This one should be quite simple, can be regarded as the equivallent of "Adapter" in Fig 3. This is the only part coupled onto a decompiler.
 
 The script can be well reduced to its 3 main objectives namely 
-  1. the simple dump of each binary segment of the executable
-  2. the simple dump of all the strings IDA Pro considers
-  3. the not so simple parse of IDA Pros ctree for each function in the binary
+  1. to dump each raw binary segment of the executable
+  2. dump all the strings IDA Pro considers automatically (normally for a C binary)
+  3. sterilize and dump IDA Pros ctree (expressions, statements, local variable stack offsets, pointer scaling/arithmetic, etc) for each decompiled function in the binary IDA finds
 TODO clarify:
-Under the acknowledgment of the ridiculous ISA of CISC (like single intstruction multiple data, all SIMD instructions together are well over thousands of instructions) alongside HexRays assumption that everything shall be represented in C calling conventions, IDAs ctree makes parsing unfathomably easier with the simple reason of it having a predictable structure. A popular cpu emulator like unicorn-engine/unicorn has around 0.5mil LOC (according to ghloc.dev), we shall be able to keep ours at less than 1k thanks to the ctree (well and to our more limited scope).
+Under the acknowledgment of the ridiculous size of the ISA of CISC (like single intstruction multiple data, SIMD instructions together are well over thousands of instructions) alongside HexRays assumption that everything shall be represented in C calling conventions, IDAs ctree makes parsing unfathomably easier with the simple reason of it having a predictable structure and set of C level AST operations. A popular cpu emulator like unicorn-engine/unicorn has around 0.5mil LOC (according to ghloc.dev), we shall be able to keep ours at less than 1k thanks to the ctree (well and to our more limited scope); with the tradeoff of derive with some decompiler oddities.
 
-2. Slices Extractor
+4.2 Slices Extractor
 
-Subjectively the most interresting script, as we search for (ptr, lenght aka &str) pairs in the previously dumped json.
+Subjectively the most interesting script, as we search for (ptr, lenght aka &str) pairs in the previously dumped json.
 This may be achived trough 4 phases in the script
-To begin with we scan the data segments (considered to be all non executing segments) in 8 byte chunks reading every pair of 64bit integers (little endian) as (ptr, leng). If 2 <= leng <= 999 and ptr, ptr + leng falls inside any loaded segment and decodes as printable UTF-8 we consider this as a success and record it towards our findings json with a "recovery": "data_segment" marking (TODO: relevance for later?). 
+To begin with we scan the data segments (the ones considered to be non executing segments) in 8 byte chunks reading every pair of 64bit integers (little endian) as (ptr, leng). If 2 <= leng <= 999 and ptr, ptr + leng falls inside any loaded segment and decodes as printable UTF-8 we consider this as a success and record it towards our findings json with a "recovery": "data_segment" marking (TODO: relevance for later?). 
 
 Now the earlier discussed ctree needs to be partially evaluated. We walk the AST statements in execution order (stmt func responsible for directing that):
 This is best illustrated in a flow chart:
-![Fig 4 A flowchart showing how the folder works](./logbuch/media/folderflowchart.png)
-While the control flow is somewhat intuitive it gets more interresting when we get to evaluate an expression, as it may be
+![Fig 4 A flowchart showing how the folder works](./logbuch/media/folderflowcharteasy.png)
+When walking each functions AST we track ptr,lenght pairs (which e.g. are passed in calls or written to the stack) alongsize statically evaluating transformations of bytes (TODO obfstr?)
+Many noteworthy internals were developed first as more primitive "cheats" to get past some problems, yet they were elegant enough for me to consider expanding them into a more interconnected system.
+One example would be the Sparse Memory, a simple python dictionary mapping adresses to byte values, nonexisting entries are simply treated as unknown (so it naturally tracks which bytes can be statically known and which arent) also allowing easier access to some particular macros like HIWORD(x) which reads the Bytes 2–3 of an 8byte variable [@hexrays_helpers]
+The Virtual Stack in cooperation with the Memory allows (not allocates) to write on a 16MB range, local stack variables ("stkoff") map to adresses inside that frame, allows for simulated memcpy, memset and obfstr stack decryption loops, to read and write bytes safely. Stack is itself set quite high at adress 0x7000_0000_0000_0000, Windows adresses typically go upto 0x0000_7FFF_FFFF_FFFF [@microsoft_vas], this enables adequately differenciating where strings come from (binary adresses)
+The Literals segment/pool is to adress how HexRays embeds literal strings inside the ctree rather than referencing binary .rdata adresses, the evaluator places all that into these synthetic adresses so if something points to it, be it real binary memory, stack or inline literal is handeled consistently.
+Another aspect are runtime (e.g. env variables or external API returns) or considtional branch dependent values are evaluated to Unknown, for instance when an if condition cannot be determined statically, we save memory backup, run the yes branch, save the written memory, restore run the no branch, and compare the memory snapshots, if identical bytes are present in both, we shall keep them.
+
+Sadly budgeting had to be implemented, specifically for overall steps and also loops and the depth the folder can go to into its sub calls (e.g. if there is a small function, take our obfstr! for example as a small helper function it is a seperate call that returns relevant bytes for later recovery) and since we somehow need to prevent infinite loops, exponential runtime increase (if depth was more than our current 2), somewhat generous budgets where introduced.
 
 Lastly if both still somehow didnt recover all, we get the IDA Pro strings as fallback, since in most cases they wont be identical to the ones recovered (see Fig 1: our recovery could start with https, while IDAs is Jhttps) we only keep IDAs strings if less than 50% is found in previously recovered strings (this includes the not recovered ones)
 
 
-2. Semantic Role Classification
-TODO think, maybe by winhttp constructers
-3. Channel Configuration Assembly
-Assemble the specific fragments recovered; e.g. if a function takes multiple arguments that match together e.g. scheme, host, and path we shall take the effort to combine them if something is only partial it will be marked as incomplete
+4.3 Semantic Role Classification
+Infuriatingly recovery isnt sufficient since we dont classify yet, strings and uris might be anywhere, be it logs or UI text, or actually used to send information. We need to seperate those cases.
+
+
+4.3 Channel Configuration Assembly
+
+
+5. Evaluation
+
+6. Discussion and Transferability
+
+7. Conclusion and Outlook
+
+
+---
+TODO glossary?
+json pieces? 
+
+---
+Figures
+Fig 1. A screenshot from a Windows virtual machine where both IDA Pro 9.4 and Binary Ninja 6.0.10601 fail to sperate catboxmoe url from previous byte J
+Fig 2. A screenshot of IDA Pros Pseudocode decompilation of a function sub_1400014C0 in dev07.exe alongside the ctree visualized by hrdevhelper plugin (github.com/patois/HRDevHelper)
+Fig 3. An earlier high level plan of how the framework will be structured, selfmade on Miro
+Fig 4. A simplified flowchart showing how the folder works in extract_slices.py, a more detailed version available in the Appendix, selfmade on Miro
+
+---
+List of Aids: IDA Pro 9 (+HRDevHelper plugin), Python 3.11.9, Miro for the Figures, JetBrains Pycharm (including AI code suggestions/completion), LLMs, more detailed usage here: TODO
 
 ---
 
@@ -138,3 +172,5 @@ References:
 [@elastic_hexrays] "Introduction to Hex-Rays decompilation internals" - https://www.elastic.co/security-labs/threat-command/introduction-to-hexrays-decompilation-internals#ctree Accessed on 11.12.2026 / ~22:00; Archived at: https://web.archive.org/web/20261211211401/https://www.elastic.co/security-labs/threat-command/introduction-to-hexrays-decompilation-internals#ctree
 [@hexrays_primer] "Hex-Rays Decompiler primer – Hex Rays" - https://hex-rays.com/blog/hex-rays-decompiler-primer Accessed on 11.12.2026 / ~22:00; Archived at: https://web.archive.org/web/20261211211556/https://hex-rays.com/blog/hex-rays-decompiler-primer
 [@nethercote_perf] "Build Configuration - The Rust Performance Book" - https://nnethercote.github.io/perf-book/build-configuration.html Accessed on 13.12.2026 / ~19:00; Archived at: https://web.archive.org/web/20261213184857/https://nnethercote.github.io/perf-book/build-configuration.html
+[@microsoft_vas] "Virtual Address Spaces - Windows drivers | Microsoft Learn" - https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces#:~:text=0x000%2700000000%20through%200x7FFF%27FFFFFFFF Accessed on 14.12.2026 / ~19:00; Archived at: https://web.archive.org/web/20261214182621/https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces
+[@hexrays_helpers] "Igor’s tip of the week #67: Decompiler helpers – Hex Rays" - https://hex-rays.com/blog/igors-tip-of-the-week-67-decompiler-helpers Accessed on 14.12.2026 / ~19:30; Archived at: https://web.archive.org/web/20261214183425/https://hex-rays.com/blog/igors-tip-of-the-week-67-decompiler-helpers
