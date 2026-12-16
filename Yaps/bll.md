@@ -40,18 +40,17 @@ The obvious one is the different representations of strings in binaries that pro
 Worse still Windows APIs (e.g. in our case Networking) often require null terminated UTF-16LE strings (2 bytes per char, with every off byte usually 0x00), subsequently an analyzer must handle both UTF8 slices and UTF-16LE buffers.
 Consequently, a Rustaware analyzer cannot rely on 00 terminated scans and must instead recover explicit (pointer, length) pairs from binary data and call sites..
 
-2.3 Compiler Optimization, Stripping + Obfuscation
+2.2 Compiler Optimization, Stripping + Obfuscation
 Crucially the Compiler Optimisations, stripping and obfuscation cannot be ignored, similar to C++ (GCC, Clang) Rust has a few primary release levels, those include -O3 (optimize for speed, has inlining, loop unrolls, quite a lot of "Single Instruction Multiple data" SIMD) and -Oz (optimize for size), runtime is slower but significantly smaller with repetitive tasks in sperate functions, more loops, etc [@nethercote_perf]
 Custom function names (and other symbols) are also obviously stripped, luckily the standard most common library code can be recognized by reverse engineering tools using signatures/patterns and be thereupon named.
-TODO obfstr
+Compiletime string obfuscation packages such as obfstr! aim to defeat automated bulk static scanners, primarily by forcing calculations to be done before access. At compile time, the macro generates a deterministic pseudorandom byte keystream (via a seeded XorShift generator), XOR-encrypts the string literal, and embeds only the ciphertext in the binary. Interestingly obfstr! shifts the data pointer by an obfuscated offset and routes it through a small non-inlined helper function that computes the inverse arithmetic and bit-rotation offset at runtime to hide what code references this ciphertext. Immediately before the string is used, the binary reads the encrypted bytes in fixed-width chunks (using volatile reads so the compiler cannot optimize the obfuscation away) and XORs them with the keystream into a temporary stack buffer. Consequently, raw byte scanners see neither plaintext nor direct cross-references; yet because every keystream byte and pointer offset is derived purely from compiletime constants, a static evaluator with a virtual stack and bounded helper inlining can reconstruct the original string without executing the binary.
 
 2.3 Decompiler Intermediate Representations + HexRays ctree
-Raw x86-64 machine code has thousands of instructions (including SIMD) and manual register/stack management. Hex-Rays lifts machine code into a "C-like Abstract Syntax
-Tree (ctree)" consisting of statements (loops, branches, calls) and expressions (variables, arithmetic, ctree, that IDA Pro builds when decompiling a function [@elastic_hexrays; @hexrays_primer], is a (in no way elegant) way of representing it in a C-level Abstract Syntax Tree, as you can see here:
+x86-64 machine code has thousands of instructions (including SIMD) and manual register/stack management. HexRays abstracts machine code into a "C-like Abstract Syntax Tree (ctree)" consisting of statements (loops, branches, calls) and expressions (variables, arithmetic), that IDA Pro builds when decompiling a function [@elastic_hexrays; @hexrays_primer], is a (in no way elegant) way of representing it in a C-level Abstract Syntax Tree, as you can see here:
 
-![Fig 2 A screenshot of IDA Pros Pseudocode decompilation of a function is dev07.exe alongside the ctree visualized by hrdevhelper plugin](./logbuch/media/dev7example.png)
+![Fig 2 A screenshot of IDA Pros Pseudocode decompilation of a function in dev07.exe alongside the ctree visualized by hrdevhelper plugin](./logbuch/media/dev7example.png)
 
-In the top pseudocode view, the decompiler fails, because two separate strings are packed continuously in memory without a stopping character, causing the URL and log message to display glued together as "...amberpalette loaded...". The flowchart ctree nodes on the bottom left (a representation of the ctree by HRDevHelper plugin) show that fixture_http grabs that combined string from the start but explicitly caps the read at length 0x2F (47 bytes), stopping cleanly right after "amber". On the right, the ctree reveals that fixture_log jumps into that exact same string at offset 47 (via the idx node) and reads a length of 0x1F (31 bytes), slicing out "palette loaded [marble edition]".
+In the top pseudocode view, the decompiler fails, because two separate strings are packed continuously in memory without a stopping character, causing the URL and log message to display adjacently together as "...amberpalette loaded...". The flowchart ctree nodes on the bottom left (a representation of the ctree by HRDevHelper plugin) show that fixture_http grabs that combined string from the start but explicitly caps the read at length 0x2F (47 bytes), stopping after "amber". On the right, the ctree reveals that fixture_log jumps into that exact same string at offset 47 (via the idx node) and reads a length of 0x1F (31 bytes), slicing out "palette loaded [marble edition]".
 Because such structured representations hide low-level CPU complexity, they directly motivate both the tool selection in Chapter 3 and the evaluator designed in Chapter 4.
 
 >3. Scope, Methodology and Experimental Setup
@@ -134,6 +133,36 @@ Infuriatingly recovery isnt sufficient since we dont classify yet, strings and u
 
 
 5. Evaluation
+The next logical step would be to benchmark our stages. This is particulary critical since we want to avoid false positives, assess misses or possibly regression over time.
+As mentioned above we have 32 binaries whose source code we control and subsequently have access to exactly know what strings to expect. Furthermore we have a ral world (+stripped) Rust malware "ShadowSniff" with its source code. 
+As of testing this on 15.12.2026; modifying the framework after evaluation would not be meaningful for the purposes of this study and revaluating. Evaluation will run once; therefore, export.py and extract_slices.py remain pinned to commit 0df166ce282fe496d5c5c6d8b23f1a427f53442b. IDAs analysis databases are also left in the repo on GitHub for possible reproduction. Dynamic features of IDA (like online recognition and metadata-sharing service "lumina").
+
+5.1 Evaluation of Stage 2: recovery
+Here we evaluate both ours along with competitor Mandiant's FLARE-FLOSS (v4.0.0-alpha.2) (a stable version cannot be used since it had encountered bugs applying rust language specification for its emulation), a static string extractor that includes Rust specific heuristics and emulation based decoding. Obviously but crucially, this comparison is restricted to Stage 2 rather than the full pipeline of our framework since FLOSS is designed to emit flat lists of candidate strings (static, stack, tight, and decoded) and does not perform semantic role classification (Stage 3), or channel assembly (Stage 4). Benchmarking FLOSS against Stage 3 or Stage 4 would therefore conflate missing features with extraction errors, whereas isolating Stage 2 enables a more or less fair evaluation of raw string recovery accuracy, boundary separation, and noise, while also clarifying what value Stages 3+4 add beyond just string extraction.
+
+We will look at the standard Recall, Precision, F1 Score which are composed of True Positive (TP), False Positive (FP), False Negative (FN). (True negative kind of irrelevant here as it doesnt really make much sense to evaluate whether every random byte is a non string.) [@manning2008_eval]
+Running evaluate\run.py which very basically runs FLOSS and our Stage1+2 for each binary and then compares them to the expected.json (artifact list supplied by the LLM which created these test cases)
+We get:
+PS C:\Users\Arti\source\repos\BLL> python .\evaluation\run.py
+[detailed per case log]
+Stage 2 Raw Exact: TP=73 FP=2 FN=5
+Stage 2 Call site attributions: TP=72 FP=6 FN=9
+FLOSS default Exact: TP=16 FP=632 FN=62 (partial=54)
+FLOSS rust Exact: TP=70 FP=655 FN=8 (partial=4)
+
+Recall (out of all that exist, what % did we catch?) is defined as (TP)/(TP+FN) this means 73/(73+5) which results 93.6% for Stage 2
+Precision  (out of everything we flagged what % was real?) being (TP)/(TP+FP) so 73/(73+2) = 97.3%
+F1 (balanced): (2 \* Precision  \* Recall)/(Precision  + Recall) so (2 \* 93.6% \* 97.3%)/(93.6% + 97.3%) = 95.4%
+
+applying this to all 4 we get the following data:
+| System / Metric | TP | FP | FN | Partial (of FN) | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Stage 2 Raw Exact | 73 | 2 | 5 | — | 97.3% | 93.6% | 95.4% |
+| Stage 2 Call site Uses | 72 | 6 | 9 | — | 92.3% | 88.9% | 90.6% |
+| FLARE-FLOSS (`default`) | 16 | 632 | 62 | 54 | 2.5% | 20.5% | 4.4% |
+| FLARE-FLOSS (`--language rust`) | 70 | 655 | 8 | 4 | 9.7% | 89.7% | 17.4% |
+
+What is particulary interresting is how 4/5 misses occur in "dynamic" binaries (see detailed log in appendix) can be attributed to [...]
 
 6. Discussion and Transferability
 
@@ -174,3 +203,4 @@ References:
 [@nethercote_perf] "Build Configuration - The Rust Performance Book" - https://nnethercote.github.io/perf-book/build-configuration.html Accessed on 13.12.2026 / ~19:00; Archived at: https://web.archive.org/web/20261213184857/https://nnethercote.github.io/perf-book/build-configuration.html
 [@microsoft_vas] "Virtual Address Spaces - Windows drivers | Microsoft Learn" - https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces#:~:text=0x000%2700000000%20through%200x7FFF%27FFFFFFFF Accessed on 14.12.2026 / ~19:00; Archived at: https://web.archive.org/web/20261214182621/https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces
 [@hexrays_helpers] "Igor’s tip of the week #67: Decompiler helpers – Hex Rays" - https://hex-rays.com/blog/igors-tip-of-the-week-67-decompiler-helpers Accessed on 14.12.2026 / ~19:30; Archived at: https://web.archive.org/web/20261214183425/https://hex-rays.com/blog/igors-tip-of-the-week-67-decompiler-helpers
+[@manning2008_eval] "Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press (Chapter 8: Evaluation in information retrieval)" - https://nlp.stanford.edu/IR-book/pdf/08eval.pdf Accessed on 15.12.2026 / ~18:00; Archived at: https://web.archive.org/web/20260921165008/https://nlp.stanford.edu/IR-book/pdf/08eval.pdf (note, the original link is dead as of now, glory to webarchive)
