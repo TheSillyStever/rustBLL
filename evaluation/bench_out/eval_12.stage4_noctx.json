@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": false,
+  "assembler": true,
+  "summary": {
+    "channels": 0,
+    "by_status": {}
+  },
+  "channels": [],
+  "warnings": {
+    "0x14000113c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400011f2": [
+      "unsupported stmt goto"
+    ]
+  }
+}

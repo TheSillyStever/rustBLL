@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": false,
+  "summary": {
+    "artifacts": 8,
+    "calls_in": 0,
+    "calls_dedup": 0,
+    "relevant": 0,
+    "by_role": {
+      "unresolved": 8
+    },
+    "by_relevance": {
+      "unresolved": 8
+    },
+    "by_sink_kind": {}
+  },
+  "relevant": [],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "b%t~",
+      "encoding": "utf-8",
+      "ptr": "0x140002028",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A2",
+      "text": "eval_04.exe",
+      "encoding": "utf-8",
+      "ptr": "0x140002094",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A3",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c8",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A4",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020d5",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A5",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020e1",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ef",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x14000214a",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x140002156",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [],
+  "warnings": {
+    "0x140001162": [
+      "unsupported expr sizeof"
+    ],
+    "0x140001174": [
+      "unsupported expr sizeof"
+    ]
+  }
+}

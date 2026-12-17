@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": false,
+  "summary": {
+    "channels": 0,
+    "by_status": {}
+  },
+  "channels": [],
+  "warnings": {
+    "0x1400014a0": [
+      "unsupported expr sizeof"
+    ],
+    "0x140001550": [
+      "unsupported expr sizeof"
+    ],
+    "0x140001660": [
+      "unsupported expr sizeof"
+    ]
+  }
+}

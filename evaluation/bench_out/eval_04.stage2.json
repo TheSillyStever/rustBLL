@@ -1,0 +1,93 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "b%t~",
+      "encoding": "utf-8",
+      "ptr": "0x140002028",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A2",
+      "text": "eval_04.exe",
+      "encoding": "utf-8",
+      "ptr": "0x140002094",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A3",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c8",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A4",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020d5",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A5",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020e1",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A6",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ef",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A7",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x14000214a",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x140002156",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [],
+  "warnings": {
+    "0x140001162": [
+      "unsupported expr sizeof"
+    ],
+    "0x140001174": [
+      "unsupported expr sizeof"
+    ]
+  }
+}

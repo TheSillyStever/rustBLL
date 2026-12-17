@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": false,
+  "assembler": true,
+  "summary": {
+    "channels": 1,
+    "by_status": {
+      "complete": 1
+    }
+  },
+  "channels": [
+    {
+      "raw": "http://velvet-vault.invalid/r?nonce=lx8",
+      "uri": "http://velvet-vault.invalid/r?nonce=lx8",
+      "scheme": "http",
+      "host": "velvet-vault.invalid",
+      "port": null,
+      "path": "/r",
+      "query": "nonce=lx8",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C9",
+      "site": "0x140001596",
+      "callee": "fixture_http",
+      "sink_kind": "unknown",
+      "fn_ea": "0x1400014e0",
+      "fn": "sub_1400014E0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    }
+  ],
+  "warnings": {}
+}

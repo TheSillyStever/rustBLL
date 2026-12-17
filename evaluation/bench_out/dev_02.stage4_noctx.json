@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": false,
+  "assembler": true,
+  "summary": {
+    "channels": 2,
+    "by_status": {
+      "complete": 2
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://mica-archive.invalid/cat",
+      "uri": "https://mica-archive.invalid/cat",
+      "scheme": "https",
+      "host": "mica-archive.invalid",
+      "port": null,
+      "path": "/cat",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C10",
+      "site": "0x1400011f8",
+      "callee": "qmemcpy",
+      "sink_kind": "memory_copy",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    },
+    {
+      "raw": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "uri": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "scheme": "https",
+      "host": "mica-archive.invalid",
+      "port": null,
+      "path": "/catalog/fetch",
+      "query": "tile=q9&scale=2",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C12",
+      "site": "0x14000122a",
+      "callee": "fixture_http",
+      "sink_kind": "unknown",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "artifact_ids": [
+        "A3"
+      ],
+      "id": "CH2"
+    }
+  ],
+  "warnings": {
+    "0x140001163": [
+      "unsupported expr sizeof"
+    ],
+    "0x140001175": [
+      "unsupported expr sizeof"
+    ]
+  }
+}

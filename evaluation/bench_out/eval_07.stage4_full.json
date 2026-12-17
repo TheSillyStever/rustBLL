@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": true,
+  "summary": {
+    "channels": 2,
+    "by_status": {
+      "complete": 2
+    }
+  },
+  "channels": [
+    {
+      "raw": "http://seagrass-jetty.invalid/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+      "uri": "http://seagrass-jetty.invalid/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+      "scheme": "http",
+      "host": "seagrass-jetty.invalid",
+      "port": null,
+      "path": "/media/playlists/final/playlist.m3u",
+      "query": "lang=fr&limit=21",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "ordered component roles within one call",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x1400014f2",
+      "callee": "fixture_parts",
+      "sink_kind": "parts_config",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "id": "CH1"
+    },
+    {
+      "raw": "https://topaz-orbit.invalid/q?n=2",
+      "uri": "https://topaz-orbit.invalid/q?n=2",
+      "scheme": "https",
+      "host": "topaz-orbit.invalid",
+      "port": null,
+      "path": "/q",
+      "query": "n=2",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "ordered component roles within one call",
+      "missing_roles": [],
+      "call_id": "C9",
+      "site": "0x140001525",
+      "callee": "fixture_parts",
+      "sink_kind": "parts_config",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "id": "CH2"
+    }
+  ],
+  "warnings": {}
+}

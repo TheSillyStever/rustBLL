@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": false,
+  "summary": {
+    "channels": 1,
+    "by_status": {
+      "complete": 1
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "uri": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "scheme": "https",
+      "host": "mica-archive.invalid",
+      "port": null,
+      "path": "/catalog/fetch",
+      "query": "tile=q9&scale=2",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "evidenced url argument at explicit sink",
+      "missing_roles": [],
+      "call_id": "C9",
+      "site": "0x1400015b1",
+      "callee": "fixture_http",
+      "sink_kind": "http_request",
+      "fn_ea": "0x1400014e0",
+      "fn": "sub_1400014E0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    }
+  ],
+  "warnings": {}
+}

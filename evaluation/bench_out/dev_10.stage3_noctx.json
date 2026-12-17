@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": false,
+  "summary": {
+    "artifacts": 11,
+    "calls_in": 8,
+    "calls_dedup": 4,
+    "relevant": 0,
+    "by_role": {
+      "uri": 2,
+      "unresolved": 9
+    },
+    "by_relevance": {
+      "plausible": 2,
+      "unresolved": 9
+    },
+    "by_sink_kind": {
+      "unknown": 4
+    }
+  },
+  "relevant": [],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https://chalk-example.invalid/reference/help?topic=paint",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 56,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000115e",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "uri",
+      "roles": [
+        "uri"
+      ],
+      "relevance": "plausible",
+      "confidence": "unresolved",
+      "reason": "context disabled; syntactic uri only",
+      "parsed": {
+        "raw": "https://chalk-example.invalid/reference/help?topic=paint",
+        "uri": "https://chalk-example.invalid/reference/help?topic=paint",
+        "scheme": "https",
+        "host": "chalk-example.invalid",
+        "port": null,
+        "path": "/reference/help",
+        "query": "topic=paint",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A2",
+      "text": "http://saffron-sample.invalid/template?edition=paper",
+      "encoding": "utf-8",
+      "ptr": "0x140002038",
+      "len": 52,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000116f",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "uri",
+      "roles": [
+        "uri"
+      ],
+      "relevance": "plausible",
+      "confidence": "unresolved",
+      "reason": "context disabled; syntactic uri only",
+      "parsed": {
+        "raw": "http://saffron-sample.invalid/template?edition=paper",
+        "uri": "http://saffron-sample.invalid/template?edition=paper",
+        "scheme": "http",
+        "host": "saffron-sample.invalid",
+        "port": null,
+        "path": "/template",
+        "query": "edition=paper",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A3",
+      "text": "C:\\bench\\logs\\debug-view.txt",
+      "encoding": "utf-8",
+      "ptr": "0x14000206c",
+      "len": 28,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no matching sink contract"
+    },
+    {
+      "id": "A4",
+      "text": "\\\\mock-share\\samples\\panel.svg",
+      "encoding": "utf-8",
+      "ptr": "0x140002088",
+      "len": 30,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001195",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C14",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no matching sink contract"
+    },
+    {
+      "id": "A5",
+      "text": "dev_10.exe",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ec",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x14000211f",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x14000212c",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x140002138",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A9",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x140002146",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A10",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x1400021a2",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A11",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x1400021ae",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x14000115e",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 56,
+          "text": "https://chalk-example.invalid/reference/help?topic=paint",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "uri",
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only",
+          "parsed": {
+            "raw": "https://chalk-example.invalid/reference/help?topic=paint",
+            "uri": "https://chalk-example.invalid/reference/help?topic=paint",
+            "scheme": "https",
+            "host": "chalk-example.invalid",
+            "port": null,
+            "path": "/reference/help",
+            "query": "topic=paint",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "ambiguous",
+      "missing_roles": []
+    },
+    {
+      "id": "C10",
+      "site": "0x14000116f",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002038",
+          "len": 52,
+          "text": "http://saffron-sample.invalid/template?edition=paper",
+          "encoding": "utf-8",
+          "artifact_id": "A2",
+          "form": "uri",
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only",
+          "parsed": {
+            "raw": "http://saffron-sample.invalid/template?edition=paper",
+            "uri": "http://saffron-sample.invalid/template?edition=paper",
+            "scheme": "http",
+            "host": "saffron-sample.invalid",
+            "port": null,
+            "path": "/template",
+            "query": "edition=paper",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "ambiguous",
+      "missing_roles": []
+    },
+    {
+      "id": "C12",
+      "site": "0x140001180",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000206c",
+          "len": 28,
+          "text": "C:\\bench\\logs\\debug-view.txt",
+          "encoding": "utf-8",
+          "artifact_id": "A3",
+          "form": "text",
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "unresolved",
+      "missing_roles": []
+    },
+    {
+      "id": "C14",
+      "site": "0x140001195",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002088",
+          "len": 30,
+          "text": "\\\\mock-share\\samples\\panel.svg",
+          "encoding": "utf-8",
+          "artifact_id": "A4",
+          "form": "text",
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "unresolved",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {}
+}

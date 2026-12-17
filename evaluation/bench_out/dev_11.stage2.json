@@ -1,0 +1,219 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "http://marble-note.invalid/v1/status?slot=amber",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 47,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000115e",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_http",
+          "arg": 0
+        },
+        {
+          "site": "0x14000115e",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C13",
+          "callee": "fixture_http",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "palette loaded [marble edition]",
+      "encoding": "utf-8",
+      "ptr": "0x14000202f",
+      "len": 31,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001173",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "fixture_log",
+          "arg": 0
+        },
+        {
+          "site": "0x140001173",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C15",
+          "callee": "fixture_log",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "text": "dev_11.exe",
+      "encoding": "utf-8",
+      "ptr": "0x140002094",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A4",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c7",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A5",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020d4",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A6",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020e0",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A7",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ee",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x14000214a",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A9",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x140002156",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x14000115e",
+      "callee": "fixture_http",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 47,
+          "text": "http://marble-note.invalid/v1/status?slot=amber",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C10",
+      "site": "0x140001173",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000202f",
+          "len": 31,
+          "text": "palette loaded [marble edition]",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C13",
+      "site": "0x14000115e",
+      "callee": "fixture_http",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 47,
+          "text": "http://marble-note.invalid/v1/status?slot=amber",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C15",
+      "site": "0x140001173",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000202f",
+          "len": 31,
+          "text": "palette loaded [marble edition]",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": []
+    }
+  ],
+  "warnings": {}
+}

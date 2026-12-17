@@ -21,7 +21,7 @@ SINKS = {
 
 COPY_CALLEES = {"memcpy", "qmemcpy", "memmove"}
 RELEVANCE_RANK = {"evidenced": 3, "plausible": 2, "irrelevant": 1, "unresolved": 0}
-DNS_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$") # see llm usage 14.12.2026 / ~17:00
+DNS_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$") # see llm usage 15.12.2026 / ~17:00
 BAD_URL_RE = re.compile(r"[\s\x00-\x1f\x7f<>\"'`\\]")
 URI_SAFE = ":/?&=+%#[]!$'()*,;@~"
 

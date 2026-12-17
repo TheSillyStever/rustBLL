@@ -1,0 +1,158 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "http://velvet-vault.invalid/r?nonce=lx8",
+      "encoding": "utf-8",
+      "ptr": "frame:0x1400014e0",
+      "len": 39,
+      "exact": true,
+      "recovery": "decoded",
+      "uses": [
+        {
+          "site": "0x140001596",
+          "kind": "call",
+          "fn_ea": "0x1400014e0",
+          "fn": "sub_1400014E0",
+          "conditional": false,
+          "call_id": "C9",
+          "callee": "fixture_http",
+          "arg": 0
+        },
+        {
+          "site": "0x140001596",
+          "kind": "call",
+          "fn_ea": "0x1400014e0",
+          "fn": "sub_1400014E0",
+          "conditional": false,
+          "call_id": "C13",
+          "callee": "fixture_http",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "X xY",
+      "encoding": "utf-8",
+      "ptr": "0x14000201c",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A3",
+      "text": "eval_01.exe",
+      "encoding": "utf-8",
+      "ptr": "0x14000206c",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A4",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020a0",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A5",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ad",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A6",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020b9",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A7",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c7",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002122",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A9",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x14000212e",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [
+    {
+      "id": "C9",
+      "site": "0x140001596",
+      "callee": "fixture_http",
+      "fn_ea": "0x1400014e0",
+      "fn": "sub_1400014E0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "frame:0x1400014e0",
+          "len": 39,
+          "text": "http://velvet-vault.invalid/r?nonce=lx8",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C13",
+      "site": "0x140001596",
+      "callee": "fixture_http",
+      "fn_ea": "0x1400014e0",
+      "fn": "sub_1400014E0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "frame:0x1400014e0",
+          "len": 39,
+          "text": "http://velvet-vault.invalid/r?nonce=lx8",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    }
+  ],
+  "warnings": {}
+}

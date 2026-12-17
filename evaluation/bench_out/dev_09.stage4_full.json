@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": true,
+  "summary": {
+    "channels": 2,
+    "by_status": {
+      "complete": 2
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://juniper-lab.invalid/ink?format=short",
+      "uri": "https://juniper-lab.invalid/ink?format=short",
+      "scheme": "https",
+      "host": "juniper-lab.invalid",
+      "port": null,
+      "path": "/ink",
+      "query": "format=short",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "ordered component roles within one call",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x140001184",
+      "callee": "fixture_parts",
+      "sink_kind": "parts_config",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "artifact_ids": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "id": "CH1"
+    },
+    {
+      "raw": "https://cobalt-quay.invalid/packets/next?cursor=17",
+      "uri": "https://cobalt-quay.invalid/packets/next?cursor=17",
+      "scheme": "https",
+      "host": "cobalt-quay.invalid",
+      "port": null,
+      "path": "/packets/next",
+      "query": "cursor=17",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "ordered component roles within one call",
+      "missing_roles": [],
+      "call_id": "C12",
+      "site": "0x1400011b3",
+      "callee": "fixture_parts",
+      "sink_kind": "parts_config",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "artifact_ids": [
+        "A1",
+        "A4",
+        "A5"
+      ],
+      "id": "CH2"
+    }
+  ],
+  "warnings": {}
+}

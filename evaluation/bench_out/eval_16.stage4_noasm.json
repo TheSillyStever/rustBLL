@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": false,
+  "summary": {
+    "channels": 1,
+    "by_status": {
+      "complete": 1
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+      "uri": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+      "scheme": "https",
+      "host": "basalt-ledger.invalid",
+      "port": null,
+      "path": "/reporting/current/overview",
+      "query": "group=ivory&take=12",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "evidenced url argument at explicit sink",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x14000115e",
+      "callee": "fixture_http",
+      "sink_kind": "http_request",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    }
+  ],
+  "warnings": {}
+}

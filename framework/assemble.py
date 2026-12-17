@@ -9,7 +9,7 @@ from urllib.parse import quote, urlsplit
 from collections import Counter
 
 
-URI_SAFE = ":/?&=+%#[]!$'()*,;@~" # see llm usage 14.12.2026 / ~17:00
+URI_SAFE = ":/?&=+%#[]!$'()*,;@~" # see llm usage 15.12.2026 / ~17:00
 
 
 def build_channel(call, parsed, status, association, artifact_ids, encoding, missing_roles=()):

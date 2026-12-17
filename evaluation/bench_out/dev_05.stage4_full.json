@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": true,
+  "summary": {
+    "channels": 1,
+    "by_status": {
+      "ambiguous": 1
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+      "uri": "https://tundra-frame.invalid/relay/queue?id=23&kind=brief",
+      "scheme": "https",
+      "host": "tundra-frame.invalid",
+      "port": null,
+      "path": "/relay/queue",
+      "query": "id=23&kind=brief",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at memory copy; destination sink unknown",
+      "missing_roles": [],
+      "call_id": "C13",
+      "site": "0x140001523",
+      "callee": "qmemcpy",
+      "sink_kind": "memory_copy",
+      "fn_ea": "0x1400014d0",
+      "fn": "sub_1400014D0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    }
+  ],
+  "warnings": {}
+}

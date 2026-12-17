@@ -1,0 +1,208 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https://cedar-probe.invalid/pulse?band=7",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 40,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400014d4",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_http",
+          "arg": 0
+        },
+        {
+          "site": "0x1400014e6",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "fixture_log",
+          "arg": 0
+        },
+        {
+          "site": "0x1400014d4",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C13",
+          "callee": "fixture_http",
+          "arg": 0
+        },
+        {
+          "site": "0x1400014e6",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C15",
+          "callee": "fixture_log",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "dev_03.exe",
+      "encoding": "utf-8",
+      "ptr": "0x14000206c",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A3",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x14000209f",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A4",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ac",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A5",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020b8",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A6",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c6",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A7",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002122",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x14000212e",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x1400014d4",
+      "callee": "fixture_http",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 40,
+          "text": "https://cedar-probe.invalid/pulse?band=7",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C10",
+      "site": "0x1400014e6",
+      "callee": "fixture_log",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 40,
+          "text": "https://cedar-probe.invalid/pulse?band=7",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C13",
+      "site": "0x1400014d4",
+      "callee": "fixture_http",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 40,
+          "text": "https://cedar-probe.invalid/pulse?band=7",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C15",
+      "site": "0x1400014e6",
+      "callee": "fixture_log",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 40,
+          "text": "https://cedar-probe.invalid/pulse?band=7",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    }
+  ],
+  "warnings": {}
+}

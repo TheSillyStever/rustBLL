@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": false,
+  "assembler": true,
+  "summary": {
+    "channels": 2,
+    "by_status": {
+      "complete": 2
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://cedar-probe.invalid/pulse?band=7",
+      "uri": "https://cedar-probe.invalid/pulse?band=7",
+      "scheme": "https",
+      "host": "cedar-probe.invalid",
+      "port": null,
+      "path": "/pulse",
+      "query": "band=7",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x1400014d4",
+      "callee": "fixture_http",
+      "sink_kind": "unknown",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    },
+    {
+      "raw": "https://cedar-probe.invalid/pulse?band=7",
+      "uri": "https://cedar-probe.invalid/pulse?band=7",
+      "scheme": "https",
+      "host": "cedar-probe.invalid",
+      "port": null,
+      "path": "/pulse",
+      "query": "band=7",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C10",
+      "site": "0x1400014e6",
+      "callee": "fixture_log",
+      "sink_kind": "unknown",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH2"
+    }
+  ],
+  "warnings": {}
+}

@@ -1,0 +1,361 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https://chalk-example.invalid/reference/help?topic=paint",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 56,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000115e",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_log",
+          "arg": 0
+        },
+        {
+          "site": "0x14000115e",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C17",
+          "callee": "fixture_log",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "http://saffron-sample.invalid/template?edition=paper",
+      "encoding": "utf-8",
+      "ptr": "0x140002038",
+      "len": 52,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000116f",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "fixture_log",
+          "arg": 0
+        },
+        {
+          "site": "0x14000116f",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C19",
+          "callee": "fixture_log",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "text": "C:\\bench\\logs\\debug-view.txt",
+      "encoding": "utf-8",
+      "ptr": "0x14000206c",
+      "len": 28,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_log",
+          "arg": 0
+        },
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_log",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "text": "\\\\mock-share\\samples\\panel.svg",
+      "encoding": "utf-8",
+      "ptr": "0x140002088",
+      "len": 30,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001195",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C14",
+          "callee": "fixture_log",
+          "arg": 0
+        },
+        {
+          "site": "0x140001195",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C23",
+          "callee": "fixture_log",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "text": "dev_10.exe",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ec",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A6",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x14000211f",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A7",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x14000212c",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x140002138",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A9",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x140002146",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A10",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x1400021a2",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A11",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x1400021ae",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x14000115e",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 56,
+          "text": "https://chalk-example.invalid/reference/help?topic=paint",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C10",
+      "site": "0x14000116f",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002038",
+          "len": 52,
+          "text": "http://saffron-sample.invalid/template?edition=paper",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C12",
+      "site": "0x140001180",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000206c",
+          "len": 28,
+          "text": "C:\\bench\\logs\\debug-view.txt",
+          "encoding": "utf-8",
+          "artifact_id": "A3"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C14",
+      "site": "0x140001195",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002088",
+          "len": 30,
+          "text": "\\\\mock-share\\samples\\panel.svg",
+          "encoding": "utf-8",
+          "artifact_id": "A4"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C17",
+      "site": "0x14000115e",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 56,
+          "text": "https://chalk-example.invalid/reference/help?topic=paint",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C19",
+      "site": "0x14000116f",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002038",
+          "len": 52,
+          "text": "http://saffron-sample.invalid/template?edition=paper",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C21",
+      "site": "0x140001180",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000206c",
+          "len": 28,
+          "text": "C:\\bench\\logs\\debug-view.txt",
+          "encoding": "utf-8",
+          "artifact_id": "A3"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C23",
+      "site": "0x140001195",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002088",
+          "len": 30,
+          "text": "\\\\mock-share\\samples\\panel.svg",
+          "encoding": "utf-8",
+          "artifact_id": "A4"
+        }
+      ],
+      "unresolved_args": []
+    }
+  ],
+  "warnings": {}
+}

@@ -6,3 +6,4 @@ Detailed "consultation" involving topics like:
 
 14.12.2026
 - citation style suggestions
+- strong encouragement to use the passive form when writing

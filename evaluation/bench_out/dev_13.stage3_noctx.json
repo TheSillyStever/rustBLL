@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": false,
+  "summary": {
+    "artifacts": 9,
+    "calls_in": 4,
+    "calls_dedup": 2,
+    "relevant": 0,
+    "by_role": {
+      "uri": 2,
+      "unresolved": 7
+    },
+    "by_relevance": {
+      "plausible": 2,
+      "unresolved": 7
+    },
+    "by_sink_kind": {
+      "unknown": 2
+    }
+  },
+  "relevant": [],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https://linden-map.invalid/café/雨?vue=été",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 46,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400014d0",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_http",
+          "arg": 0,
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "uri",
+      "roles": [
+        "uri"
+      ],
+      "relevance": "plausible",
+      "confidence": "unresolved",
+      "reason": "context disabled; syntactic uri only",
+      "parsed": {
+        "raw": "https://linden-map.invalid/café/雨?vue=été",
+        "uri": "https://linden-map.invalid/caf%C3%A9/%E9%9B%A8?vue=%C3%A9t%C3%A9",
+        "scheme": "https",
+        "host": "linden-map.invalid",
+        "port": null,
+        "path": "/café/雨",
+        "query": "vue=été",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A2",
+      "text": "http://opal-legend.invalid/街区/🧭?色=青",
+      "encoding": "utf-16-le",
+      "ptr": "0x14000202e",
+      "len": 72,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400014e5",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "fixture_wide",
+          "arg": 0,
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "uri",
+      "roles": [
+        "uri"
+      ],
+      "relevance": "plausible",
+      "confidence": "unresolved",
+      "reason": "context disabled; syntactic uri only",
+      "parsed": {
+        "raw": "http://opal-legend.invalid/街区/🧭?色=青",
+        "uri": "http://opal-legend.invalid/%E8%A1%97%E5%8C%BA/%F0%9F%A7%AD?%E8%89%B2=%E9%9D%92",
+        "scheme": "http",
+        "host": "opal-legend.invalid",
+        "port": null,
+        "path": "/街区/🧭",
+        "query": "色=青",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A3",
+      "text": "dev_13.exe",
+      "encoding": "utf-8",
+      "ptr": "0x1400020bc",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A4",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ef",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A5",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020fc",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x140002108",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x140002116",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002172",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A9",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x14000217e",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x1400014d0",
+      "callee": "fixture_http",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 46,
+          "text": "https://linden-map.invalid/café/雨?vue=été",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "uri",
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only",
+          "parsed": {
+            "raw": "https://linden-map.invalid/café/雨?vue=été",
+            "uri": "https://linden-map.invalid/caf%C3%A9/%E9%9B%A8?vue=%C3%A9t%C3%A9",
+            "scheme": "https",
+            "host": "linden-map.invalid",
+            "port": null,
+            "path": "/café/雨",
+            "query": "vue=été",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "ambiguous",
+      "missing_roles": []
+    },
+    {
+      "id": "C10",
+      "site": "0x1400014e5",
+      "callee": "fixture_wide",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000202e",
+          "len": 72,
+          "text": "http://opal-legend.invalid/街区/🧭?色=青",
+          "encoding": "utf-16-le",
+          "artifact_id": "A2",
+          "form": "uri",
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only",
+          "parsed": {
+            "raw": "http://opal-legend.invalid/街区/🧭?色=青",
+            "uri": "http://opal-legend.invalid/%E8%A1%97%E5%8C%BA/%F0%9F%A7%AD?%E8%89%B2=%E9%9D%92",
+            "scheme": "http",
+            "host": "opal-legend.invalid",
+            "port": null,
+            "path": "/街区/🧭",
+            "query": "色=青",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "ambiguous",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {}
+}

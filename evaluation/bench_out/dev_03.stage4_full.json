@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": true,
+  "summary": {
+    "channels": 1,
+    "by_status": {
+      "complete": 1
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://cedar-probe.invalid/pulse?band=7",
+      "uri": "https://cedar-probe.invalid/pulse?band=7",
+      "scheme": "https",
+      "host": "cedar-probe.invalid",
+      "port": null,
+      "path": "/pulse",
+      "query": "band=7",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "evidenced url argument at explicit sink",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x1400014d4",
+      "callee": "fixture_http",
+      "sink_kind": "http_request",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    }
+  ],
+  "warnings": {}
+}

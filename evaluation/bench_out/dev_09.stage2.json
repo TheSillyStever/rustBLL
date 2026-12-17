@@ -1,0 +1,396 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 5,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001184",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 0
+        },
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_parts",
+          "arg": 0
+        },
+        {
+          "site": "0x140001184",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C17",
+          "callee": "fixture_parts",
+          "arg": 0
+        },
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_parts",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "juniper-lab.invalid",
+      "encoding": "utf-8",
+      "ptr": "0x140002005",
+      "len": 19,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001184",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 2
+        },
+        {
+          "site": "0x140001184",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C17",
+          "callee": "fixture_parts",
+          "arg": 2
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "text": "/ink?format=short",
+      "encoding": "utf-8",
+      "ptr": "0x140002018",
+      "len": 17,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001184",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 4
+        },
+        {
+          "site": "0x140001184",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C17",
+          "callee": "fixture_parts",
+          "arg": 4
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "text": "cobalt-quay.invalid",
+      "encoding": "utf-8",
+      "ptr": "0x140002029",
+      "len": 19,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_parts",
+          "arg": 2
+        },
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_parts",
+          "arg": 2
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "text": "/packets/next?cursor=17",
+      "encoding": "utf-8",
+      "ptr": "0x14000203c",
+      "len": 23,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_parts",
+          "arg": 4
+        },
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_parts",
+          "arg": 4
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "text": "dev_09.exe",
+      "encoding": "utf-8",
+      "ptr": "0x140002098",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A7",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020cb",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020d8",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A9",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020e4",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A10",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020f2",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A11",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x14000214a",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A12",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x140002156",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x140001184",
+      "callee": "fixture_parts",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 5,
+          "text": "https",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002005",
+          "len": 19,
+          "text": "juniper-lab.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x140002018",
+          "len": 17,
+          "text": "/ink?format=short",
+          "encoding": "utf-8",
+          "artifact_id": "A3"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C12",
+      "site": "0x1400011b3",
+      "callee": "fixture_parts",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 5,
+          "text": "https",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002029",
+          "len": 19,
+          "text": "cobalt-quay.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A4"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x14000203c",
+          "len": 23,
+          "text": "/packets/next?cursor=17",
+          "encoding": "utf-8",
+          "artifact_id": "A5"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C17",
+      "site": "0x140001184",
+      "callee": "fixture_parts",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 5,
+          "text": "https",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002005",
+          "len": 19,
+          "text": "juniper-lab.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x140002018",
+          "len": 17,
+          "text": "/ink?format=short",
+          "encoding": "utf-8",
+          "artifact_id": "A3"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C21",
+      "site": "0x1400011b3",
+      "callee": "fixture_parts",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 5,
+          "text": "https",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002029",
+          "len": 19,
+          "text": "cobalt-quay.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A4"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x14000203c",
+          "len": 23,
+          "text": "/packets/next?cursor=17",
+          "encoding": "utf-8",
+          "artifact_id": "A5"
+        }
+      ],
+      "unresolved_args": []
+    }
+  ],
+  "warnings": {}
+}

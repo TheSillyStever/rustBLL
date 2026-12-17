@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": true,
+  "summary": {
+    "artifacts": 15,
+    "calls_in": 6,
+    "calls_dedup": 3,
+    "relevant": 1,
+    "by_role": {
+      "uri": 1,
+      "unresolved": 13,
+      "url": 1
+    },
+    "by_relevance": {
+      "plausible": 1,
+      "unresolved": 13,
+      "evidenced": 1
+    },
+    "by_sink_kind": {
+      "memory_copy": 2,
+      "http_request": 1
+    }
+  },
+  "relevant": [
+    {
+      "artifact_id": "A3",
+      "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "role": "url",
+      "encoding": "utf-8",
+      "site": "0x14000122a",
+      "callee": "fixture_http"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https://mica-archive.invalid/cat",
+      "encoding": "utf-8",
+      "ptr": "frame:0x140001175",
+      "len": 32,
+      "exact": true,
+      "recovery": "decoded",
+      "uses": [
+        {
+          "site": "0x1400011f8",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "qmemcpy",
+          "arg": 1,
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "uri copied by qmemcpy; sink unknown"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "uri",
+      "roles": [
+        "uri"
+      ],
+      "relevance": "plausible",
+      "confidence": "unresolved",
+      "reason": "uri copied by qmemcpy; sink unknown",
+      "parsed": {
+        "raw": "https://mica-archive.invalid/cat",
+        "uri": "https://mica-archive.invalid/cat",
+        "scheme": "https",
+        "host": "mica-archive.invalid",
+        "port": null,
+        "path": "/cat",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A2",
+      "text": "alog/fetch?tile=q9&scale=2",
+      "encoding": "utf-8",
+      "ptr": "frame:0x140001175",
+      "len": 26,
+      "exact": true,
+      "recovery": "decoded",
+      "uses": [
+        {
+          "site": "0x1400011ff",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C11",
+          "callee": "qmemcpy",
+          "arg": 1,
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no matching sink contract"
+    },
+    {
+      "id": "A3",
+      "text": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "encoding": "utf-8",
+      "ptr": "frame:0x140001175",
+      "len": 58,
+      "exact": true,
+      "recovery": "decoded",
+      "uses": [
+        {
+          "site": "0x14000122a",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_http",
+          "arg": 0,
+          "role": "url",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated url at fixture_http"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "url",
+      "roles": [
+        "url"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated url at fixture_http",
+      "parsed": {
+        "raw": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "uri": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "scheme": "https",
+        "host": "mica-archive.invalid",
+        "port": null,
+        "path": "/catalog/fetch",
+        "query": "tile=q9&scale=2",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A4",
+      "text": "JR{v\u000b",
+      "encoding": "utf-8",
+      "ptr": "0x140002003",
+      "len": 5,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A5",
+      "text": "GzaX",
+      "encoding": "utf-8",
+      "ptr": "0x14000200b",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "e%WO",
+      "encoding": "utf-8",
+      "ptr": "0x14000201b",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": ":!AY$",
+      "encoding": "utf-8",
+      "ptr": "0x14000203d",
+      "len": 5,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "n~fd",
+      "encoding": "utf-8",
+      "ptr": "0x14000206d",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A9",
+      "text": "dev_02.exe",
+      "encoding": "utf-8",
+      "ptr": "0x1400020b8",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A10",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020eb",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A11",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020f8",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A12",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x140002104",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A13",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x140002112",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A14",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x14000216a",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A15",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x140002176",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C10",
+      "site": "0x1400011f8",
+      "callee": "qmemcpy",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 3,
+      "slices": [
+        {
+          "arg": 1,
+          "ptr": "frame:0x140001175",
+          "len": 32,
+          "text": "https://mica-archive.invalid/cat",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "uri",
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "uri copied by qmemcpy; sink unknown",
+          "parsed": {
+            "raw": "https://mica-archive.invalid/cat",
+            "uri": "https://mica-archive.invalid/cat",
+            "scheme": "https",
+            "host": "mica-archive.invalid",
+            "port": null,
+            "path": "/cat",
+            "query": "",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "memory_copy",
+      "determinacy": "ambiguous",
+      "missing_roles": []
+    },
+    {
+      "id": "C11",
+      "site": "0x1400011ff",
+      "callee": "qmemcpy",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 3,
+      "slices": [
+        {
+          "arg": 1,
+          "ptr": "frame:0x140001175",
+          "len": 26,
+          "text": "alog/fetch?tile=q9&scale=2",
+          "encoding": "utf-8",
+          "artifact_id": "A2",
+          "form": "text",
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "memory_copy",
+      "determinacy": "unresolved",
+      "missing_roles": []
+    },
+    {
+      "id": "C12",
+      "site": "0x14000122a",
+      "callee": "fixture_http",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "frame:0x140001175",
+          "len": 58,
+          "text": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+          "encoding": "utf-8",
+          "artifact_id": "A3",
+          "form": "uri",
+          "role": "url",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated url at fixture_http",
+          "parsed": {
+            "raw": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+            "uri": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+            "scheme": "https",
+            "host": "mica-archive.invalid",
+            "port": null,
+            "path": "/catalog/fetch",
+            "query": "tile=q9&scale=2",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "http_request",
+      "determinacy": "complete",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {
+    "0x140001163": [
+      "unsupported expr sizeof"
+    ],
+    "0x140001175": [
+      "unsupported expr sizeof"
+    ]
+  }
+}

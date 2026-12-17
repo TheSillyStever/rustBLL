@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": false,
+  "summary": {
+    "artifacts": 9,
+    "calls_in": 4,
+    "calls_dedup": 2,
+    "relevant": 0,
+    "by_role": {
+      "uri": 1,
+      "unresolved": 8
+    },
+    "by_relevance": {
+      "plausible": 1,
+      "unresolved": 8
+    },
+    "by_sink_kind": {
+      "unknown": 2
+    }
+  },
+  "relevant": [],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 76,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400014d0",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_http",
+          "arg": 0,
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "uri",
+      "roles": [
+        "uri"
+      ],
+      "relevance": "plausible",
+      "confidence": "unresolved",
+      "reason": "context disabled; syntactic uri only",
+      "parsed": {
+        "raw": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "uri": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+        "scheme": "https",
+        "host": "basalt-ledger.invalid",
+        "port": null,
+        "path": "/reporting/current/overview",
+        "query": "group=ivory&take=12",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A2",
+      "text": "inventory note (for console display only)",
+      "encoding": "utf-8",
+      "ptr": "0x14000204c",
+      "len": 41,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400014e5",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no matching sink contract"
+    },
+    {
+      "id": "A3",
+      "text": "eval_11.exe",
+      "encoding": "utf-8",
+      "ptr": "0x1400020bc",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A4",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020f0",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A5",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020fd",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x140002109",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x140002117",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002172",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A9",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x14000217e",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x1400014d0",
+      "callee": "fixture_http",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 76,
+          "text": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "uri",
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only",
+          "parsed": {
+            "raw": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+            "uri": "https://basalt-ledger.invalid/reporting/current/overview?group=ivory&take=12",
+            "scheme": "https",
+            "host": "basalt-ledger.invalid",
+            "port": null,
+            "path": "/reporting/current/overview",
+            "query": "group=ivory&take=12",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "ambiguous",
+      "missing_roles": []
+    },
+    {
+      "id": "C10",
+      "site": "0x1400014e5",
+      "callee": "fixture_log",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000204c",
+          "len": 41,
+          "text": "inventory note (for console display only)",
+          "encoding": "utf-8",
+          "artifact_id": "A2",
+          "form": "text",
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "unresolved",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {}
+}

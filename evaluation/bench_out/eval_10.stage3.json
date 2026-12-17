@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": true,
+  "summary": {
+    "artifacts": 8,
+    "calls_in": 2,
+    "calls_dedup": 1,
+    "relevant": 1,
+    "by_role": {
+      "url": 1,
+      "unresolved": 7
+    },
+    "by_relevance": {
+      "evidenced": 1,
+      "unresolved": 7
+    },
+    "by_sink_kind": {
+      "http_request": 1
+    }
+  },
+  "relevant": [
+    {
+      "artifact_id": "A1",
+      "value": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+      "role": "url",
+      "encoding": "utf-8",
+      "site": "0x14000115a",
+      "callee": "fixture_http"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 73,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000115a",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_http",
+          "arg": 0,
+          "role": "url",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated url at fixture_http"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "url",
+      "roles": [
+        "url"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated url at fixture_http",
+      "parsed": {
+        "raw": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "uri": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+        "scheme": "http",
+        "host": "delta-signal.invalid",
+        "port": null,
+        "path": "/telemetry/channel/health",
+        "query": "window=480&view=wide",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A2",
+      "text": "eval_10.exe",
+      "encoding": "utf-8",
+      "ptr": "0x140002090",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A3",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c4",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A4",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020d1",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A5",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020dd",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020eb",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002142",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x14000214e",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x14000115a",
+      "callee": "fixture_http",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 73,
+          "text": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "uri",
+          "role": "url",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated url at fixture_http",
+          "parsed": {
+            "raw": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+            "uri": "http://delta-signal.invalid/telemetry/channel/health?window=480&view=wide",
+            "scheme": "http",
+            "host": "delta-signal.invalid",
+            "port": null,
+            "path": "/telemetry/channel/health",
+            "query": "window=480&view=wide",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "http_request",
+      "determinacy": "complete",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {}
+}

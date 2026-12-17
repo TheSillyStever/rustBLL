@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": false,
+  "assembler": true,
+  "summary": {
+    "channels": 2,
+    "by_status": {
+      "complete": 2
+    }
+  },
+  "channels": [
+    {
+      "raw": "http://pewter-manual.invalid/a?ref=desk",
+      "uri": "http://pewter-manual.invalid/a?ref=desk",
+      "scheme": "http",
+      "host": "pewter-manual.invalid",
+      "port": null,
+      "path": "/a",
+      "query": "ref=desk",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x1400014d0",
+      "callee": "fixture_log",
+      "sink_kind": "unknown",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    },
+    {
+      "raw": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+      "uri": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+      "scheme": "https",
+      "host": "iris-example.invalid",
+      "port": null,
+      "path": "/documentation/snippets/welcome",
+      "query": "render=plain&rev=4",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C10",
+      "site": "0x1400014e1",
+      "callee": "fixture_log",
+      "sink_kind": "unknown",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A2"
+      ],
+      "id": "CH2"
+    }
+  ],
+  "warnings": {}
+}

@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": false,
+  "summary": {
+    "artifacts": 9,
+    "calls_in": 4,
+    "calls_dedup": 2,
+    "relevant": 0,
+    "by_role": {
+      "uri": 1,
+      "unresolved": 8
+    },
+    "by_relevance": {
+      "plausible": 1,
+      "unresolved": 8
+    },
+    "by_sink_kind": {
+      "unknown": 2
+    }
+  },
+  "relevant": [],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "http://marble-note.invalid/v1/status?slot=amber",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 47,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000115e",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_http",
+          "arg": 0,
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "uri",
+      "roles": [
+        "uri"
+      ],
+      "relevance": "plausible",
+      "confidence": "unresolved",
+      "reason": "context disabled; syntactic uri only",
+      "parsed": {
+        "raw": "http://marble-note.invalid/v1/status?slot=amber",
+        "uri": "http://marble-note.invalid/v1/status?slot=amber",
+        "scheme": "http",
+        "host": "marble-note.invalid",
+        "port": null,
+        "path": "/v1/status",
+        "query": "slot=amber",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A2",
+      "text": "palette loaded [marble edition]",
+      "encoding": "utf-8",
+      "ptr": "0x14000202f",
+      "len": 31,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001173",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no matching sink contract"
+    },
+    {
+      "id": "A3",
+      "text": "dev_11.exe",
+      "encoding": "utf-8",
+      "ptr": "0x140002094",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A4",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c7",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A5",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020d4",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020e0",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020ee",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x14000214a",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A9",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x140002156",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x14000115e",
+      "callee": "fixture_http",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 47,
+          "text": "http://marble-note.invalid/v1/status?slot=amber",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "uri",
+          "role": "uri",
+          "relevance": "plausible",
+          "confidence": "unresolved",
+          "reason": "context disabled; syntactic uri only",
+          "parsed": {
+            "raw": "http://marble-note.invalid/v1/status?slot=amber",
+            "uri": "http://marble-note.invalid/v1/status?slot=amber",
+            "scheme": "http",
+            "host": "marble-note.invalid",
+            "port": null,
+            "path": "/v1/status",
+            "query": "slot=amber",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "ambiguous",
+      "missing_roles": []
+    },
+    {
+      "id": "C10",
+      "site": "0x140001173",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000202f",
+          "len": 31,
+          "text": "palette loaded [marble edition]",
+          "encoding": "utf-8",
+          "artifact_id": "A2",
+          "form": "text",
+          "role": "unresolved",
+          "relevance": "unresolved",
+          "confidence": "unresolved",
+          "reason": "no matching sink contract"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "unknown",
+      "determinacy": "unresolved",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {}
+}

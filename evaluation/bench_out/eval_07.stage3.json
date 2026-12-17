@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": true,
+  "summary": {
+    "artifacts": 13,
+    "calls_in": 4,
+    "calls_dedup": 2,
+    "relevant": 6,
+    "by_role": {
+      "scheme": 2,
+      "host": 2,
+      "path": 2,
+      "unresolved": 7
+    },
+    "by_relevance": {
+      "evidenced": 6,
+      "unresolved": 7
+    },
+    "by_sink_kind": {
+      "parts_config": 2
+    }
+  },
+  "relevant": [
+    {
+      "artifact_id": "A1",
+      "value": "http",
+      "role": "scheme",
+      "encoding": "utf-8",
+      "site": "0x1400014f2",
+      "callee": "fixture_parts"
+    },
+    {
+      "artifact_id": "A2",
+      "value": "seagrass-jetty.invalid",
+      "role": "host",
+      "encoding": "utf-8",
+      "site": "0x1400014f2",
+      "callee": "fixture_parts"
+    },
+    {
+      "artifact_id": "A3",
+      "value": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+      "role": "path",
+      "encoding": "utf-8",
+      "site": "0x1400014f2",
+      "callee": "fixture_parts"
+    },
+    {
+      "artifact_id": "A4",
+      "value": "https",
+      "role": "scheme",
+      "encoding": "utf-8",
+      "site": "0x140001525",
+      "callee": "fixture_parts"
+    },
+    {
+      "artifact_id": "A5",
+      "value": "topaz-orbit.invalid",
+      "role": "host",
+      "encoding": "utf-8",
+      "site": "0x140001525",
+      "callee": "fixture_parts"
+    },
+    {
+      "artifact_id": "A6",
+      "value": "/q?n=2",
+      "role": "path",
+      "encoding": "utf-8",
+      "site": "0x140001525",
+      "callee": "fixture_parts"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "http",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 4,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400014f2",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 0,
+          "role": "scheme",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated scheme at fixture_parts"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "scheme",
+      "roles": [
+        "scheme"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated scheme at fixture_parts"
+    },
+    {
+      "id": "A2",
+      "text": "seagrass-jetty.invalid",
+      "encoding": "utf-8",
+      "ptr": "0x140002004",
+      "len": 22,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400014f2",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 2,
+          "role": "host",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated host at fixture_parts"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "host",
+      "roles": [
+        "host"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated host at fixture_parts"
+    },
+    {
+      "id": "A3",
+      "text": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+      "encoding": "utf-8",
+      "ptr": "0x14000201a",
+      "len": 52,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400014f2",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 4,
+          "role": "path",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated path at fixture_parts"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "path",
+      "roles": [
+        "path"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated path at fixture_parts"
+    },
+    {
+      "id": "A4",
+      "text": "https",
+      "encoding": "utf-8",
+      "ptr": "0x14000204e",
+      "len": 5,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001525",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C9",
+          "callee": "fixture_parts",
+          "arg": 0,
+          "role": "scheme",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated scheme at fixture_parts"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "scheme",
+      "roles": [
+        "scheme"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated scheme at fixture_parts"
+    },
+    {
+      "id": "A5",
+      "text": "topaz-orbit.invalid",
+      "encoding": "utf-8",
+      "ptr": "0x140002053",
+      "len": 19,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001525",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C9",
+          "callee": "fixture_parts",
+          "arg": 2,
+          "role": "host",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated host at fixture_parts"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "host",
+      "roles": [
+        "host"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated host at fixture_parts"
+    },
+    {
+      "id": "A6",
+      "text": "/q?n=2",
+      "encoding": "utf-8",
+      "ptr": "0x140002066",
+      "len": 6,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001525",
+          "kind": "call",
+          "fn_ea": "0x1400014c0",
+          "fn": "sub_1400014C0",
+          "conditional": false,
+          "call_id": "C9",
+          "callee": "fixture_parts",
+          "arg": 4,
+          "role": "path",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated path at fixture_parts"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "path",
+      "roles": [
+        "path"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated path at fixture_parts"
+    },
+    {
+      "id": "A7",
+      "text": "eval_07.exe",
+      "encoding": "utf-8",
+      "ptr": "0x1400020b0",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020e4",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A9",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020f1",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A10",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020fd",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A11",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x14000210b",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A12",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002162",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A13",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x14000216e",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x1400014f2",
+      "callee": "fixture_parts",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 4,
+          "text": "http",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "text",
+          "role": "scheme",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated scheme at fixture_parts"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002004",
+          "len": 22,
+          "text": "seagrass-jetty.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A2",
+          "form": "text",
+          "role": "host",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated host at fixture_parts"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x14000201a",
+          "len": 52,
+          "text": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+          "encoding": "utf-8",
+          "artifact_id": "A3",
+          "form": "text",
+          "role": "path",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated path at fixture_parts"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "parts_config",
+      "determinacy": "complete",
+      "missing_roles": []
+    },
+    {
+      "id": "C9",
+      "site": "0x140001525",
+      "callee": "fixture_parts",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000204e",
+          "len": 5,
+          "text": "https",
+          "encoding": "utf-8",
+          "artifact_id": "A4",
+          "form": "text",
+          "role": "scheme",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated scheme at fixture_parts"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002053",
+          "len": 19,
+          "text": "topaz-orbit.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A5",
+          "form": "text",
+          "role": "host",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated host at fixture_parts"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x140002066",
+          "len": 6,
+          "text": "/q?n=2",
+          "encoding": "utf-8",
+          "artifact_id": "A6",
+          "form": "text",
+          "role": "path",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated path at fixture_parts"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "parts_config",
+      "determinacy": "complete",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {}
+}

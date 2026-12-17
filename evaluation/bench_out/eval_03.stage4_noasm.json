@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": false,
+  "summary": {
+    "channels": 2,
+    "by_status": {
+      "complete": 2
+    }
+  },
+  "channels": [
+    {
+      "raw": "http://ember-atlas.invalid/資料/niño/été?季節=春&lang=es",
+      "uri": "http://ember-atlas.invalid/%E8%B3%87%E6%96%99/ni%C3%B1o/%C3%A9t%C3%A9?%E5%AD%A3%E7%AF%80=%E6%98%A5&lang=es",
+      "scheme": "http",
+      "host": "ember-atlas.invalid",
+      "port": null,
+      "path": "/資料/niño/été",
+      "query": "季節=春&lang=es",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "evidenced url argument at explicit sink",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x1400014d0",
+      "callee": "fixture_http",
+      "sink_kind": "http_request",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    },
+    {
+      "raw": "https://quartz-index.invalid/β/🚲?号=九&mode=深",
+      "uri": "https://quartz-index.invalid/%CE%B2/%F0%9F%9A%B2?%E5%8F%B7=%E4%B9%9D&mode=%E6%B7%B1",
+      "scheme": "https",
+      "host": "quartz-index.invalid",
+      "port": null,
+      "path": "/β/🚲",
+      "query": "号=九&mode=深",
+      "fragment": "",
+      "encoding": "utf-16-le",
+      "method": null,
+      "status": "complete",
+      "association": "evidenced url argument at explicit sink",
+      "missing_roles": [],
+      "call_id": "C10",
+      "site": "0x1400014e5",
+      "callee": "fixture_wide",
+      "sink_kind": "http_request",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A2"
+      ],
+      "id": "CH2"
+    }
+  ],
+  "warnings": {}
+}

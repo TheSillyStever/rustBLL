@@ -1,0 +1,407 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "http",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 4,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 0
+        },
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C17",
+          "callee": "fixture_parts",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "seagrass-jetty.invalid",
+      "encoding": "utf-8",
+      "ptr": "0x140002004",
+      "len": 22,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 2
+        },
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C17",
+          "callee": "fixture_parts",
+          "arg": 2
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "text": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+      "encoding": "utf-8",
+      "ptr": "0x14000201a",
+      "len": 52,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_parts",
+          "arg": 4
+        },
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C17",
+          "callee": "fixture_parts",
+          "arg": 4
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "text": "https",
+      "encoding": "utf-8",
+      "ptr": "0x14000204e",
+      "len": 5,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_parts",
+          "arg": 0
+        },
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_parts",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "text": "topaz-orbit.invalid",
+      "encoding": "utf-8",
+      "ptr": "0x140002053",
+      "len": 19,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_parts",
+          "arg": 2
+        },
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_parts",
+          "arg": 2
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "text": "/q?n=2",
+      "encoding": "utf-8",
+      "ptr": "0x140002066",
+      "len": 6,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_parts",
+          "arg": 4
+        },
+        {
+          "site": "0x1400011b3",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_parts",
+          "arg": 4
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "text": "eval_02.exe",
+      "encoding": "utf-8",
+      "ptr": "0x1400020b0",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020e4",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A9",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020f1",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A10",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020fd",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A11",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x14000210b",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A12",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002162",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A13",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x14000216e",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x140001180",
+      "callee": "fixture_parts",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 4,
+          "text": "http",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002004",
+          "len": 22,
+          "text": "seagrass-jetty.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x14000201a",
+          "len": 52,
+          "text": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+          "encoding": "utf-8",
+          "artifact_id": "A3"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C12",
+      "site": "0x1400011b3",
+      "callee": "fixture_parts",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000204e",
+          "len": 5,
+          "text": "https",
+          "encoding": "utf-8",
+          "artifact_id": "A4"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002053",
+          "len": 19,
+          "text": "topaz-orbit.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A5"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x140002066",
+          "len": 6,
+          "text": "/q?n=2",
+          "encoding": "utf-8",
+          "artifact_id": "A6"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C17",
+      "site": "0x140001180",
+      "callee": "fixture_parts",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 4,
+          "text": "http",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002004",
+          "len": 22,
+          "text": "seagrass-jetty.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x14000201a",
+          "len": 52,
+          "text": "/media/playlists/final/playlist.m3u?lang=fr&limit=21",
+          "encoding": "utf-8",
+          "artifact_id": "A3"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C21",
+      "site": "0x1400011b3",
+      "callee": "fixture_parts",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x14000204e",
+          "len": 5,
+          "text": "https",
+          "encoding": "utf-8",
+          "artifact_id": "A4"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002053",
+          "len": 19,
+          "text": "topaz-orbit.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A5"
+        },
+        {
+          "arg": 4,
+          "ptr": "0x140002066",
+          "len": 6,
+          "text": "/q?n=2",
+          "encoding": "utf-8",
+          "artifact_id": "A6"
+        }
+      ],
+      "unresolved_args": []
+    }
+  ],
+  "warnings": {}
+}

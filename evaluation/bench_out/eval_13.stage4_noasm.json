@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": false,
+  "summary": {
+    "channels": 1,
+    "by_status": {
+      "ambiguous": 1
+    }
+  },
+  "channels": [
+    {
+      "raw": "http://wren-compass.invalid/x?k=map",
+      "uri": "http://wren-compass.invalid/x?k=map",
+      "scheme": "http",
+      "host": "wren-compass.invalid",
+      "port": null,
+      "path": "/x",
+      "query": "k=map",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at memory copy; destination sink unknown",
+      "missing_roles": [],
+      "call_id": "C13",
+      "site": "0x14000150d",
+      "callee": "qmemcpy",
+      "sink_kind": "memory_copy",
+      "fn_ea": "0x1400014d0",
+      "fn": "sub_1400014D0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    }
+  ],
+  "warnings": {}
+}

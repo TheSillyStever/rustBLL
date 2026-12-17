@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": false,
+  "assembler": true,
+  "summary": {
+    "channels": 1,
+    "by_status": {
+      "complete": 1
+    }
+  },
+  "channels": [
+    {
+      "raw": "http://marble-note.invalid/v1/status?slot=amber",
+      "uri": "http://marble-note.invalid/v1/status?slot=amber",
+      "scheme": "http",
+      "host": "marble-note.invalid",
+      "port": null,
+      "path": "/v1/status",
+      "query": "slot=amber",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x1400014d0",
+      "callee": "fixture_http",
+      "sink_kind": "unknown",
+      "fn_ea": "0x1400014c0",
+      "fn": "sub_1400014C0",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    }
+  ],
+  "warnings": {}
+}

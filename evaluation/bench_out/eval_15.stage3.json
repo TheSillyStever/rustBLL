@@ -1,0 +1,435 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": true,
+  "summary": {
+    "artifacts": 11,
+    "calls_in": 8,
+    "calls_dedup": 4,
+    "relevant": 0,
+    "by_role": {
+      "log": 4,
+      "unresolved": 7
+    },
+    "by_relevance": {
+      "irrelevant": 4,
+      "unresolved": 7
+    },
+    "by_sink_kind": {
+      "log": 4
+    }
+  },
+  "relevant": [],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "http://pewter-manual.invalid/a?ref=desk",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 39,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000115e",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C8",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "log",
+          "relevance": "irrelevant",
+          "confidence": "high",
+          "reason": "explicit logging sink fixture_log"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "log",
+      "roles": [
+        "log"
+      ],
+      "relevance": "irrelevant",
+      "confidence": "high",
+      "reason": "explicit logging sink fixture_log",
+      "parsed": {
+        "raw": "http://pewter-manual.invalid/a?ref=desk",
+        "uri": "http://pewter-manual.invalid/a?ref=desk",
+        "scheme": "http",
+        "host": "pewter-manual.invalid",
+        "port": null,
+        "path": "/a",
+        "query": "ref=desk",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A2",
+      "text": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+      "encoding": "utf-8",
+      "ptr": "0x140002027",
+      "len": 78,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x14000116f",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "log",
+          "relevance": "irrelevant",
+          "confidence": "high",
+          "reason": "explicit logging sink fixture_log"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "log",
+      "roles": [
+        "log"
+      ],
+      "relevance": "irrelevant",
+      "confidence": "high",
+      "reason": "explicit logging sink fixture_log",
+      "parsed": {
+        "raw": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+        "uri": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+        "scheme": "https",
+        "host": "iris-example.invalid",
+        "port": null,
+        "path": "/documentation/snippets/welcome",
+        "query": "render=plain&rev=4",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A3",
+      "text": "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+      "encoding": "utf-8",
+      "ptr": "0x140002075",
+      "len": 46,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001180",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "log",
+          "relevance": "irrelevant",
+          "confidence": "high",
+          "reason": "explicit logging sink fixture_log"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "log",
+      "roles": [
+        "log"
+      ],
+      "relevance": "irrelevant",
+      "confidence": "high",
+      "reason": "explicit logging sink fixture_log"
+    },
+    {
+      "id": "A4",
+      "text": "\\\\paper-share\\assets\\drafts\\index.md",
+      "encoding": "utf-8",
+      "ptr": "0x1400020a3",
+      "len": 36,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x140001195",
+          "kind": "call",
+          "fn_ea": "0x14000114e",
+          "fn": "sub_14000114E",
+          "conditional": false,
+          "call_id": "C14",
+          "callee": "fixture_log",
+          "arg": 0,
+          "role": "log",
+          "relevance": "irrelevant",
+          "confidence": "high",
+          "reason": "explicit logging sink fixture_log"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "text",
+      "role": "log",
+      "roles": [
+        "log"
+      ],
+      "relevance": "irrelevant",
+      "confidence": "high",
+      "reason": "explicit logging sink fixture_log"
+    },
+    {
+      "id": "A5",
+      "text": "eval_15.exe",
+      "encoding": "utf-8",
+      "ptr": "0x14000210c",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x140002140",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x14000214d",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x140002159",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A9",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x140002167",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A10",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x1400021c2",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A11",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x1400021ce",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C8",
+      "site": "0x14000115e",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002000",
+          "len": 39,
+          "text": "http://pewter-manual.invalid/a?ref=desk",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "uri",
+          "role": "log",
+          "relevance": "irrelevant",
+          "confidence": "high",
+          "reason": "explicit logging sink fixture_log",
+          "parsed": {
+            "raw": "http://pewter-manual.invalid/a?ref=desk",
+            "uri": "http://pewter-manual.invalid/a?ref=desk",
+            "scheme": "http",
+            "host": "pewter-manual.invalid",
+            "port": null,
+            "path": "/a",
+            "query": "ref=desk",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "log",
+      "determinacy": "complete",
+      "missing_roles": []
+    },
+    {
+      "id": "C10",
+      "site": "0x14000116f",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002027",
+          "len": 78,
+          "text": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+          "encoding": "utf-8",
+          "artifact_id": "A2",
+          "form": "uri",
+          "role": "log",
+          "relevance": "irrelevant",
+          "confidence": "high",
+          "reason": "explicit logging sink fixture_log",
+          "parsed": {
+            "raw": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+            "uri": "https://iris-example.invalid/documentation/snippets/welcome?render=plain&rev=4",
+            "scheme": "https",
+            "host": "iris-example.invalid",
+            "port": null,
+            "path": "/documentation/snippets/welcome",
+            "query": "render=plain&rev=4",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "log",
+      "determinacy": "complete",
+      "missing_roles": []
+    },
+    {
+      "id": "C12",
+      "site": "0x140001180",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002075",
+          "len": 46,
+          "text": "D:\\fixture-data\\exports\\2026-11\\inventory.json",
+          "encoding": "utf-8",
+          "artifact_id": "A3",
+          "form": "text",
+          "role": "log",
+          "relevance": "irrelevant",
+          "confidence": "high",
+          "reason": "explicit logging sink fixture_log"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "log",
+      "determinacy": "complete",
+      "missing_roles": []
+    },
+    {
+      "id": "C14",
+      "site": "0x140001195",
+      "callee": "fixture_log",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x1400020a3",
+          "len": 36,
+          "text": "\\\\paper-share\\assets\\drafts\\index.md",
+          "encoding": "utf-8",
+          "artifact_id": "A4",
+          "form": "text",
+          "role": "log",
+          "relevance": "irrelevant",
+          "confidence": "high",
+          "reason": "explicit logging sink fixture_log"
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "log",
+      "determinacy": "complete",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {}
+}

@@ -1,0 +1,347 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https://mica-archive.invalid/cat",
+      "encoding": "utf-8",
+      "ptr": "frame:0x140001175",
+      "len": 32,
+      "exact": true,
+      "recovery": "decoded",
+      "uses": [
+        {
+          "site": "0x1400011f8",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C10",
+          "callee": "qmemcpy",
+          "arg": 1
+        },
+        {
+          "site": "0x1400011f8",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C17",
+          "callee": "qmemcpy",
+          "arg": 1
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "alog/fetch?tile=q9&scale=2",
+      "encoding": "utf-8",
+      "ptr": "frame:0x140001175",
+      "len": 26,
+      "exact": true,
+      "recovery": "decoded",
+      "uses": [
+        {
+          "site": "0x1400011ff",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C11",
+          "callee": "qmemcpy",
+          "arg": 1
+        },
+        {
+          "site": "0x1400011ff",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C18",
+          "callee": "qmemcpy",
+          "arg": 1
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "text": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "encoding": "utf-8",
+      "ptr": "frame:0x140001175",
+      "len": 58,
+      "exact": true,
+      "recovery": "decoded",
+      "uses": [
+        {
+          "site": "0x14000122a",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C12",
+          "callee": "fixture_http",
+          "arg": 0
+        },
+        {
+          "site": "0x14000122a",
+          "kind": "call",
+          "fn_ea": "0x140001175",
+          "fn": "sub_140001175",
+          "conditional": false,
+          "call_id": "C19",
+          "callee": "fixture_http",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "text": "JR{v\u000b",
+      "encoding": "utf-8",
+      "ptr": "0x140002003",
+      "len": 5,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A5",
+      "text": "GzaX",
+      "encoding": "utf-8",
+      "ptr": "0x14000200b",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A6",
+      "text": "e%WO",
+      "encoding": "utf-8",
+      "ptr": "0x14000201b",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A7",
+      "text": ":!AY$",
+      "encoding": "utf-8",
+      "ptr": "0x14000203d",
+      "len": 5,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "n~fd",
+      "encoding": "utf-8",
+      "ptr": "0x14000206d",
+      "len": 4,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A9",
+      "text": "dev_02.exe",
+      "encoding": "utf-8",
+      "ptr": "0x1400020b8",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A10",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020eb",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A11",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020f8",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A12",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x140002104",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A13",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x140002112",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A14",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x14000216a",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A15",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x140002176",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [
+    {
+      "id": "C10",
+      "site": "0x1400011f8",
+      "callee": "qmemcpy",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 3,
+      "slices": [
+        {
+          "arg": 1,
+          "ptr": "frame:0x140001175",
+          "len": 32,
+          "text": "https://mica-archive.invalid/cat",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C11",
+      "site": "0x1400011ff",
+      "callee": "qmemcpy",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 3,
+      "slices": [
+        {
+          "arg": 1,
+          "ptr": "frame:0x140001175",
+          "len": 26,
+          "text": "alog/fetch?tile=q9&scale=2",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C12",
+      "site": "0x14000122a",
+      "callee": "fixture_http",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "frame:0x140001175",
+          "len": 58,
+          "text": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+          "encoding": "utf-8",
+          "artifact_id": "A3"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C17",
+      "site": "0x1400011f8",
+      "callee": "qmemcpy",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 3,
+      "slices": [
+        {
+          "arg": 1,
+          "ptr": "frame:0x140001175",
+          "len": 32,
+          "text": "https://mica-archive.invalid/cat",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C18",
+      "site": "0x1400011ff",
+      "callee": "qmemcpy",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 3,
+      "slices": [
+        {
+          "arg": 1,
+          "ptr": "frame:0x140001175",
+          "len": 26,
+          "text": "alog/fetch?tile=q9&scale=2",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": []
+    },
+    {
+      "id": "C19",
+      "site": "0x14000122a",
+      "callee": "fixture_http",
+      "fn_ea": "0x140001175",
+      "fn": "sub_140001175",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "frame:0x140001175",
+          "len": 58,
+          "text": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+          "encoding": "utf-8",
+          "artifact_id": "A3"
+        }
+      ],
+      "unresolved_args": []
+    }
+  ],
+  "warnings": {
+    "0x140001163": [
+      "unsupported expr sizeof"
+    ],
+    "0x140001175": [
+      "unsupported expr sizeof"
+    ]
+  }
+}

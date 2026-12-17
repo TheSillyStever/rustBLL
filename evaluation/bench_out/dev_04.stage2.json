@@ -1,0 +1,286 @@
+{
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "http",
+      "encoding": "utf-8",
+      "ptr": "0x140002010",
+      "len": 4,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400011db",
+          "kind": "call",
+          "fn_ea": "0x140001166",
+          "fn": "sub_140001166",
+          "conditional": false,
+          "call_id": "C11",
+          "callee": "fixture_parts",
+          "arg": 0
+        },
+        {
+          "site": "0x1400011db",
+          "kind": "call",
+          "fn_ea": "0x140001166",
+          "fn": "sub_140001166",
+          "conditional": false,
+          "call_id": "C14",
+          "callee": "fixture_parts",
+          "arg": 0
+        },
+        {
+          "site": "0x1400011db",
+          "kind": "call",
+          "fn_ea": "0x140001166",
+          "fn": "sub_140001166",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_parts",
+          "arg": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "fern-bridge.invalid",
+      "encoding": "utf-8",
+      "ptr": "0x140002014",
+      "len": 19,
+      "exact": true,
+      "recovery": "call_argument",
+      "uses": [
+        {
+          "site": "0x1400011db",
+          "kind": "call",
+          "fn_ea": "0x140001166",
+          "fn": "sub_140001166",
+          "conditional": false,
+          "call_id": "C11",
+          "callee": "fixture_parts",
+          "arg": 2
+        },
+        {
+          "site": "0x1400011db",
+          "kind": "call",
+          "fn_ea": "0x140001166",
+          "fn": "sub_140001166",
+          "conditional": false,
+          "call_id": "C14",
+          "callee": "fixture_parts",
+          "arg": 2
+        },
+        {
+          "site": "0x1400011db",
+          "kind": "call",
+          "fn_ea": "0x140001166",
+          "fn": "sub_140001166",
+          "conditional": false,
+          "call_id": "C21",
+          "callee": "fixture_parts",
+          "arg": 2
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "text": "/session/lookup/httpfern-bridge.invalidFIXTURE_ROUTE",
+      "encoding": "utf-8",
+      "ptr": "0x140002000",
+      "len": 53,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A4",
+      "text": "-._~",
+      "encoding": "utf-8",
+      "ptr": "0x140002035",
+      "len": 5,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A5",
+      "text": "dev_04.exe",
+      "encoding": "utf-8",
+      "ptr": "0x140002080",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A6",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020b3",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A7",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c0",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A8",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020cc",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A9",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020da",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A10",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002142",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A11",
+      "text": "GetEnvironmentVariableA",
+      "encoding": "utf-8",
+      "ptr": "0x140002150",
+      "len": 24,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    },
+    {
+      "id": "A12",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x140002168",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": []
+    }
+  ],
+  "calls": [
+    {
+      "id": "C11",
+      "site": "0x1400011db",
+      "callee": "fixture_parts",
+      "fn_ea": "0x140001166",
+      "fn": "sub_140001166",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002010",
+          "len": 4,
+          "text": "http",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002014",
+          "len": 19,
+          "text": "fern-bridge.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": [
+        5
+      ]
+    },
+    {
+      "id": "C14",
+      "site": "0x1400011db",
+      "callee": "fixture_parts",
+      "fn_ea": "0x140001166",
+      "fn": "sub_140001166",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002010",
+          "len": 4,
+          "text": "http",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002014",
+          "len": 19,
+          "text": "fern-bridge.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": [
+        5
+      ]
+    },
+    {
+      "id": "C21",
+      "site": "0x1400011db",
+      "callee": "fixture_parts",
+      "fn_ea": "0x140001166",
+      "fn": "sub_140001166",
+      "conditional": false,
+      "arg_count": 6,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "0x140002010",
+          "len": 4,
+          "text": "http",
+          "encoding": "utf-8",
+          "artifact_id": "A1"
+        },
+        {
+          "arg": 2,
+          "ptr": "0x140002014",
+          "len": 19,
+          "text": "fern-bridge.invalid",
+          "encoding": "utf-8",
+          "artifact_id": "A2"
+        }
+      ],
+      "unresolved_args": [
+        5
+      ]
+    }
+  ],
+  "warnings": {
+    "0x14000113c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400011e7": [
+      "unsupported stmt goto"
+    ]
+  }
+}

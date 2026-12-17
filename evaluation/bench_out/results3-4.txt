@@ -1,0 +1,169 @@
+dev_01.exe: Stage3 TP=1 FP=0 FN=0 (log=0/0) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_01.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_01.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_01.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_01.stage4_noctx.json
+dev_02.exe: Stage3 TP=1 FP=0 FN=0 (log=0/0) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=1) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=1) NoCtx TP=1 FP=1 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_02.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_02.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_02.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_02.stage4_noctx.json
+dev_03.exe: Stage3 TP=1 FP=0 FN=0 (log=1/1) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=1 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_03.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_03.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_03.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_03.stage4_noctx.json
+dev_04.exe: Stage3 TP=2 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=0 (partial=1/1 amb=0) NoAsm TP=0 FP=0 FN=0 (partial=0/1 amb=0) NoCtx TP=0 FP=0 FN=0 (partial=0/1 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_04.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_04.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_04.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_04.stage4_noctx.json
+dev_05.exe: Stage3 TP=0 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=1 (partial=0/0 amb=1) NoAsm TP=0 FP=0 FN=1 (partial=0/0 amb=1) NoCtx TP=0 FP=1 FN=1 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_05.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_05.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_05.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_05.stage4_noctx.json
+dev_06.exe: Stage3 TP=0 FP=0 FN=0 (log=4/4) Stage4 Full TP=0 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=0 FP=2 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_06.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_06.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_06.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_06.stage4_noctx.json
+dev_07.exe: Stage3 TP=1 FP=0 FN=0 (log=1/1) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_07.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_07.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_07.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_07.stage4_noctx.json
+dev_08.exe: Stage3 TP=0 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=1 (partial=0/0 amb=1) NoAsm TP=0 FP=0 FN=1 (partial=0/0 amb=1) NoCtx TP=0 FP=1 FN=1 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_08.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_08.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_08.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_08.stage4_noctx.json
+dev_09.exe: Stage3 TP=5 FP=0 FN=0 (log=0/0) Stage4 Full TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=2 (partial=0/0 amb=0) NoCtx TP=0 FP=0 FN=2 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_09.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_09.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_09.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_09.stage4_noctx.json
+dev_10.exe: Stage3 TP=0 FP=0 FN=0 (log=4/4) Stage4 Full TP=0 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=0 FP=2 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_10.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_10.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_10.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_10.stage4_noctx.json
+dev_11.exe: Stage3 TP=1 FP=0 FN=0 (log=1/1) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_11.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_11.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_11.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_11.stage4_noctx.json
+dev_12.exe: Stage3 TP=1 FP=0 FN=0 (log=0/0) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_12.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_12.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_12.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_12.stage4_noctx.json
+dev_13.exe: Stage3 TP=2 FP=0 FN=0 (log=0/0) Stage4 Full TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=2 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_13.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_13.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_13.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_13.stage4_noctx.json
+dev_14.exe: Stage3 TP=2 FP=0 FN=0 (log=0/0) Stage4 Full TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=2 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_14.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_14.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_14.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_14.stage4_noctx.json
+dev_15.exe: Stage3 TP=5 FP=0 FN=0 (log=0/0) Stage4 Full TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=2 (partial=0/0 amb=0) NoCtx TP=0 FP=0 FN=2 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_15.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_15.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_15.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_15.stage4_noctx.json
+dev_16.exe: Stage3 TP=2 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=0 (partial=1/1 amb=0) NoAsm TP=0 FP=0 FN=0 (partial=0/1 amb=0) NoCtx TP=0 FP=0 FN=0 (partial=0/1 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_16.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_16.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_16.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\dev_16.stage4_noctx.json
+eval_01.exe: Stage3 TP=1 FP=0 FN=0 (log=0/0) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_01.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_01.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_01.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_01.stage4_noctx.json
+eval_02.exe: Stage3 TP=6 FP=0 FN=0 (log=0/0) Stage4 Full TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=2 (partial=0/0 amb=0) NoCtx TP=0 FP=0 FN=2 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_02.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_02.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_02.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_02.stage4_noctx.json
+eval_03.exe: Stage3 TP=2 FP=0 FN=0 (log=0/0) Stage4 Full TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=2 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_03.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_03.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_03.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_03.stage4_noctx.json
+eval_04.exe: Stage3 TP=0 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=1 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=1 (partial=0/0 amb=0) NoCtx TP=0 FP=0 FN=1 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_04.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_04.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_04.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_04.stage4_noctx.json
+eval_05.exe: Stage3 TP=0 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=1 (partial=0/0 amb=1) NoAsm TP=0 FP=0 FN=1 (partial=0/0 amb=1) NoCtx TP=0 FP=1 FN=1 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_05.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_05.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_05.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_05.stage4_noctx.json
+eval_06.exe: Stage3 TP=0 FP=0 FN=0 (log=4/4) Stage4 Full TP=0 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=0 FP=2 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_06.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_06.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_06.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_06.stage4_noctx.json
+eval_07.exe: Stage3 TP=6 FP=0 FN=0 (log=0/0) Stage4 Full TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=2 (partial=0/0 amb=0) NoCtx TP=0 FP=0 FN=2 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_07.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_07.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_07.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_07.stage4_noctx.json
+eval_08.exe: Stage3 TP=1 FP=0 FN=0 (log=0/0) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_08.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_08.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_08.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_08.stage4_noctx.json
+eval_09.exe: Stage3 TP=2 FP=0 FN=0 (log=0/0) Stage4 Full TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=2 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=2 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_09.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_09.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_09.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_09.stage4_noctx.json
+eval_10.exe: Stage3 TP=1 FP=0 FN=0 (log=0/0) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_10.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_10.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_10.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_10.stage4_noctx.json
+eval_11.exe: Stage3 TP=1 FP=0 FN=0 (log=1/1) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_11.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_11.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_11.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_11.stage4_noctx.json
+eval_12.exe: Stage3 TP=2 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=0 (partial=1/1 amb=0) NoAsm TP=0 FP=0 FN=0 (partial=0/1 amb=0) NoCtx TP=0 FP=0 FN=0 (partial=0/1 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_12.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_12.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_12.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_12.stage4_noctx.json
+eval_13.exe: Stage3 TP=0 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=1 (partial=0/0 amb=1) NoAsm TP=0 FP=0 FN=1 (partial=0/0 amb=1) NoCtx TP=0 FP=1 FN=1 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_13.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_13.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_13.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_13.stage4_noctx.json
+eval_14.exe: Stage3 TP=2 FP=0 FN=1 (log=0/0) Stage4 Full TP=0 FP=0 FN=0 (partial=1/1 amb=0) NoAsm TP=0 FP=0 FN=0 (partial=0/1 amb=0) NoCtx TP=0 FP=0 FN=0 (partial=0/1 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_14.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_14.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_14.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_14.stage4_noctx.json
+eval_15.exe: Stage3 TP=0 FP=0 FN=0 (log=4/4) Stage4 Full TP=0 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=0 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=0 FP=2 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_15.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_15.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_15.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_15.stage4_noctx.json
+eval_16.exe: Stage3 TP=1 FP=0 FN=0 (log=1/1) Stage4 Full TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoAsm TP=1 FP=0 FN=0 (partial=0/0 amb=0) NoCtx TP=1 FP=0 FN=0 (partial=0/0 amb=0)
+stage3: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_16.stage3.json
+stage4_full: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_16.stage4_full.json
+stage4_noasm: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_16.stage4_noasm.json
+stage4_noctx: C:\Users\Arti\source\repos\BLL\evaluation\bench_out\eval_16.stage4_noctx.json
+
+Stage 3 Relevant: TP=49 FP=0 FN=9 (log_suppressed=21/21)
+Stage 3 Split dev: TP=24 FP=0 FN=4 | eval: TP=25 FP=0 FN=5
+Stage 3 Profile -O3: TP=25 FP=0 FN=4 | -Oz: TP=24 FP=0 FN=5
+Stage 4 Full: Complete TP=27 FP=0 FN=5 | Partial TP=4 FP=0 FN=0 | Ambiguous=5
+Stage 4 Full Split dev: TP=14 FP=0 FN=2 | eval: TP=13 FP=0 FN=3
+Stage 4 Full Profile -O3: TP=14 FP=0 FN=2 | -Oz: TP=13 FP=0 FN=3
+Stage 4 --no-assembler: Complete TP=19 FP=0 FN=13 | Partial TP=0 FP=0 FN=4 | Ambiguous=5
+Stage 4 --no-context: Complete TP=19 FP=14 FN=13 | Partial TP=0 FP=0 FN=4 | Ambiguous=0

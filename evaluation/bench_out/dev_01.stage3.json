@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "stage": "semantic_classification",
+  "context": true,
+  "summary": {
+    "artifacts": 9,
+    "calls_in": 2,
+    "calls_dedup": 1,
+    "relevant": 1,
+    "by_role": {
+      "url": 1,
+      "unresolved": 8
+    },
+    "by_relevance": {
+      "evidenced": 1,
+      "unresolved": 8
+    },
+    "by_sink_kind": {
+      "http_request": 1
+    }
+  },
+  "relevant": [
+    {
+      "artifact_id": "A1",
+      "value": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "role": "url",
+      "encoding": "utf-8",
+      "site": "0x1400015b1",
+      "callee": "fixture_http"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A1",
+      "text": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+      "encoding": "utf-8",
+      "ptr": "frame:0x1400014e0",
+      "len": 58,
+      "exact": true,
+      "recovery": "decoded",
+      "uses": [
+        {
+          "site": "0x1400015b1",
+          "kind": "call",
+          "fn_ea": "0x1400014e0",
+          "fn": "sub_1400014E0",
+          "conditional": false,
+          "call_id": "C9",
+          "callee": "fixture_http",
+          "arg": 0,
+          "role": "url",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated url at fixture_http"
+        }
+      ],
+      "determinacy": "complete",
+      "form": "uri",
+      "role": "url",
+      "roles": [
+        "url"
+      ],
+      "relevance": "evidenced",
+      "confidence": "high",
+      "reason": "validated url at fixture_http",
+      "parsed": {
+        "raw": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "uri": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+        "scheme": "https",
+        "host": "mica-archive.invalid",
+        "port": null,
+        "path": "/catalog/fetch",
+        "query": "tile=q9&scale=2",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "A2",
+      "text": "?s,A6",
+      "encoding": "utf-8",
+      "ptr": "0x140002017",
+      "len": 5,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A3",
+      "text": "dev_01.exe",
+      "encoding": "utf-8",
+      "ptr": "0x140002080",
+      "len": 11,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A4",
+      "text": "fixture_http",
+      "encoding": "utf-8",
+      "ptr": "0x1400020b3",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A5",
+      "text": "fixture_log",
+      "encoding": "utf-8",
+      "ptr": "0x1400020c0",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A6",
+      "text": "fixture_parts",
+      "encoding": "utf-8",
+      "ptr": "0x1400020cc",
+      "len": 14,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A7",
+      "text": "fixture_wide",
+      "encoding": "utf-8",
+      "ptr": "0x1400020da",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A8",
+      "text": "ExitProcess",
+      "encoding": "utf-8",
+      "ptr": "0x140002132",
+      "len": 12,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    },
+    {
+      "id": "A9",
+      "text": "kernel32.dll",
+      "encoding": "utf-8",
+      "ptr": "0x14000213e",
+      "len": 13,
+      "exact": false,
+      "recovery": "ida_string",
+      "uses": [],
+      "determinacy": "ambiguous",
+      "form": "text",
+      "role": "unresolved",
+      "roles": [],
+      "relevance": "unresolved",
+      "confidence": "unresolved",
+      "reason": "no call-site context"
+    }
+  ],
+  "calls": [
+    {
+      "id": "C9",
+      "site": "0x1400015b1",
+      "callee": "fixture_http",
+      "fn_ea": "0x1400014e0",
+      "fn": "sub_1400014E0",
+      "conditional": false,
+      "arg_count": 2,
+      "slices": [
+        {
+          "arg": 0,
+          "ptr": "frame:0x1400014e0",
+          "len": 58,
+          "text": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+          "encoding": "utf-8",
+          "artifact_id": "A1",
+          "form": "uri",
+          "role": "url",
+          "relevance": "evidenced",
+          "confidence": "high",
+          "reason": "validated url at fixture_http",
+          "parsed": {
+            "raw": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+            "uri": "https://mica-archive.invalid/catalog/fetch?tile=q9&scale=2",
+            "scheme": "https",
+            "host": "mica-archive.invalid",
+            "port": null,
+            "path": "/catalog/fetch",
+            "query": "tile=q9&scale=2",
+            "fragment": ""
+          }
+        }
+      ],
+      "unresolved_args": [],
+      "sink_kind": "http_request",
+      "determinacy": "complete",
+      "missing_roles": []
+    }
+  ],
+  "warnings": {}
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": true,
+  "summary": {
+    "channels": 1,
+    "by_status": {
+      "partial": 1
+    }
+  },
+  "channels": [
+    {
+      "raw": "http://fern-bridge.invalid/{unknown}",
+      "uri": "http://fern-bridge.invalid/{unknown}",
+      "scheme": "http",
+      "host": "fern-bridge.invalid",
+      "port": null,
+      "path": "/{unknown}",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "partial",
+      "association": "ordered component roles within one call; missing path",
+      "missing_roles": [
+        "path"
+      ],
+      "call_id": "C11",
+      "site": "0x1400011db",
+      "callee": "fixture_parts",
+      "sink_kind": "parts_config",
+      "fn_ea": "0x140001166",
+      "fn": "sub_140001166",
+      "conditional": false,
+      "artifact_ids": [
+        "A1",
+        "A2"
+      ],
+      "id": "CH1"
+    }
+  ],
+  "warnings": {
+    "0x14000113c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400011e7": [
+      "unsupported stmt goto"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": false,
+  "assembler": true,
+  "summary": {
+    "channels": 2,
+    "by_status": {
+      "complete": 2
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://chalk-example.invalid/reference/help?topic=paint",
+      "uri": "https://chalk-example.invalid/reference/help?topic=paint",
+      "scheme": "https",
+      "host": "chalk-example.invalid",
+      "port": null,
+      "path": "/reference/help",
+      "query": "topic=paint",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C8",
+      "site": "0x14000115e",
+      "callee": "fixture_log",
+      "sink_kind": "unknown",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "artifact_ids": [
+        "A1"
+      ],
+      "id": "CH1"
+    },
+    {
+      "raw": "http://saffron-sample.invalid/template?edition=paper",
+      "uri": "http://saffron-sample.invalid/template?edition=paper",
+      "scheme": "http",
+      "host": "saffron-sample.invalid",
+      "port": null,
+      "path": "/template",
+      "query": "edition=paper",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "complete",
+      "association": "lexical uri assumption; context ablated",
+      "missing_roles": [],
+      "call_id": "C10",
+      "site": "0x14000116f",
+      "callee": "fixture_log",
+      "sink_kind": "unknown",
+      "fn_ea": "0x14000114e",
+      "fn": "sub_14000114E",
+      "conditional": false,
+      "artifact_ids": [
+        "A2"
+      ],
+      "id": "CH2"
+    }
+  ],
+  "warnings": {}
+}
