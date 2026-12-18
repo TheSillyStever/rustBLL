@@ -3,9 +3,8 @@ CaseStudy/*.DONOTRUN
 CaseStudy/stengs
 CaseStudy/stengs.i64
 CaseStudy/facts.json
-
+CaseStudy/stengs
 
 .idea/
-Yaps/references.bib
 
 **/__pycache__/

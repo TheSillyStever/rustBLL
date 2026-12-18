@@ -7,7 +7,7 @@ from pathlib import Path
 bins = Path(r"CaseStudy\testcases\rust-url-benchmark\binaries")
 out_dir = Path(r"evaluation\bench_out")
 
-shutil.rmtree(out_dir, ignore_errors=True)
+#shutil.rmtree(out_dir, ignore_errors=True)
 out_dir.mkdir(parents=True, exist_ok=True)
 
 wrapper = out_dir / "_wrapper.py"

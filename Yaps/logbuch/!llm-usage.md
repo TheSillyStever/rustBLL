@@ -8,23 +8,24 @@ The models used were mainly:
 - GPT-6 Astra
 - GPT-6.1 Sol
 - Gemini 4 Argon
+- Gemini 4 Neon
 
-On higher reasoning efforts were applicable.
+On higher reasoning efforts where applicable.
 
 Rationale:
 
-For reference, Artificial Analysis evaluation compares these models with two popular lower latency models currently available on the market: GPT5.5 Instant, GPT5.6 Luna + Gemini 3.5 Flash-Lite. 
-AA positions the models used in this work perform significantly better across the included intelligence benchmarks:
+For reference, Artificial Analysis evaluation compares these models with three popular lower latency models currently available on the market:, GPT6 Luna Thinking (medium) and Instant + Gemini 3.5 Flash-Lite. 
+AA benchmarks show the models used in this work perform significantly better across the included intelligence benchmarks:
 
-https://artificialanalysis.ai/models?models=gemini-3-5-flash-lite%2Cgpt-5-6-sol-medium%2Cgpt-5-6-sol-high%2Cgpt-5-5-instant-06-26%2Cgpt-5-6-sol-xhigh%2Cgpt-6-astra-xhigh%2Cgpt-6-astra-high%2Cgpt-5-6-luna-non-reasoning&omniscience=omniscience-index#artificial-analysis-intelligence-index
+https://artificialanalysis.ai/models?models=gpt-6-1-sol-xhigh%2Cgemini-3-5-flash-lite%2Cgpt-6-astra-xhigh%2Cgpt-6-luna-medium%2Cgpt-5-6-sol-medium%2Cgpt-5-6-sol-high%2Cgemini-4-neon-high%2Cgpt-5-5-instant-06-26%2Cgemini-4-argon%2Cgpt-5-6-sol-xhigh%2Cgpt-6-astra-high%2Cgemini-4-hydrogen-medium%2Cgpt-6-luna-non-reasoning&omniscience=omniscience-index#artificial-analysis-intelligence-index-chart
 
 It is also recommended to review the AA Omniscience Accuracy results, which focus more specifically on factual accuracy and the tendency of models to produce incorrect information:
 
-https://artificialanalysis.ai/evaluations/omniscience?models=gpt-5-6-sol-xhigh%2Cgpt-5-6-sol-high%2Cgpt-5-6-sol-medium%2Cgpt-5-5-instant-06-26%2Cgemini-3-5-flash-lite%2Cgpt-6-astra-xhigh%2Cgpt-6-astra-high%2Cgpt-5-6-luna-non-reasoning&omniscience-accuracy=omniscience-accuracy#omniscience-accuracy-tabs
+https://artificialanalysis.ai/evaluations/omniscience?models=gemini-4-neon-high%2Cgpt-6-astra-xhigh%2Cgpt-6-astra-high%2Cgpt-6-1-sol-xhigh%2Cgemini-4-argon%2Cgemini-4-hydrogen-medium%2Cgpt-6-luna-medium%2Cgemini-3-5-flash-lite%2Cgpt-6-luna-non-reasoning#omniscience-accuracy-tabs
 
-Yet this does not guarantee absolutely no hallucinations, its still a significant step up from the "standard" models.
+Yet this does not guarantee absolutely no hallucinations, it's still a significant step up from the "standard" models.
 
-Moreover custom instructions were set up to prevent typical unwanted behavior, this includes the "Professional" tone in the OpenAI chat interface, alongside custom instructions which reads as follows:
+Moreover custom instructions were set up to prevent typical unwanted behavior, this includes the "Professional" tone in the OpenAI chat interface, alongside custom instructions which read as follows:
 "Do not agree with the user by default. Evaluate claims independently, identify weak assumptions or counterarguments, and correct errors directly but respectfully, if situation requires with an explanation. Prioritize accuracy and reasoning over validation, while avoiding disagreement for its own sake."
 
 #### Schema:
@@ -38,7 +39,6 @@ Affected section or commit: <br>
 Link: <br>
 
 Free spaces to delete on lines add
----
 ---
 ---
 ---
@@ -73,11 +73,11 @@ Date: 16.09.2026 / ~19:30
 
 Tool/model: OpenAI GPT 6 Astra on High Thinking Effort.
 
-Purpose: Understand the specifics and nature of "wissenschafts-propädeutischen Charakter" aswell as generally get acquainted with how papers in CS work.
+Purpose: Understand the specifics and nature of "wissenschafts-propädeutischen Charakter" as well as generally get acquainted with how papers in CS work.
 
 Prompt summary: Understand and explain the scientific research and writing process for a (small) computer science research paper, from research question and empirical evidence to methodology, evaluation, and paper structure.
 
-How it was verified: Testing random claims by visiting and rereading the cited source (and estimating trustworthyness of the source)
+How it was verified: Testing random claims by visiting and rereading the cited source (and estimating trustworthiness of the source)
 
 Link: https://chatgpt.com/share/6ae35f5a-1df8-83ed-a7c2-b715466044d8
 
@@ -108,9 +108,9 @@ Purpose: Verify that my assumption on space allocation for strings is expensive.
 
 Prompt summary: How expensive is allocation for strings?
 
-Output used: The "Reallocation Scenario" table gave an overview that its relatively expensive. 
+Output used: The "Reallocation Scenario" table gave an overview that it's relatively expensive.
 
-How it was verified: Verified trough its cited sources.
+How it was verified: Verified through its cited sources.
 
 Link: https://share.gemini.google/udwPxtebCRkF
 
@@ -120,7 +120,7 @@ Link: https://share.gemini.google/udwPxtebCRkF
 
 Date: 28.10.2026 / ~16:30
 
-Tool/model: Google Gemini Argon on High Thinking Effort.
+Tool/model: Google Gemini 4 Argon on High Thinking Effort.
 
 Purpose: Present documentation is old and slightly confusing. Needed a better lookup table for what does what on HexRays AST
 
@@ -130,7 +130,7 @@ like with cit_ cot_ and shortly explain them"
 How it was verified: Prior reading of the sources would alert if something completely wrong was hallucinated
 + spot checked the provided information against the sources
 
-Link: https://share.gemini.google/R0KZmNWg0J4f
+Link: https://share.gemini.google/xO1NS7hZSPzW
 
 ---
 
@@ -164,7 +164,7 @@ Prompt summary: Explain how to reliably extract UTF-16 strings from function cal
 
 Output used: All info, especially suggestions from point 3 "Three-Stage Fallback for (ptr, count, callee)"
 
-How it was verified: Code kinda works
+How it was verified: Verified against UTF-16LE benchmark fixtures
 
 Link: https://share.gemini.google/qkGL1ISlGl7p
 
@@ -174,9 +174,9 @@ Link: https://share.gemini.google/qkGL1ISlGl7p
 
 Date: 15.12.2026 / ~17:00
 
-Tool/model: Gemini Neon 4 on High Thinking Effort.
+Tool/model: Google Gemini 4 Neon on High Thinking Effort.
 
-Purpose: Get proper regexes (pycharm fails to autocomplete them) for:
+Purpose: Get proper regexes (PyCharm fails to autocomplete them) for:
 One to validate a single DNS label
 One to catch obviously invalid or unsafe characters in a URL
 A string of characters that are safe to leave unencoded in a URI
@@ -184,6 +184,20 @@ A string of characters that are safe to leave unencoded in a URI
 Prompt summary: I need a few Python constants and regexes for basic URL and domain handling:
 ...
 
-How it was verified: Simply works
+How it was verified: Tested against valid and invalid URI/hostname cases in the benchmark suite
 
 Link: https://share.gemini.google/zVVjQyjJgCZZ
+
+---
+
+### 17.12.2026
+
+Date: 17.12.2026 / ~22:30
+
+Tool/model: Google Gemini 4 Neon on High Thinking Effort.
+
+Purpose: Get adequate PowerShell scripts to get outputs to evaluate ShadowSniff
+
+Prompt summary: Extract all URLs from the Rust src code (excluding builders and comments), stage2.json artifacts, stage4.json channels, and floss_rust.json strings
+
+Link: https://share.gemini.google/AzjgPDb1648s

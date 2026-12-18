@@ -1,0 +1,3169 @@
+{
+  "schema": 1,
+  "stage": "channel_assembly",
+  "context": true,
+  "assembler": true,
+  "summary": {
+    "channels": 10,
+    "by_status": {
+      "ambiguous": 10
+    }
+  },
+  "channels": [
+    {
+      "raw": "https://discord.com/api/v9/users/@me",
+      "uri": "https://discord.com/api/v9/users/@me",
+      "scheme": "https",
+      "host": "discord.com",
+      "port": null,
+      "path": "/api/v9/users/@me",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at untyped call; network role unproven",
+      "missing_roles": [],
+      "call_id": "C4766",
+      "site": "0x14000f972",
+      "callee": "sub_140035381",
+      "sink_kind": "unknown",
+      "fn_ea": "0x14000f85e",
+      "fn": "sub_14000F85E",
+      "conditional": false,
+      "artifact_ids": [
+        "A44"
+      ],
+      "id": "CH1"
+    },
+    {
+      "raw": "https://discord.com/api/v9/users/@me",
+      "uri": "https://discord.com/api/v9/users/@me",
+      "scheme": "https",
+      "host": "discord.com",
+      "port": null,
+      "path": "/api/v9/users/@me",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at memory copy; destination sink unknown",
+      "missing_roles": [],
+      "call_id": "C4772",
+      "site": "0x1400353de",
+      "callee": "memcpy",
+      "sink_kind": "memory_copy",
+      "fn_ea": "0x140035381",
+      "fn": "sub_140035381",
+      "conditional": false,
+      "artifact_ids": [
+        "A44"
+      ],
+      "id": "CH2"
+    },
+    {
+      "raw": "https://ip.wtf",
+      "uri": "https://ip.wtf",
+      "scheme": "https",
+      "host": "ip.wtf",
+      "port": null,
+      "path": "/",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at untyped call; network role unproven",
+      "missing_roles": [],
+      "call_id": "C16337",
+      "site": "0x140021f03",
+      "callee": "sub_140032DB4",
+      "sink_kind": "unknown",
+      "fn_ea": "0x140021dda",
+      "fn": "main",
+      "conditional": false,
+      "artifact_ids": [
+        "A152"
+      ],
+      "id": "CH3"
+    },
+    {
+      "raw": "https://ip.wtf",
+      "uri": "https://ip.wtf",
+      "scheme": "https",
+      "host": "ip.wtf",
+      "port": null,
+      "path": "/",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at untyped call; network role unproven",
+      "missing_roles": [],
+      "call_id": "C16338",
+      "site": "0x140032dbc",
+      "callee": "sub_14000E127",
+      "sink_kind": "unknown",
+      "fn_ea": "0x140032db4",
+      "fn": "sub_140032DB4",
+      "conditional": false,
+      "artifact_ids": [
+        "A152"
+      ],
+      "id": "CH4"
+    },
+    {
+      "raw": "https://ip.wtf",
+      "uri": "https://ip.wtf",
+      "scheme": "https",
+      "host": "ip.wtf",
+      "port": null,
+      "path": "/",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at memory copy; destination sink unknown",
+      "missing_roles": [],
+      "call_id": "C16340",
+      "site": "0x14000e164",
+      "callee": "memcpy",
+      "sink_kind": "memory_copy",
+      "fn_ea": "0x14000e127",
+      "fn": "sub_14000E127",
+      "conditional": false,
+      "artifact_ids": [
+        "A152"
+      ],
+      "id": "CH5"
+    },
+    {
+      "raw": "https://ipinfo.io/json",
+      "uri": "https://ipinfo.io/json",
+      "scheme": "https",
+      "host": "ipinfo.io",
+      "port": null,
+      "path": "/json",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at untyped call; network role unproven",
+      "missing_roles": [],
+      "call_id": "C16366",
+      "site": "0x1400226f2",
+      "callee": "sub_140032DB4",
+      "sink_kind": "unknown",
+      "fn_ea": "0x140021dda",
+      "fn": "main",
+      "conditional": true,
+      "artifact_ids": [
+        "A155"
+      ],
+      "id": "CH6"
+    },
+    {
+      "raw": "https://ipinfo.io/json",
+      "uri": "https://ipinfo.io/json",
+      "scheme": "https",
+      "host": "ipinfo.io",
+      "port": null,
+      "path": "/json",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at untyped call; network role unproven",
+      "missing_roles": [],
+      "call_id": "C16367",
+      "site": "0x140032dbc",
+      "callee": "sub_14000E127",
+      "sink_kind": "unknown",
+      "fn_ea": "0x140032db4",
+      "fn": "sub_140032DB4",
+      "conditional": true,
+      "artifact_ids": [
+        "A155"
+      ],
+      "id": "CH7"
+    },
+    {
+      "raw": "https://ipinfo.io/json",
+      "uri": "https://ipinfo.io/json",
+      "scheme": "https",
+      "host": "ipinfo.io",
+      "port": null,
+      "path": "/json",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at memory copy; destination sink unknown",
+      "missing_roles": [],
+      "call_id": "C16369",
+      "site": "0x14000e164",
+      "callee": "memcpy",
+      "sink_kind": "memory_copy",
+      "fn_ea": "0x14000e127",
+      "fn": "sub_14000E127",
+      "conditional": true,
+      "artifact_ids": [
+        "A155"
+      ],
+      "id": "CH8"
+    },
+    {
+      "raw": "https://catbox.moe/user/api.php",
+      "uri": "https://catbox.moe/user/api.php",
+      "scheme": "https",
+      "host": "catbox.moe",
+      "port": null,
+      "path": "/user/api.php",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at untyped call; network role unproven",
+      "missing_roles": [],
+      "call_id": "C26332",
+      "site": "0x14003d07a",
+      "callee": "sub_14000E127",
+      "sink_kind": "unknown",
+      "fn_ea": "0x14003cbc6",
+      "fn": "sub_14003CBC6",
+      "conditional": false,
+      "artifact_ids": [
+        "A230"
+      ],
+      "id": "CH9"
+    },
+    {
+      "raw": "https://catbox.moe/user/api.php",
+      "uri": "https://catbox.moe/user/api.php",
+      "scheme": "https",
+      "host": "catbox.moe",
+      "port": null,
+      "path": "/user/api.php",
+      "query": "",
+      "fragment": "",
+      "encoding": "utf-8",
+      "method": null,
+      "status": "ambiguous",
+      "association": "uri at memory copy; destination sink unknown",
+      "missing_roles": [],
+      "call_id": "C26336",
+      "site": "0x14000e164",
+      "callee": "memcpy",
+      "sink_kind": "memory_copy",
+      "fn_ea": "0x14000e127",
+      "fn": "sub_14000E127",
+      "conditional": false,
+      "artifact_ids": [
+        "A230"
+      ],
+      "id": "CH10"
+    }
+  ],
+  "warnings": {
+    "0x140001000": [
+      "unsupported stmt goto"
+    ],
+    "0x1400011d1": [
+      "unsupported stmt goto"
+    ],
+    "0x140001351": [
+      "unsupported stmt goto"
+    ],
+    "0x140001866": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000199c": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x140001aac": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14000250d": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000271a": [
+      "unsupported stmt goto"
+    ],
+    "0x14000272e": [
+      "unsupported stmt goto"
+    ],
+    "0x140003baa": [
+      "unsupported stmt switch"
+    ],
+    "0x1400042a0": [
+      "unsupported stmt goto"
+    ],
+    "0x14000448e": [
+      "unsupported stmt goto"
+    ],
+    "0x140004539": [
+      "unsupported stmt goto"
+    ],
+    "0x1400045e1": [
+      "unsupported stmt goto"
+    ],
+    "0x14000468c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400047eb": [
+      "unsupported stmt goto"
+    ],
+    "0x140004dc1": [
+      "unsupported stmt goto"
+    ],
+    "0x1400052bb": [
+      "unsupported stmt goto"
+    ],
+    "0x140005be7": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000606d": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140006532": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140006a04": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140006e77": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140007327": [
+      "unsupported stmt goto"
+    ],
+    "0x14000781f": [
+      "unsupported stmt goto"
+    ],
+    "0x140007d22": [
+      "unsupported stmt goto"
+    ],
+    "0x14000889d": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140008f3c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140009aa3": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000a0c6": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000a683": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000acaf": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000b29f": [
+      "unsupported stmt goto"
+    ],
+    "0x14000b3c0": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14000b8ca": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000bad7": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000bd2e": [
+      "unsupported stmt goto"
+    ],
+    "0x14000bd81": [
+      "unsupported expr empty",
+      "unsupported expr fnum",
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14000dba8": [
+      "unsupported stmt goto"
+    ],
+    "0x14000dbe4": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14000de56": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14000e127": [
+      "unsupported stmt goto"
+    ],
+    "0x14000e175": [
+      "unsupported stmt goto"
+    ],
+    "0x14000e4aa": [
+      "unsupported expr empty"
+    ],
+    "0x14000e51a": [
+      "unsupported expr empty"
+    ],
+    "0x14000e9f0": [
+      "unsupported stmt goto"
+    ],
+    "0x14000ea32": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14000f139": [
+      "unsupported expr empty"
+    ],
+    "0x14000f36c": [
+      "unsupported stmt goto"
+    ],
+    "0x14000f69a": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14000f85e": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch",
+      "unsupported stmt try"
+    ],
+    "0x140010563": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400118b4": [
+      "unsupported stmt goto"
+    ],
+    "0x1400125d6": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x140012c40": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14001351e": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140013c1c": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400140e6": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x140014278": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140014401": [
+      "unsupported stmt goto"
+    ],
+    "0x140014639": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140016089": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140016499": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140016ea9": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400175d3": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400179db": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140017e07": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400184ab": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400189e1": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140019037": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400196e5": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14001a70f": [
+      "unsupported expr empty"
+    ],
+    "0x14001bc35": [
+      "unsupported expr empty"
+    ],
+    "0x14001bdcc": [
+      "unsupported stmt goto"
+    ],
+    "0x14001c1ac": [
+      "unsupported stmt goto"
+    ],
+    "0x14001c5d4": [
+      "unsupported stmt goto"
+    ],
+    "0x14001cefb": [
+      "unsupported stmt goto"
+    ],
+    "0x14001d246": [
+      "unsupported stmt goto"
+    ],
+    "0x14001d601": [
+      "unsupported stmt goto"
+    ],
+    "0x14001e76f": [
+      "unsupported stmt goto"
+    ],
+    "0x14001e79f": [
+      "unsupported stmt goto"
+    ],
+    "0x14001f700": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x140021a13": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140021bd2": [
+      "unsupported stmt goto"
+    ],
+    "0x140021dda": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch",
+      "unsupported stmt try"
+    ],
+    "0x140028560": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400287f0": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140028a40": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x140028c00": [
+      "unsupported stmt goto"
+    ],
+    "0x140028c70": [
+      "unsupported stmt goto"
+    ],
+    "0x140028e03": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140028fd5": [
+      "unsupported stmt switch"
+    ],
+    "0x140028fec": [
+      "unsupported stmt switch"
+    ],
+    "0x140029114": [
+      "unsupported stmt goto"
+    ],
+    "0x1400295be": [
+      "unsupported stmt goto"
+    ],
+    "0x140029616": [
+      "unsupported stmt goto"
+    ],
+    "0x1400297e1": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140029cca": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14002a025": [
+      "unsupported stmt switch"
+    ],
+    "0x14002a2d8": [
+      "unsupported stmt goto"
+    ],
+    "0x14002a3b0": [
+      "unsupported stmt goto"
+    ],
+    "0x14002a418": [
+      "unsupported stmt goto"
+    ],
+    "0x14002a490": [
+      "unsupported stmt goto"
+    ],
+    "0x14002a650": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14002aa70": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14002aec0": [
+      "unsupported stmt goto"
+    ],
+    "0x14002b070": [
+      "unsupported stmt goto"
+    ],
+    "0x14002b270": [
+      "unsupported expr sizeof"
+    ],
+    "0x14002b480": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14002bba0": [
+      "unsupported stmt goto"
+    ],
+    "0x14002bc10": [
+      "unsupported stmt goto"
+    ],
+    "0x14002bf30": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14002c1c0": [
+      "unsupported stmt goto"
+    ],
+    "0x14002c350": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14002c4e0": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14002c720": [
+      "unsupported stmt goto"
+    ],
+    "0x14002c8c0": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x14002d6f0": [
+      "unsupported stmt goto"
+    ],
+    "0x14002d810": [
+      "unsupported stmt switch"
+    ],
+    "0x14002e9e0": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14002fef0": [
+      "unsupported stmt switch"
+    ],
+    "0x140030037": [
+      "unsupported stmt switch"
+    ],
+    "0x1400301d9": [
+      "unsupported stmt goto"
+    ],
+    "0x140030545": [
+      "unsupported stmt goto"
+    ],
+    "0x140030634": [
+      "unsupported stmt goto"
+    ],
+    "0x140030708": [
+      "unsupported stmt goto"
+    ],
+    "0x14003085d": [
+      "unsupported stmt goto"
+    ],
+    "0x140030abd": [
+      "unsupported stmt goto"
+    ],
+    "0x140030ed1": [
+      "unsupported stmt goto"
+    ],
+    "0x140030f7a": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400317da": [
+      "unsupported stmt goto"
+    ],
+    "0x14003180f": [
+      "unsupported stmt goto"
+    ],
+    "0x140031b0a": [
+      "unsupported stmt goto"
+    ],
+    "0x140031c9a": [
+      "unsupported stmt goto"
+    ],
+    "0x140031d3a": [
+      "unsupported stmt goto"
+    ],
+    "0x140031fe2": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140032de3": [
+      "unsupported stmt switch"
+    ],
+    "0x1400331b0": [
+      "unsupported stmt switch"
+    ],
+    "0x1400332b9": [
+      "unsupported stmt switch"
+    ],
+    "0x140033430": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400343bf": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14003458d": [
+      "unsupported stmt switch"
+    ],
+    "0x1400345e6": [
+      "unsupported stmt switch"
+    ],
+    "0x1400349cf": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140034b03": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140034f75": [
+      "unsupported stmt goto"
+    ],
+    "0x14003500c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14003524f": [
+      "unsupported stmt goto"
+    ],
+    "0x140035381": [
+      "unsupported stmt goto"
+    ],
+    "0x1400355ba": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140035897": [
+      "unsupported stmt goto"
+    ],
+    "0x140035a0e": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400376b0": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400388c7": [
+      "unsupported expr sizeof"
+    ],
+    "0x140039973": [
+      "unsupported stmt goto"
+    ],
+    "0x140039a8e": [
+      "unsupported stmt goto"
+    ],
+    "0x140039abf": [
+      "unsupported stmt goto"
+    ],
+    "0x140039c4f": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140039f86": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14003a096": [
+      "unsupported stmt switch"
+    ],
+    "0x14003a20d": [
+      "unsupported expr empty"
+    ],
+    "0x14003a3a5": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14003a689": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14003b479": [
+      "unsupported stmt goto"
+    ],
+    "0x14003b501": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14003b5cb": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14003be94": [
+      "unsupported stmt goto"
+    ],
+    "0x14003c05c": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14003c357": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14003c7eb": [
+      "unsupported stmt goto"
+    ],
+    "0x14003c8a4": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14003c945": [
+      "unsupported stmt goto",
+      "unsupported stmt try"
+    ],
+    "0x14003cbc6": [
+      "unsupported stmt goto"
+    ],
+    "0x14003d446": [
+      "unsupported stmt goto"
+    ],
+    "0x14003d547": [
+      "unsupported stmt goto"
+    ],
+    "0x14003d7a2": [
+      "unsupported stmt goto"
+    ],
+    "0x14003d7eb": [
+      "unsupported stmt goto"
+    ],
+    "0x14003d87e": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14003df0a": [
+      "unsupported stmt goto"
+    ],
+    "0x14003e2c8": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14003e49a": [
+      "unsupported stmt switch"
+    ],
+    "0x14003e4b1": [
+      "unsupported stmt switch"
+    ],
+    "0x14003e5c8": [
+      "unsupported stmt goto"
+    ],
+    "0x14003e610": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14003e803": [
+      "unsupported stmt goto"
+    ],
+    "0x14003f016": [
+      "unsupported stmt goto"
+    ],
+    "0x14003f103": [
+      "unsupported stmt goto"
+    ],
+    "0x14003f3e2": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14003f7c4": [
+      "unsupported stmt goto"
+    ],
+    "0x14003f874": [
+      "unsupported stmt goto"
+    ],
+    "0x14003f9c0": [
+      "unsupported stmt goto"
+    ],
+    "0x14003fb9c": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x14003fbec": [
+      "unsupported stmt goto"
+    ],
+    "0x14003fc14": [
+      "unsupported stmt goto"
+    ],
+    "0x14003fc3c": [
+      "unsupported expr fnum"
+    ],
+    "0x14003fc78": [
+      "unsupported expr fneg",
+      "unsupported expr fnum",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140040364": [
+      "unsupported stmt goto"
+    ],
+    "0x14004047c": [
+      "unsupported stmt goto"
+    ],
+    "0x140040528": [
+      "unsupported stmt goto"
+    ],
+    "0x14004070c": [
+      "unsupported expr fnum",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140040744": [
+      "unsupported stmt goto"
+    ],
+    "0x140040990": [
+      "unsupported stmt goto"
+    ],
+    "0x140040c3c": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140040d2c": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140041108": [
+      "unsupported expr empty",
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140041220": [
+      "unsupported stmt goto"
+    ],
+    "0x140041500": [
+      "unsupported stmt goto"
+    ],
+    "0x140041558": [
+      "unsupported stmt goto"
+    ],
+    "0x1400415e8": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x14004179c": [
+      "unsupported stmt goto"
+    ],
+    "0x140041814": [
+      "unsupported expr sizeof"
+    ],
+    "0x140041980": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140041ab4": [
+      "unsupported stmt goto"
+    ],
+    "0x140041cd0": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140041eb4": [
+      "unsupported expr sizeof"
+    ],
+    "0x140041f2c": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140042020": [
+      "unsupported stmt goto"
+    ],
+    "0x140042228": [
+      "unsupported stmt goto"
+    ],
+    "0x140042288": [
+      "unsupported stmt goto"
+    ],
+    "0x1400422a4": [
+      "unsupported stmt goto"
+    ],
+    "0x140042400": [
+      "unsupported stmt goto"
+    ],
+    "0x140042800": [
+      "unsupported stmt goto"
+    ],
+    "0x1400428f4": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140042f54": [
+      "unsupported expr fnum"
+    ],
+    "0x140042f88": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140043180": [
+      "unsupported stmt goto"
+    ],
+    "0x1400432e0": [
+      "unsupported stmt goto"
+    ],
+    "0x1400433c8": [
+      "unsupported stmt goto"
+    ],
+    "0x1400435c8": [
+      "unsupported stmt goto"
+    ],
+    "0x14004381c": [
+      "unsupported expr empty",
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140043c20": [
+      "unsupported expr fnum"
+    ],
+    "0x140043cc0": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140043ef4": [
+      "unsupported expr empty",
+      "unsupported expr fnum",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140044450": [
+      "unsupported expr empty",
+      "unsupported expr fnum",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14004481c": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140044a1c": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140044c34": [
+      "unsupported expr fnum",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140044df0": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140044f14": [
+      "unsupported expr fnum"
+    ],
+    "0x140044fdc": [
+      "unsupported expr empty"
+    ],
+    "0x140045124": [
+      "unsupported stmt goto"
+    ],
+    "0x140045254": [
+      "unsupported expr empty"
+    ],
+    "0x1400452bc": [
+      "unsupported expr empty"
+    ],
+    "0x1400452f0": [
+      "unsupported expr empty"
+    ],
+    "0x140045364": [
+      "unsupported expr empty"
+    ],
+    "0x140045428": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140045a30": [
+      "unsupported stmt goto"
+    ],
+    "0x140045b64": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140045c1c": [
+      "unsupported stmt goto"
+    ],
+    "0x140045c94": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140045d88": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140045e50": [
+      "unsupported expr fnum",
+      "unsupported expr sizeof"
+    ],
+    "0x140045f30": [
+      "unsupported stmt goto"
+    ],
+    "0x140046110": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x14004623c": [
+      "unsupported stmt goto"
+    ],
+    "0x140046314": [
+      "unsupported expr empty",
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x14004650c": [
+      "unsupported expr fnum"
+    ],
+    "0x14004662c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400466c8": [
+      "unsupported stmt goto"
+    ],
+    "0x1400467b8": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140046984": [
+      "unsupported stmt goto"
+    ],
+    "0x140047004": [
+      "unsupported stmt goto"
+    ],
+    "0x1400473f0": [
+      "unsupported stmt switch"
+    ],
+    "0x14004750c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140047968": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140047b5c": [
+      "unsupported stmt goto"
+    ],
+    "0x140047e84": [
+      "unsupported expr sizeof"
+    ],
+    "0x140047f38": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400487c8": [
+      "unsupported expr sizeof"
+    ],
+    "0x1400488e8": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140048954": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140048bdc": [
+      "unsupported stmt goto"
+    ],
+    "0x140048f44": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14004a134": [
+      "unsupported stmt goto"
+    ],
+    "0x14004a438": [
+      "unsupported stmt goto"
+    ],
+    "0x14004a898": [
+      "unsupported stmt goto"
+    ],
+    "0x14004a94c": [
+      "unsupported stmt goto"
+    ],
+    "0x14004af94": [
+      "unsupported stmt goto"
+    ],
+    "0x14004b0e8": [
+      "unsupported stmt goto"
+    ],
+    "0x14004b454": [
+      "unsupported expr sizeof"
+    ],
+    "0x14004b6cc": [
+      "unsupported stmt goto"
+    ],
+    "0x14004b758": [
+      "unsupported stmt goto"
+    ],
+    "0x14004b880": [
+      "unsupported stmt goto"
+    ],
+    "0x14004ba3c": [
+      "unsupported stmt goto"
+    ],
+    "0x14004bbb4": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14004be70": [
+      "unsupported expr empty",
+      "unsupported stmt switch"
+    ],
+    "0x14004bef4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14004c0a8": [
+      "unsupported stmt switch"
+    ],
+    "0x14004c180": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14004c258": [
+      "unsupported stmt switch"
+    ],
+    "0x14004c438": [
+      "unsupported stmt goto"
+    ],
+    "0x14004c9d8": [
+      "unsupported expr fneg",
+      "unsupported stmt goto"
+    ],
+    "0x14004cb08": [
+      "unsupported expr fneg"
+    ],
+    "0x14004cb94": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14004ce80": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14004d6ec": [
+      "unsupported stmt goto"
+    ],
+    "0x14004d83c": [
+      "unsupported stmt goto"
+    ],
+    "0x14004d97c": [
+      "unsupported stmt goto"
+    ],
+    "0x14004da90": [
+      "unsupported stmt goto"
+    ],
+    "0x14004dd50": [
+      "unsupported stmt goto"
+    ],
+    "0x14004e1ac": [
+      "unsupported stmt goto"
+    ],
+    "0x14004e34c": [
+      "unsupported stmt goto"
+    ],
+    "0x14004e574": [
+      "unsupported expr sizeof"
+    ],
+    "0x14004e608": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x14004e7d8": [
+      "unsupported stmt goto"
+    ],
+    "0x14004eb0c": [
+      "unsupported stmt goto"
+    ],
+    "0x14004ebd0": [
+      "unsupported stmt goto"
+    ],
+    "0x14004ed00": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14004ee50": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14004f1c4": [
+      "unsupported expr sizeof"
+    ],
+    "0x14004f318": [
+      "unsupported stmt goto"
+    ],
+    "0x14004f75c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14004f8f4": [
+      "unsupported stmt goto"
+    ],
+    "0x14004fcd0": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14004fdc8": [
+      "unsupported stmt goto"
+    ],
+    "0x14004fe24": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400509a8": [
+      "unsupported stmt goto"
+    ],
+    "0x140050c20": [
+      "unsupported stmt goto"
+    ],
+    "0x140050ca8": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140050df4": [
+      "unsupported stmt goto"
+    ],
+    "0x1400510e0": [
+      "unsupported stmt goto"
+    ],
+    "0x14005120c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400513a0": [
+      "unsupported stmt goto"
+    ],
+    "0x14005149c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400514f0": [
+      "unsupported expr empty"
+    ],
+    "0x140051544": [
+      "unsupported stmt goto"
+    ],
+    "0x140051720": [
+      "unsupported stmt goto"
+    ],
+    "0x1400518d0": [
+      "unsupported stmt goto"
+    ],
+    "0x140051998": [
+      "unsupported stmt switch"
+    ],
+    "0x140051cf0": [
+      "unsupported stmt goto"
+    ],
+    "0x140051de4": [
+      "unsupported stmt goto"
+    ],
+    "0x140052514": [
+      "unsupported stmt goto"
+    ],
+    "0x140052674": [
+      "unsupported stmt goto"
+    ],
+    "0x140052710": [
+      "unsupported stmt goto"
+    ],
+    "0x140052864": [
+      "unsupported stmt switch"
+    ],
+    "0x140052a94": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400532b8": [
+      "unsupported stmt switch"
+    ],
+    "0x14005332c": [
+      "unsupported stmt switch"
+    ],
+    "0x140053420": [
+      "unsupported stmt goto"
+    ],
+    "0x140053454": [
+      "unsupported stmt goto"
+    ],
+    "0x140053490": [
+      "unsupported stmt goto"
+    ],
+    "0x1400537b0": [
+      "unsupported stmt goto"
+    ],
+    "0x140053a5c": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14005401c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400541a4": [
+      "unsupported stmt goto"
+    ],
+    "0x1400542c8": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x1400544f0": [
+      "unsupported stmt goto"
+    ],
+    "0x140054544": [
+      "unsupported stmt goto"
+    ],
+    "0x1400547fc": [
+      "unsupported stmt goto"
+    ],
+    "0x140054974": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140054c78": [
+      "unsupported expr empty"
+    ],
+    "0x140054eac": [
+      "unsupported stmt goto"
+    ],
+    "0x140054f44": [
+      "unsupported stmt goto"
+    ],
+    "0x14005507c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400552e0": [
+      "unsupported stmt goto"
+    ],
+    "0x14005552c": [
+      "unsupported stmt goto"
+    ],
+    "0x140055588": [
+      "unsupported stmt goto"
+    ],
+    "0x1400555f8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400557c4": [
+      "unsupported stmt goto"
+    ],
+    "0x140055940": [
+      "unsupported stmt goto"
+    ],
+    "0x1400559f8": [
+      "unsupported expr fnum"
+    ],
+    "0x140055c54": [
+      "unsupported stmt goto"
+    ],
+    "0x140055ea4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140056ca8": [
+      "unsupported expr fnum"
+    ],
+    "0x140056cd8": [
+      "unsupported stmt goto"
+    ],
+    "0x140056ea0": [
+      "unsupported stmt goto"
+    ],
+    "0x140056f68": [
+      "unsupported stmt goto"
+    ],
+    "0x140057074": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005734c": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x1400577f8": [
+      "unsupported expr sizeof"
+    ],
+    "0x1400579b0": [
+      "unsupported expr sizeof"
+    ],
+    "0x1400579d8": [
+      "unsupported stmt goto"
+    ],
+    "0x140057c4c": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x1400581b8": [
+      "unsupported stmt goto"
+    ],
+    "0x14005840c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400584d4": [
+      "unsupported stmt goto"
+    ],
+    "0x140058640": [
+      "unsupported stmt goto"
+    ],
+    "0x140058864": [
+      "unsupported stmt goto"
+    ],
+    "0x140058ae8": [
+      "unsupported stmt goto"
+    ],
+    "0x140058c4c": [
+      "unsupported stmt goto"
+    ],
+    "0x140058f2c": [
+      "unsupported stmt goto"
+    ],
+    "0x140059220": [
+      "unsupported stmt goto"
+    ],
+    "0x1400596a4": [
+      "unsupported expr empty"
+    ],
+    "0x140059710": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140059904": [
+      "unsupported stmt goto"
+    ],
+    "0x140059d60": [
+      "unsupported expr empty"
+    ],
+    "0x140059de4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005a140": [
+      "unsupported expr empty"
+    ],
+    "0x14005a410": [
+      "unsupported stmt goto"
+    ],
+    "0x14005a4e0": [
+      "unsupported stmt goto"
+    ],
+    "0x14005a788": [
+      "unsupported stmt goto"
+    ],
+    "0x14005a9e4": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14005aee8": [
+      "unsupported stmt goto"
+    ],
+    "0x14005b1a8": [
+      "unsupported stmt goto"
+    ],
+    "0x14005b278": [
+      "unsupported stmt goto"
+    ],
+    "0x14005b62c": [
+      "unsupported expr empty"
+    ],
+    "0x14005b78c": [
+      "unsupported stmt goto"
+    ],
+    "0x14005b834": [
+      "unsupported stmt goto"
+    ],
+    "0x14005b864": [
+      "unsupported stmt goto"
+    ],
+    "0x14005bba0": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005bc00": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005bd1c": [
+      "unsupported stmt goto"
+    ],
+    "0x14005bd3c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005c0a0": [
+      "unsupported stmt goto"
+    ],
+    "0x14005c164": [
+      "unsupported stmt goto"
+    ],
+    "0x14005c24c": [
+      "unsupported expr empty"
+    ],
+    "0x14005c2d4": [
+      "unsupported expr empty"
+    ],
+    "0x14005c6ec": [
+      "unsupported expr empty"
+    ],
+    "0x14005c724": [
+      "unsupported stmt goto"
+    ],
+    "0x14005c79c": [
+      "unsupported expr sizeof"
+    ],
+    "0x14005c808": [
+      "unsupported expr empty"
+    ],
+    "0x14005c89c": [
+      "unsupported stmt goto"
+    ],
+    "0x14005c9e0": [
+      "unsupported expr empty"
+    ],
+    "0x14005cac4": [
+      "unsupported stmt goto"
+    ],
+    "0x14005cd80": [
+      "unsupported stmt goto"
+    ],
+    "0x14005ced8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005cffc": [
+      "unsupported stmt goto"
+    ],
+    "0x14005d06c": [
+      "unsupported expr empty",
+      "unsupported expr fnum",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14005d8f8": [
+      "unsupported stmt goto"
+    ],
+    "0x14005dcf8": [
+      "unsupported expr empty"
+    ],
+    "0x14005dd98": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005e044": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005e188": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14005e850": [
+      "unsupported stmt goto"
+    ],
+    "0x14005eadc": [
+      "unsupported expr empty"
+    ],
+    "0x14005eb18": [
+      "unsupported stmt goto"
+    ],
+    "0x14005ee6c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14005fa2c": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140060434": [
+      "unsupported expr sizeof"
+    ],
+    "0x1400604d4": [
+      "unsupported stmt goto"
+    ],
+    "0x1400608bc": [
+      "unsupported stmt goto"
+    ],
+    "0x140060938": [
+      "unsupported stmt goto"
+    ],
+    "0x1400609a0": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140060a70": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140060e70": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140061038": [
+      "unsupported stmt goto"
+    ],
+    "0x140061088": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400612ec": [
+      "unsupported stmt goto"
+    ],
+    "0x140061404": [
+      "unsupported stmt goto"
+    ],
+    "0x140061538": [
+      "unsupported stmt goto"
+    ],
+    "0x140061728": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140061c94": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140062084": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140062350": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400627ac": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400628fc": [
+      "unsupported stmt goto"
+    ],
+    "0x140062980": [
+      "unsupported expr fneg",
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140062eb8": [
+      "unsupported stmt goto"
+    ],
+    "0x1400630d0": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x140063240": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400637ac": [
+      "unsupported stmt goto"
+    ],
+    "0x140063bb8": [
+      "unsupported stmt goto"
+    ],
+    "0x140063c3c": [
+      "unsupported stmt goto"
+    ],
+    "0x140063cf4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140063d28": [
+      "unsupported stmt goto"
+    ],
+    "0x140063dd8": [
+      "unsupported stmt goto"
+    ],
+    "0x140063eb4": [
+      "unsupported stmt goto"
+    ],
+    "0x140064014": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400643d4": [
+      "unsupported stmt goto"
+    ],
+    "0x14006447c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400648d4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140064cd8": [
+      "unsupported stmt goto"
+    ],
+    "0x140064d1c": [
+      "unsupported stmt goto"
+    ],
+    "0x140064fd8": [
+      "unsupported stmt goto"
+    ],
+    "0x140065010": [
+      "unsupported stmt goto"
+    ],
+    "0x1400651bc": [
+      "unsupported stmt goto"
+    ],
+    "0x1400652b8": [
+      "unsupported stmt goto"
+    ],
+    "0x1400654b4": [
+      "unsupported stmt goto"
+    ],
+    "0x140065954": [
+      "unsupported stmt goto"
+    ],
+    "0x140065a74": [
+      "unsupported expr sizeof"
+    ],
+    "0x140065b00": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x140065c3c": [
+      "unsupported stmt goto"
+    ],
+    "0x140065cc0": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140065ec4": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140066338": [
+      "unsupported stmt goto"
+    ],
+    "0x1400664b4": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400665b4": [
+      "unsupported stmt goto"
+    ],
+    "0x14006686c": [
+      "unsupported stmt goto"
+    ],
+    "0x140066960": [
+      "unsupported stmt switch"
+    ],
+    "0x140066a1c": [
+      "unsupported stmt goto"
+    ],
+    "0x140066b7c": [
+      "unsupported stmt goto"
+    ],
+    "0x140066f00": [
+      "unsupported stmt switch"
+    ],
+    "0x1400670e8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400675c8": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x1400677d4": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14006859c": [
+      "unsupported stmt goto"
+    ],
+    "0x140068858": [
+      "unsupported stmt goto"
+    ],
+    "0x1400688e0": [
+      "unsupported stmt goto"
+    ],
+    "0x140068930": [
+      "unsupported stmt goto"
+    ],
+    "0x140068a74": [
+      "unsupported stmt goto"
+    ],
+    "0x140068cf8": [
+      "unsupported stmt goto"
+    ],
+    "0x140068d88": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400696d4": [
+      "unsupported stmt goto"
+    ],
+    "0x14006974c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400697c4": [
+      "unsupported stmt goto"
+    ],
+    "0x140069880": [
+      "unsupported expr empty"
+    ],
+    "0x1400698dc": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400699d4": [
+      "unsupported stmt goto"
+    ],
+    "0x140069a34": [
+      "unsupported stmt goto"
+    ],
+    "0x140069bb0": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140069d78": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140069e70": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140069f38": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14006a5b0": [
+      "unsupported stmt switch"
+    ],
+    "0x14006a604": [
+      "unsupported expr sizeof"
+    ],
+    "0x14006a650": [
+      "unsupported stmt goto"
+    ],
+    "0x14006a6f0": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x14006a92c": [
+      "unsupported stmt goto"
+    ],
+    "0x14006aa88": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006abe4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006ad64": [
+      "unsupported expr empty"
+    ],
+    "0x14006adb4": [
+      "unsupported stmt goto"
+    ],
+    "0x14006ae54": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006b14c": [
+      "unsupported stmt goto"
+    ],
+    "0x14006b258": [
+      "unsupported stmt goto"
+    ],
+    "0x14006b2b4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006b46c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006b594": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14006bcfc": [
+      "unsupported stmt goto"
+    ],
+    "0x14006be30": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14006ce84": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006cf98": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14006d124": [
+      "unsupported stmt goto"
+    ],
+    "0x14006d3b4": [
+      "unsupported expr empty"
+    ],
+    "0x14006d428": [
+      "unsupported stmt goto"
+    ],
+    "0x14006d588": [
+      "unsupported stmt goto"
+    ],
+    "0x14006d59c": [
+      "unsupported stmt goto"
+    ],
+    "0x14006d67c": [
+      "unsupported stmt goto"
+    ],
+    "0x14006d71c": [
+      "unsupported stmt goto"
+    ],
+    "0x14006d7cc": [
+      "unsupported stmt goto"
+    ],
+    "0x14006d830": [
+      "unsupported stmt goto"
+    ],
+    "0x14006db80": [
+      "unsupported stmt goto"
+    ],
+    "0x14006dbe4": [
+      "unsupported stmt goto"
+    ],
+    "0x14006dfbc": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006e074": [
+      "unsupported expr empty"
+    ],
+    "0x14006e0bc": [
+      "unsupported expr empty"
+    ],
+    "0x14006e184": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006e2c8": [
+      "unsupported stmt goto"
+    ],
+    "0x14006e360": [
+      "unsupported stmt goto"
+    ],
+    "0x14006e3cc": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006e574": [
+      "unsupported stmt goto"
+    ],
+    "0x14006e588": [
+      "unsupported stmt goto"
+    ],
+    "0x14006e6f8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006e760": [
+      "unsupported stmt goto"
+    ],
+    "0x14006e864": [
+      "unsupported stmt switch"
+    ],
+    "0x14006e8f0": [
+      "unsupported expr empty"
+    ],
+    "0x14006ea90": [
+      "unsupported expr empty"
+    ],
+    "0x14006eb68": [
+      "unsupported stmt goto"
+    ],
+    "0x14006ed80": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006f38c": [
+      "unsupported stmt goto"
+    ],
+    "0x14006f5a8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14006f8cc": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14006fc58": [
+      "unsupported expr empty"
+    ],
+    "0x14006fd88": [
+      "unsupported expr empty",
+      "unsupported expr fneg",
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140070260": [
+      "unsupported stmt goto"
+    ],
+    "0x1400702cc": [
+      "unsupported stmt goto"
+    ],
+    "0x1400703f8": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140071834": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400719c8": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140071e8c": [
+      "unsupported stmt goto"
+    ],
+    "0x140072010": [
+      "unsupported stmt goto"
+    ],
+    "0x14007219c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140072ac4": [
+      "unsupported stmt switch"
+    ],
+    "0x140072c1c": [
+      "unsupported stmt goto"
+    ],
+    "0x140072d60": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140072e20": [
+      "unsupported stmt goto"
+    ],
+    "0x140072f04": [
+      "unsupported stmt goto"
+    ],
+    "0x140072f50": [
+      "unsupported stmt goto"
+    ],
+    "0x140072fc0": [
+      "unsupported expr empty"
+    ],
+    "0x140073034": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400731e4": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140073458": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400737bc": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400748d4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140074a84": [
+      "unsupported expr fnum"
+    ],
+    "0x140074bec": [
+      "unsupported stmt goto"
+    ],
+    "0x140074cf0": [
+      "unsupported stmt goto"
+    ],
+    "0x140074d40": [
+      "unsupported stmt goto"
+    ],
+    "0x14007509c": [
+      "unsupported stmt goto"
+    ],
+    "0x140075178": [
+      "unsupported stmt goto"
+    ],
+    "0x1400753c0": [
+      "unsupported stmt goto"
+    ],
+    "0x140075438": [
+      "unsupported stmt goto"
+    ],
+    "0x140075588": [
+      "unsupported stmt goto"
+    ],
+    "0x1400755cc": [
+      "unsupported stmt goto"
+    ],
+    "0x1400757ac": [
+      "unsupported stmt goto"
+    ],
+    "0x140075848": [
+      "unsupported stmt goto"
+    ],
+    "0x140075918": [
+      "unsupported stmt goto"
+    ],
+    "0x140075a34": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140075b80": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140075ca8": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140076058": [
+      "unsupported stmt goto"
+    ],
+    "0x140076124": [
+      "unsupported stmt goto"
+    ],
+    "0x140076198": [
+      "unsupported stmt goto"
+    ],
+    "0x140076280": [
+      "unsupported stmt goto"
+    ],
+    "0x140076368": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140076520": [
+      "unsupported stmt goto"
+    ],
+    "0x140076b6c": [
+      "unsupported stmt goto"
+    ],
+    "0x140076d90": [
+      "unsupported stmt goto"
+    ],
+    "0x140076e90": [
+      "unsupported stmt goto"
+    ],
+    "0x140076fd0": [
+      "unsupported stmt goto"
+    ],
+    "0x140077214": [
+      "unsupported stmt goto"
+    ],
+    "0x14007737c": [
+      "unsupported stmt goto"
+    ],
+    "0x140077424": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400779ac": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140077d08": [
+      "unsupported stmt goto"
+    ],
+    "0x140077f40": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400791a0": [
+      "unsupported expr helper",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140079488": [
+      "unsupported stmt goto"
+    ],
+    "0x140079a18": [
+      "unsupported expr fnum"
+    ],
+    "0x140079a84": [
+      "unsupported expr fnum"
+    ],
+    "0x140079bcc": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140079ca8": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14007a0c8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007a2d0": [
+      "unsupported expr empty"
+    ],
+    "0x14007a3e0": [
+      "unsupported stmt goto"
+    ],
+    "0x14007a470": [
+      "unsupported stmt goto"
+    ],
+    "0x14007a540": [
+      "unsupported stmt goto"
+    ],
+    "0x14007a628": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007a73c": [
+      "unsupported expr empty"
+    ],
+    "0x14007a820": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007a8dc": [
+      "unsupported stmt goto"
+    ],
+    "0x14007a9c8": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14007aa98": [
+      "unsupported stmt goto"
+    ],
+    "0x14007ac0c": [
+      "unsupported stmt goto"
+    ],
+    "0x14007ac64": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007adec": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14007b164": [
+      "unsupported stmt goto"
+    ],
+    "0x14007b680": [
+      "unsupported expr empty",
+      "unsupported stmt switch"
+    ],
+    "0x14007b838": [
+      "unsupported stmt goto"
+    ],
+    "0x14007b904": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14007db0c": [
+      "unsupported stmt goto"
+    ],
+    "0x14007dd94": [
+      "unsupported stmt switch"
+    ],
+    "0x14007def0": [
+      "unsupported stmt goto"
+    ],
+    "0x14007df38": [
+      "unsupported stmt goto"
+    ],
+    "0x14007e010": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007e130": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007e29c": [
+      "unsupported stmt goto"
+    ],
+    "0x14007e368": [
+      "unsupported stmt goto"
+    ],
+    "0x14007e728": [
+      "unsupported expr empty"
+    ],
+    "0x14007e788": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007e884": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14007ee30": [
+      "unsupported stmt goto"
+    ],
+    "0x14007f134": [
+      "unsupported stmt switch"
+    ],
+    "0x14007f280": [
+      "unsupported stmt goto"
+    ],
+    "0x14007f334": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007f794": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007f8c4": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14007fd94": [
+      "unsupported expr empty"
+    ],
+    "0x14007fe00": [
+      "unsupported stmt goto"
+    ],
+    "0x14007ff44": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400816e4": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140081980": [
+      "unsupported stmt switch"
+    ],
+    "0x140081c78": [
+      "unsupported stmt goto"
+    ],
+    "0x140081d30": [
+      "unsupported stmt goto"
+    ],
+    "0x140081ec4": [
+      "unsupported stmt goto"
+    ],
+    "0x140081f64": [
+      "unsupported stmt goto"
+    ],
+    "0x14008207c": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140082214": [
+      "unsupported stmt switch"
+    ],
+    "0x1400823f8": [
+      "unsupported stmt switch"
+    ],
+    "0x1400824a0": [
+      "unsupported stmt goto"
+    ],
+    "0x140082504": [
+      "unsupported stmt switch"
+    ],
+    "0x14008253c": [
+      "unsupported expr fnum"
+    ],
+    "0x14008257c": [
+      "unsupported stmt switch"
+    ],
+    "0x140082604": [
+      "unsupported stmt switch"
+    ],
+    "0x140082700": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14008284c": [
+      "unsupported stmt goto"
+    ],
+    "0x14008289c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400891fc": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140089354": [
+      "unsupported stmt switch"
+    ],
+    "0x140089418": [
+      "unsupported stmt goto"
+    ],
+    "0x140089820": [
+      "unsupported stmt goto"
+    ],
+    "0x140089938": [
+      "unsupported expr fnum"
+    ],
+    "0x140089964": [
+      "unsupported expr fnum"
+    ],
+    "0x140089a44": [
+      "unsupported stmt switch"
+    ],
+    "0x140089a94": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140089db8": [
+      "unsupported stmt switch"
+    ],
+    "0x140089f14": [
+      "unsupported expr sizeof"
+    ],
+    "0x140089f98": [
+      "unsupported expr sizeof"
+    ],
+    "0x14008a030": [
+      "unsupported stmt goto"
+    ],
+    "0x14008a0f4": [
+      "unsupported stmt goto"
+    ],
+    "0x14008a144": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14008a300": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x14008a47c": [
+      "unsupported expr sizeof"
+    ],
+    "0x14008a848": [
+      "unsupported stmt goto"
+    ],
+    "0x14008a8dc": [
+      "unsupported expr fnum"
+    ],
+    "0x14008a910": [
+      "unsupported expr fnum",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14008af2c": [
+      "unsupported stmt goto"
+    ],
+    "0x14008afe0": [
+      "unsupported stmt goto"
+    ],
+    "0x14008b178": [
+      "unsupported stmt goto"
+    ],
+    "0x14008b214": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14008b240": [
+      "unsupported stmt goto"
+    ],
+    "0x14008b314": [
+      "unsupported stmt goto"
+    ],
+    "0x14008b5a4": [
+      "unsupported stmt goto"
+    ],
+    "0x14008b950": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14008bb28": [
+      "unsupported stmt goto"
+    ],
+    "0x14008bc00": [
+      "unsupported stmt goto"
+    ],
+    "0x14008beec": [
+      "unsupported stmt goto"
+    ],
+    "0x14008c064": [
+      "unsupported expr sizeof"
+    ],
+    "0x14008c230": [
+      "unsupported stmt goto"
+    ],
+    "0x14008c368": [
+      "unsupported stmt goto"
+    ],
+    "0x14008c66c": [
+      "unsupported expr empty"
+    ],
+    "0x14008c71c": [
+      "unsupported expr empty"
+    ],
+    "0x14008c8a4": [
+      "unsupported stmt goto"
+    ],
+    "0x14008c9c8": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14008d784": [
+      "unsupported stmt goto"
+    ],
+    "0x14008d800": [
+      "unsupported stmt goto"
+    ],
+    "0x14008efb4": [
+      "unsupported stmt goto"
+    ],
+    "0x14008f8a4": [
+      "unsupported stmt goto"
+    ],
+    "0x14008f994": [
+      "unsupported stmt goto"
+    ],
+    "0x14008f9b8": [
+      "unsupported stmt goto"
+    ],
+    "0x14008fad0": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14008ff3c": [
+      "unsupported stmt goto"
+    ],
+    "0x140090038": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14009012c": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400903d8": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140091090": [
+      "unsupported stmt goto"
+    ],
+    "0x140091160": [
+      "unsupported stmt goto"
+    ],
+    "0x14009132c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140091390": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140091898": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140091b48": [
+      "unsupported stmt goto"
+    ],
+    "0x140091c90": [
+      "unsupported stmt goto"
+    ],
+    "0x140091d88": [
+      "unsupported stmt goto"
+    ],
+    "0x140091e54": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140092398": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x140092418": [
+      "unsupported expr fnum"
+    ],
+    "0x14009244c": [
+      "unsupported expr fnum"
+    ],
+    "0x140092904": [
+      "unsupported stmt goto"
+    ],
+    "0x1400929bc": [
+      "unsupported expr helper",
+      "unsupported stmt goto"
+    ],
+    "0x140092c44": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400931b0": [
+      "unsupported stmt switch"
+    ],
+    "0x140093208": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140093844": [
+      "unsupported stmt switch"
+    ],
+    "0x14009394c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140093a68": [
+      "unsupported expr empty",
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x140093e78": [
+      "unsupported stmt goto"
+    ],
+    "0x140093eac": [
+      "unsupported expr sizeof"
+    ],
+    "0x140093f14": [
+      "unsupported stmt goto"
+    ],
+    "0x140093fb0": [
+      "unsupported stmt goto"
+    ],
+    "0x14009413c": [
+      "unsupported stmt goto"
+    ],
+    "0x1400941b8": [
+      "unsupported stmt goto"
+    ],
+    "0x1400941fc": [
+      "unsupported expr sizeof"
+    ],
+    "0x14009424c": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140094290": [
+      "unsupported expr sizeof"
+    ],
+    "0x140094300": [
+      "unsupported stmt goto"
+    ],
+    "0x1400944ac": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140094764": [
+      "unsupported stmt goto"
+    ],
+    "0x140094828": [
+      "unsupported expr empty",
+      "unsupported expr fnum",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140095d68": [
+      "unsupported expr fnum",
+      "unsupported stmt goto"
+    ],
+    "0x140095ea0": [
+      "unsupported stmt goto"
+    ],
+    "0x140096038": [
+      "unsupported stmt goto"
+    ],
+    "0x1400961e0": [
+      "unsupported stmt goto"
+    ],
+    "0x140096574": [
+      "unsupported stmt goto"
+    ],
+    "0x140096778": [
+      "unsupported stmt goto"
+    ],
+    "0x140096824": [
+      "unsupported stmt goto"
+    ],
+    "0x140096904": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140096a1c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140096afc": [
+      "unsupported stmt goto"
+    ],
+    "0x140096cdc": [
+      "unsupported expr empty",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140097164": [
+      "unsupported stmt goto"
+    ],
+    "0x1400973f4": [
+      "unsupported stmt switch"
+    ],
+    "0x14009744c": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x140097a9c": [
+      "unsupported stmt goto"
+    ],
+    "0x140097b48": [
+      "unsupported expr fneg",
+      "unsupported expr fnum",
+      "unsupported expr sizeof",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14009800c": [
+      "unsupported stmt switch"
+    ],
+    "0x14009809c": [
+      "unsupported stmt goto"
+    ],
+    "0x140098178": [
+      "unsupported expr sizeof"
+    ],
+    "0x1400981b4": [
+      "unsupported stmt goto"
+    ],
+    "0x140098440": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140098b00": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140098d6c": [
+      "unsupported expr sizeof"
+    ],
+    "0x140098db0": [
+      "unsupported expr sizeof"
+    ],
+    "0x140098e2c": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140098fd8": [
+      "unsupported stmt goto"
+    ],
+    "0x140099110": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400992bc": [
+      "unsupported expr empty"
+    ],
+    "0x1400993f8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x140099510": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x1400995ac": [
+      "unsupported stmt goto"
+    ],
+    "0x140099844": [
+      "unsupported stmt goto"
+    ],
+    "0x140099af8": [
+      "unsupported stmt switch"
+    ],
+    "0x140099c20": [
+      "unsupported expr sizeof"
+    ],
+    "0x140099c54": [
+      "unsupported stmt goto"
+    ],
+    "0x140099de0": [
+      "unsupported stmt goto"
+    ],
+    "0x14009a0cc": [
+      "unsupported stmt goto"
+    ],
+    "0x14009a288": [
+      "unsupported stmt goto"
+    ],
+    "0x14009a30c": [
+      "unsupported expr empty"
+    ],
+    "0x14009a480": [
+      "unsupported stmt goto"
+    ],
+    "0x14009a5dc": [
+      "unsupported stmt goto"
+    ],
+    "0x14009a7bc": [
+      "unsupported stmt goto"
+    ],
+    "0x14009ac14": [
+      "unsupported expr empty"
+    ],
+    "0x14009acb8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14009ae8c": [
+      "unsupported stmt goto"
+    ],
+    "0x14009b05c": [
+      "unsupported stmt goto"
+    ],
+    "0x14009b1b8": [
+      "unsupported stmt goto"
+    ],
+    "0x14009b23c": [
+      "unsupported expr empty"
+    ],
+    "0x14009b29c": [
+      "unsupported expr sizeof"
+    ],
+    "0x14009ba68": [
+      "unsupported stmt goto"
+    ],
+    "0x14009c320": [
+      "unsupported expr sizeof",
+      "unsupported stmt goto"
+    ],
+    "0x14009c6b4": [
+      "unsupported stmt goto"
+    ],
+    "0x14009ca54": [
+      "unsupported expr fnum",
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x14009cfec": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14009d2e8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14009d4c4": [
+      "unsupported stmt goto"
+    ],
+    "0x14009d854": [
+      "unsupported stmt goto"
+    ],
+    "0x14009d918": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14009dab8": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14009e30c": [
+      "unsupported stmt goto"
+    ],
+    "0x14009eb6c": [
+      "unsupported stmt goto"
+    ],
+    "0x14009ed14": [
+      "unsupported stmt goto"
+    ],
+    "0x14009f020": [
+      "unsupported expr empty",
+      "unsupported stmt goto"
+    ],
+    "0x14009f388": [
+      "unsupported expr sizeof"
+    ],
+    "0x14009f3dc": [
+      "unsupported stmt goto"
+    ],
+    "0x14009f674": [
+      "unsupported expr sizeof"
+    ],
+    "0x14009f77c": [
+      "unsupported stmt goto"
+    ],
+    "0x14009f9d4": [
+      "unsupported expr sizeof"
+    ],
+    "0x14009fa2c": [
+      "unsupported expr sizeof"
+    ],
+    "0x14009faa0": [
+      "unsupported stmt goto"
+    ],
+    "0x14009fbc4": [
+      "unsupported stmt switch"
+    ],
+    "0x14009fd30": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400a0180": [
+      "unsupported stmt switch"
+    ],
+    "0x1400a0344": [
+      "unsupported stmt goto"
+    ],
+    "0x1400a0770": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400a0a7c": [
+      "unsupported expr fnum"
+    ],
+    "0x1400a0b04": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400a0e64": [
+      "unsupported stmt switch"
+    ],
+    "0x1400a0f98": [
+      "unsupported stmt goto"
+    ],
+    "0x1400a16a0": [
+      "unsupported stmt goto"
+    ],
+    "0x1400a179c": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400a2144": [
+      "unsupported stmt goto"
+    ],
+    "0x1400a2288": [
+      "unsupported stmt goto",
+      "unsupported stmt switch"
+    ],
+    "0x1400a24f0": [
+      "unsupported stmt switch"
+    ],
+    "0x1400a63ec": [
+      "unsupported stmt asm",
+      "unsupported stmt goto"
+    ],
+    "0x1400a67e0": [
+      "unsupported stmt goto"
+    ],
+    "0x1400a6850": [
+      "unsupported stmt goto"
+    ],
+    "0x1400a68d0": [
+      "unsupported stmt goto"
+    ],
+    "0x1400a6970": [
+      "unsupported stmt goto"
+    ],
+    "0x1400a69c0": [
+      "unsupported stmt goto"
+    ]
+  }
+}
